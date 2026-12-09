@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giáo Trình AI-04 · Chương 1: Làm Quen Với AI Agent (Thực Hành Thao Tác)</title>
+  <meta name="description" content="Bài giảng tương tác Chương 1 (Giáo trình AI-04): Hướng dẫn thao tác từng bước cài đặt Antigravity IDE, tạo thư mục làm việc, giao việc đầu tiên với công thức 4 nhãn và xử lý lỗi thực tế.">
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- GSAP 3 CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=20261209_0920">
+
+  <style>
+    /* Critical CSS for Session Switcher */
+    .session-switcher {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 4px !important;
+      background: #f1f5f9 !important;
+      border: 1px solid #e2e8f0 !important;
+      padding: 3px !important;
+      border-radius: 999px !important;
+      margin-left: 12px !important;
+      vertical-align: middle !important;
+      flex-wrap: wrap;
+    }
+    .session-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      padding: 5px 12px !important;
+      border-radius: 999px !important;
+      font-size: 0.76rem !important;
+      font-weight: 700 !important;
+      color: #64748b !important;
+      text-decoration: none !important;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      line-height: 1.2 !important;
+      white-space: nowrap !important;
+    }
+    .session-btn:hover {
+      color: #059669 !important;
+      background: rgba(255, 255, 255, 0.7) !important;
+    }
+    .session-btn.active {
+      background: #ffffff !important;
+      color: #059669 !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    }
+    .session-btn .dot-indicator {
+      width: 6px !important;
+      height: 6px !important;
+      border-radius: 50% !important;
+      background: #94a3b8 !important;
+      display: inline-block !important;
+    }
+    .session-btn.active .dot-indicator {
+      background: #059669 !important;
+    }
+
+    /* =======================================================
+       AI-04 CHƯƠNG 1 SPECIFIC COMPONENTS
+       ======================================================= */
+    .ai04-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .merge-map-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      justify-content: center;
+    }
+    .merge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      box-shadow: var(--shadow-sm);
+    }
+    .merge-chip i { color: #059669; }
+
+    /* Sub-tabs inside Slide 2 & Slide 3 */
+    .lesson-tabs {
+      display: inline-flex;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 1.25rem;
+    }
+    .lesson-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-family: var(--font-main);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .lesson-tab-btn:hover {
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.65);
+    }
+    .lesson-tab-btn.active {
+      background: #ffffff;
+      color: #059669;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .lesson-tab-panel {
+      display: none;
+    }
+    .lesson-tab-panel.active {
+      display: block;
+      animation: fadeTabIn 0.25s ease;
+    }
+    @keyframes fadeTabIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Step-by-step Screenshot Cards */
+    .steps-visual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+      margin-top: 0.75rem;
+    }
+    .step-guide-card {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .step-guide-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #93c5fd;
+    }
+    .step-guide-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .step-num-badge {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(5, 150, 105, 0.25);
+    }
+    .step-num-badge.blue {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
+    }
+    .step-num-badge.amber {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      box-shadow: 0 3px 8px rgba(217, 119, 6, 0.25);
+    }
+    .step-guide-head h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0 0 3px 0;
+    }
+    .step-guide-head p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Clickable Zoomable Screenshot Frame */
+    .shot-frame {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 140px;
+      padding: 6px;
+    }
+    .shot-frame img {
+      max-width: 100%;
+      max-height: 230px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .shot-frame.tall img {
+      max-height: 300px;
+    }
+    .shot-frame.hero-wide {
+      min-height: 240px;
+      padding: 4px;
+      background: #ffffff;
+      border: none;
+    }
+    .shot-frame.hero-wide img {
+      max-height: 420px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    /* Icon-first comparison strip on Slide 2 */
+    .icon-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 0.9rem;
+    }
+    @media (max-width: 960px) {
+      .icon-compare-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .icon-cmp-card {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .icon-cmp-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: #2563eb;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-cmp-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .icon-cmp-pair {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cmp-pill-no, .cmp-pill-yes {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .cmp-pill-no { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+    .cmp-pill-yes { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+
+    .quick-rule-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 0.9rem;
+    }
+    @media (max-width: 768px) {
+      .quick-rule-strip { grid-template-columns: 1fr; }
+    }
+    .shot-frame.strip {
+      min-height: 74px;
+      padding: 10px;
+      background: #ffffff;
+    }
+    .shot-frame.strip img {
+      max-height: 70px;
+    }
+    .shot-frame:hover img {
+      transform: scale(1.02);
+    }
+    .shot-zoom-pill {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+    .shot-frame:hover .shot-zoom-pill {
+      opacity: 1;
+    }
+
+    /* Rule callout / warning box */
+    .rule-callout {
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .rule-callout.warn {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+    .rule-callout.info {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+    }
+    .rule-callout.ok {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+    .rule-callout.danger {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: #9f1239;
+    }
+
+    /* Comparison Table */
+    .clean-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+    .clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .clean-table th {
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 800;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .clean-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #334155;
+      vertical-align: top;
+    }
+    .clean-table tr:last-child td { border-bottom: none; }
+    .badge-yes {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #dcfce7; color: #166534; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; font-size: 0.78rem;
+    }
+    .badge-no {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #fee2e2; color: #991b1b; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px; font-size: 0.78rem;
+    }
+
+    /* 4 UI Regions Cards */
+    .regions-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 960px) {
+      .regions-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    .region-chip-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .region-chip-card h5 {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #dc2626;
+      margin: 0 0 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .region-chip-card p {
+      font-size: 0.78rem;
+      color: #475569;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* Prompt Copy Box */
+    .prompt-box-pro {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      border: 1px solid #1e293b;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .prompt-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: #1e293b;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+    .btn-copy-oneclick {
+      background: #059669;
+      color: #ffffff;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-family: var(--font-main);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-copy-oneclick:hover {
+      background: #10b981;
+      transform: translateY(-1px);
+    }
+    .prompt-box-code {
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      margin: 0;
+      color: #f8fafc;
+    }
+
+    /* Practice File Download Banner */
+    .download-excel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+      border: 1px solid #6ee7b7;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 1rem;
+    }
+    .btn-download-file {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #059669;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 8px 16px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+      transition: all 0.2s ease;
+    }
+    .btn-download-file:hover {
+      background: #047857;
+      transform: translateY(-1px);
+    }
+
+    /* Interactive Checklist */
+    .checklist-interactive {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .check-row-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.86rem;
+      color: #1e293b;
+    }
+    .check-row-item:hover {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+    .check-row-item.checked {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+    .check-row-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: #059669;
+      cursor: pointer;
+    }
+
+    /* Troubleshooting 2x2 Grid */
+    .troubleshoot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 900px) {
+      .troubleshoot-grid { grid-template-columns: 1fr; }
+    }
+    .trouble-card {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .trouble-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .trouble-tag.err { background: #fee2e2; color: #991b1b; }
+
+    /* Lightbox Modal */
+    .image-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .image-lightbox.active {
+      display: flex;
+      opacity: 1;
+    }
+    .lightbox-content {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .lightbox-caption {
+      margin-top: 12px;
+      color: #f8fafc;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      text-align: center;
+    }
+    .lightbox-close-btn {
+      position: absolute;
+      top: -44px;
+      right: 0;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: background 0.2s ease;
+    }
+    .lightbox-close-btn:hover {
+      background: rgba(239, 68, 68, 0.9);
+    }
+  </style>
+</head>
+<body class="light-theme">
+  <!-- BACKGROUND -->
+  <div class="mesh-bg-container" aria-hidden="true">
+    <div class="mesh-orb orb-1"></div>
+    <div class="mesh-orb orb-2"></div>
+    <div class="mesh-orb orb-3"></div>
+    <div class="mesh-grid-pattern"></div>
+  </div>
+
+  <div class="app-container">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="top-nav">
+      <div class="nav-left">
+        <div class="brand-badge">
+          <span class="pulsing-dot"></span>
+          <span class="brand-text">AI &amp; AGENT WORKSHOP</span>
+        </div>
+
+        <!-- BỘ CHUYỂN BUỔI HỌC (SESSION SWITCHER) -->
+        <div class="session-switcher">
+          <a href="index.html" class="session-btn" title="Buổi 1: Giải Mã Mô Hình Hoạt Động Của AI">
+            <span class="dot-indicator"></span> Buổi 1
+          </a>
+          <a href="buoi2.html" class="session-btn" title="Buổi 2: Tư Duy Quản Lý & Khởi Tạo Văn Bản">
+            <span class="dot-indicator"></span> Buổi 2
+          </a>
+          <a href="buoi3.html" class="session-btn" title="Buổi 3: Google NotebookLM & Xử Lý Đa Phương Tiện">
+            <span class="dot-indicator"></span> Buổi 3
+          </a>
+          <a href="buoi4.html" class="session-btn" title="Buổi 4: Tự Động Hóa Google Sheets Với Google Cloud API & Biểu Đồ 3D">
+            <span class="dot-indicator"></span> Buổi 4
+          </a>
+          <a href="dashboard.html" class="session-btn" title="Dashboard Thu Chi Doanh Nghiệp (FinTech)">
+            <span class="dot-indicator"></span> ⚡ Dashboard
+          </a>
+          <a href="ai04-chuong1.html" class="session-btn active" title="Đang ở Giáo trình AI-04 · Chương 1: Làm Quen Với AI Agent">
+            <span class="dot-indicator"></span> 📘 AI-04 Ch.1
+          </a>
+        </div>
+
+        <div class="session-info">
+          <span class="session-tag" style="background:#ecfdf5;color:#059669;border-color:#a7f3d0;">AI-04 · CHƯƠNG 1</span>
+          <span class="session-title">Làm Quen Với AI Agent: Cài Đặt &amp; Thao Tác Giao Việc Thực Tế</span>
+        </div>
+      </div>
+
+      <div class="nav-center">
+        <div class="slide-indicator">
+          <button id="prevBtn" class="nav-btn" title="Slide trước (Phím ←)"><i class="fa-solid fa-chevron-left"></i></button>
+          <div class="slide-pills" id="slidePillsContainer"></div>
+          <button id="nextBtn" class="nav-btn" title="Slide tiếp (Phím →)"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <button id="speakerNotesToggle" class="action-btn" title="Bật/Tắt Kịch bản Giảng viên (Phím S)">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>Kịch bản Giảng viên</span>
+        </button>
+        <button id="fullscreenToggle" class="action-btn icon-only" title="Toàn màn hình (Phím F)">
+          <i class="fa-solid fa-expand"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN SLIDE STAGE -->
+    <main class="presentation-stage" id="presentationStage">
+
+      <!-- ================= SLIDE 1: MỞ ĐẦU & LỘ TRÌNH CHƯƠNG 1 ================= -->
+      <section class="slide-page active" data-slide="1" id="slide-1">
+        <div class="slide-content hero-slide">
+          <div class="hero-header gsap-fade">
+            <div class="ai04-pill">
+              <i class="fa-solid fa-robot"></i> GIÁO TRÌNH AI-04 · CHƯƠNG 1 (TRANG 1–19) · 6 BÀI NHỎ GOM THÀNH 7 SLIDE THỰC CHIẾN
+            </div>
+            <h1 class="hero-title">
+              Làm Quen Với <span class="text-gradient">AI Agent Văn Phòng</span>:<br>
+              Từ Làm Tay Sang Quy Trình Tự Chạy
+            </h1>
+            <p class="hero-subtitle">
+              Dành cho nhân sự, kế toán, kho vận &amp; hành chính. Chương 1 tập trung <strong>cầm tay chỉ việc từng thao tác trên màn hình</strong>:
+              cài Antigravity IDE, mở thư mục làm việc và giao việc đầu tiên xuất file Word hoàn chỉnh.
+            </p>
+
+            <!-- Bản đồ gom bài -->
+            <div class="merge-map-bar">
+              <span class="merge-chip"><i class="fa-solid fa-compass"></i> Slide 1: Lộ trình chương</span>
+              <span class="merge-chip"><i class="fa-solid fa-scale-balanced"></i> Slide 2: AI vs AI Agent (Bài 01)</span>
+              <span class="merge-chip"><i class="fa-solid fa-download"></i> Slide 3: Cài đặt &amp; Thư mục (Bài 02 + 03)</span>
+              <span class="merge-chip"><i class="fa-solid fa-play"></i> Slide 4: Giao việc đầu tiên (Bài 04)</span>
+              <span class="merge-chip"><i class="fa-solid fa-sliders"></i> Slide 5: Lệnh 4 nhãn &amp; Model (Bài 05)</span>
+              <span class="merge-chip"><i class="fa-solid fa-wrench"></i> Slide 6: Sửa lỗi thực tế (Bài 06)</span>
+              <span class="merge-chip"><i class="fa-solid fa-list-check"></i> Slide 7: Tổng kết &amp; Thực hành</span>
+            </div>
+          </div>
+
+          <div class="grid-2-col" style="margin-top:1.35rem; align-items:stretch;">
+            <!-- Cột trái: 6 Mục tiêu của Chương 1 -->
+            <div class="glass-card gsap-stagger" style="display:flex;flex-direction:column;gap:12px;">
+              <h3 style="margin:0;font-size:1.08rem;"><i class="fa-solid fa-bullseye text-success"></i> 6 Mục Tiêu Sau Khi Học Xong Chương 1</h3>
+              <div class="clean-table-wrap">
+                <table class="clean-table" style="font-size:0.86rem;">
+                  <tbody>
+                    <tr><td><span class="badge-yes">1</span></td><td>Phân biệt rõ <strong>AI Agent</strong> với AI chat trên trình duyệt (tại sao phải chuyển sang Agent).</td></tr>
+                    <tr><td><span class="badge-yes">2</span></td><td>Cài đúng <strong>Antigravity IDE (Standalone)</strong> và mở thư mục làm việc chuẩn <code>AI-VAN-PHONG</code>.</td></tr>
+                    <tr><td><span class="badge-yes">3</span></td><td>Giao được việc đầu tiên từ file Excel ra file Word <code>bao-cao-nhan-su.docx</code> trên máy.</td></tr>
+                    <tr><td><span class="badge-yes">4</span></td><td>Viết yêu cầu gọn trong 4–8 dòng theo <strong>4 nhãn: VIỆC, NGUỒN, KẾT QUẢ, LƯU Ý</strong>.</td></tr>
+                    <tr><td><span class="badge-yes">5</span></td><td>Biết chọn <strong>Model &amp; mức suy nghĩ</strong> hợp lý và mở cuộc trò chuyện mới (<code>+</code>) đúng lúc.</td></tr>
+                    <tr><td><span class="badge-yes">6</span></td><td>Nói lại cho Agent tự sửa ngay khi kết quả chưa đúng và mở file nghiệm thu chéo.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Cột phải: Phương pháp học tập trung thao tác -->
+            <div class="glass-card gsap-stagger" style="display:flex;flex-direction:column;gap:12px;justify-content:space-between;">
+              <div>
+                <h3 style="margin:0 0 10px 0;font-size:1.08rem;"><i class="fa-solid fa-hand-pointer text-primary"></i> Phương Pháp Học Chương 1 (Ưu Tiên Thao Tác)</h3>
+                <div class="rule-callout info" style="margin-bottom:10px;">
+                  <i class="fa-solid fa-images" style="margin-top:2px;"></i>
+                  <div><strong>Học qua ảnh màn hình từng bước:</strong> Mỗi thao tác cài đặt, tạo thư mục, Cut/Paste file và kiểm tra Explorer đều có ảnh minh họa đánh số <code>1 &rarr; 2 &rarr; 3</code> (bấm ảnh để phóng to).</div>
+                </div>
+                <div class="rule-callout ok" style="margin-bottom:10px;">
+                  <i class="fa-solid fa-file-excel" style="margin-top:2px;"></i>
+                  <div><strong>Thực hành trên dữ liệu thật:</strong> Tải trực tiếp file <code>Data thong tin nhan su.xlsx</code> (50 nhân viên) và đối chiếu từng con số sau khi Agent chạy.</div>
+                </div>
+                <div class="rule-callout warn">
+                  <i class="fa-solid fa-arrow-right" style="margin-top:2px;"></i>
+                  <div><strong>Chuyển sang Slide 2 ngay:</strong> Trước khi chạm máy cài đặt, hãy nhìn thật rõ <em>sự khác biệt sống còn</em> giữa AI trên trình duyệt và AI Agent!</div>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;">
+                <button class="btn-copy-oneclick" id="btnJumpToSlide2" style="padding:10px 18px;font-size:0.86rem;">
+                  <i class="fa-solid fa-arrow-right"></i> <span>Xem Trang So Sánh AI vs AI Agent (Slide 2)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 2 (TRANG RIÊNG): AI TRÌNH DUYỆT VS AI AGENT (BÀI 01) ================= -->
+      <section class="slide-page" data-slide="2" id="slide-2">
+        <div class="slide-content">
+          <div class="section-badge gsap-fade">CHẶNG 1 · BÀI 01 (TRANG 1–2)</div>
+          <h2 class="slide-title gsap-fade">AI Chatbot vs AI Agent</h2>
+
+          <!-- HÌNH ẢNH TRỰC QUAN BÊN TRONG MÔ HÌNH AGENT -->
+          <div class="glass-card gsap-fade" style="padding:12px;">
+            <div class="shot-frame hero-wide zoomable-shot" data-caption="AI Chatbot (chỉ có LLM) vs AI Agent (4 khối: Brain + Planning 1→2→3 + Memory + Tools)">
+              <img src="assets/ai04_chuong1/01_ai_vs_agent_visual.jpg" alt="Cấu trúc bên trong AI Agent so với AI Chatbot">
+              <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+            </div>
+          </div>
+
+          <!-- 4 THẺ ICON LỘ RÕ 4 KHỐI BÊN TRONG AGENT -->
+          <div class="icon-compare-grid gsap-stagger">
+            <div class="icon-cmp-card">
+              <div class="icon-cmp-circle"><i class="fa-solid fa-brain"></i></div>
+              <div class="icon-cmp-title">Brain (LLM)</div>
+              <div class="icon-cmp-pair">
+                <span class="cmp-pill-no"><i class="fa-solid fa-xmark"></i> Chatbot: Chỉ đoán chữ</span>
+                <span class="cmp-pill-yes"><i class="fa-solid fa-check"></i> Agent: Hiểu mục tiêu</span>
+              </div>
+            </div>
+
+            <div class="icon-cmp-card">
+              <div class="icon-cmp-circle" style="background:#ecfdf5;color:#059669;"><i class="fa-solid fa-route"></i></div>
+              <div class="icon-cmp-title">Planning (Kế hoạch)</div>
+              <div class="icon-cmp-pair">
+                <span class="cmp-pill-no"><i class="fa-solid fa-xmark"></i> Chatbot: 1 câu / lượt</span>
+                <span class="cmp-pill-yes"><i class="fa-solid fa-check"></i> Agent: Chia bước 1&rarr;2&rarr;3</span>
+              </div>
+            </div>
+
+            <div class="icon-cmp-card">
+              <div class="icon-cmp-circle"><i class="fa-solid fa-database"></i></div>
+              <div class="icon-cmp-title">Memory (Bộ nhớ)</div>
+              <div class="icon-cmp-pair">
+                <span class="cmp-pill-no"><i class="fa-solid fa-xmark"></i> Chatbot: Quên khi dài</span>
+                <span class="cmp-pill-yes"><i class="fa-solid fa-check"></i> Agent: Nhớ file thư mục</span>
+              </div>
+            </div>
+
+            <div class="icon-cmp-card">
+              <div class="icon-cmp-circle" style="background:#fffbeb;color:#d97706;"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+              <div class="icon-cmp-title">Tools (Công cụ)</div>
+              <div class="icon-cmp-pair">
+                <span class="cmp-pill-no"><i class="fa-solid fa-xmark"></i> Chatbot: Copy tay x50</span>
+                <span class="cmp-pill-yes"><i class="fa-solid fa-check"></i> Agent: Xuất 50 file Word</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUY TẮC CHỌN NHANH -->
+          <div class="quick-rule-strip gsap-fade">
+            <div class="rule-callout danger">
+              <i class="fa-solid fa-comments" style="margin-top:2px;"></i>
+              <div><strong>AI Chatbot:</strong> Dùng khi chỉ cần hỏi đáp nhanh 1 câu.</div>
+            </div>
+            <div class="rule-callout ok">
+              <i class="fa-solid fa-robot" style="margin-top:2px;"></i>
+              <div><strong>AI Agent:</strong> Dùng khi cần đọc/ghi file và làm nhiều bước.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 3: CÀI ĐẶT & KHÔNG GIAN LÀM VIỆC (GỘP BÀI 02 + 03) ================= -->
+      <section class="slide-page" data-slide="3" id="slide-3">
+        <div class="slide-content">
+          <div class="section-badge gsap-fade">CHẶNG THỰC HÀNH 1 · GỘP BÀI 02 &amp; BÀI 03 (TRANG 3–8)</div>
+          <h2 class="slide-title gsap-fade">Cài Đặt Antigravity IDE, Tạo Thư Mục &amp; Nhận Diện 4 Vùng Giao Diện</h2>
+          <p class="slide-desc gsap-fade">
+            Thay vì tách rời thành 2 bài nhỏ, học viên thực hành liền mạch từ lúc tải đúng bộ cài, đăng nhập Google, tạo thư mục chuẩn <code>AI-VAN-PHONG</code> cho tới khi mở sẵn sàng giao việc.
+          </p>
+
+          <!-- Sub-tabs điều hướng Slide 2 -->
+          <div class="lesson-tabs" role="tablist">
+            <button class="lesson-tab-btn active" data-tab-group="slide2" data-tab="s2-install">
+              <i class="fa-solid fa-cloud-arrow-down"></i> Phần A: Tải &amp; Cài Antigravity IDE (3 Bước)
+            </button>
+            <button class="lesson-tab-btn" data-tab-group="slide2" data-tab="s2-workspace">
+              <i class="fa-solid fa-folder-open"></i> Phần B: Tạo Thư Mục &amp; 4 Vùng Làm Việc (4 Bước)
+            </button>
+          </div>
+
+          <!-- TAB A: CÀI ĐẶT ANTIGRAVITY -->
+          <div class="lesson-tab-panel active" data-tab-group="slide2" data-panel="s2-install">
+            <div class="rule-callout info" style="margin-bottom:12px;">
+              <i class="fa-solid fa-laptop" style="margin-top:2px;"></i>
+              <div>
+                <strong>Điều kiện máy tính &amp; chi phí:</strong> Windows 10 (64-bit)+ hoặc macOS 12+, có Internet.
+                Tải &amp; cài <strong>miễn phí</strong>, đăng nhập bằng tài khoản Google (bản miễn phí giới hạn lượt dùng trong ngày).
+              </div>
+            </div>
+
+            <div class="steps-visual-grid">
+              <!-- Bước 1A -->
+              <div class="step-guide-card">
+                <div class="step-guide-head">
+                  <div class="step-num-badge">1A</div>
+                  <div>
+                    <h4>Vào antigravity.google/download (Bỏ qua bản 2.0)</h4>
+                    <p>Chọn hệ điều hành <strong>Windows</strong> (hoặc macOS). <strong>Không bấm</strong> vào mục <em>Antigravity 2.0</em> ở đầu trang mà kéo xuống dưới.</p>
+                  </div>
+                </div>
+                <div class="shot-frame zoomable-shot" data-caption="Bước 1A: Chọn Windows và bỏ qua phần Antigravity 2.0 ở đầu trang">
+                  <img src="assets/ai04_chuong1/02_tai_bo_qua_antigravity_2.png" alt="Bỏ qua Antigravity 2.0">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+              </div>
+
+              <!-- Bước 1B -->
+              <div class="step-guide-card">
+                <div class="step-guide-head">
+                  <div class="step-num-badge">1B</div>
+                  <div>
+                    <h4>Tải đúng Antigravity IDE (Standalone)</h4>
+                    <p>Kéo xuống nửa dưới trang, tìm mục <strong>Antigravity IDE (Standalone)</strong> &rarr; bấm <strong>Download for x64</strong> (Mac chọn Apple Silicon / Intel).</p>
+                  </div>
+                </div>
+                <div class="shot-frame zoomable-shot" data-caption="Bước 1B: Tải đúng phiên bản Antigravity IDE (Standalone) for x64">
+                  <img src="assets/ai04_chuong1/03_tai_antigravity_ide_standalone.png" alt="Tải Antigravity IDE Standalone">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+              </div>
+
+              <!-- Bước 2 -->
+              <div class="step-guide-card">
+                <div class="step-guide-head">
+                  <div class="step-num-badge blue">2</div>
+                  <div>
+                    <h4>Chạy bộ cài: Chấp nhận &amp; Next</h4>
+                    <p>Mở file vừa tải (bấm <em>Yes</em> nếu Windows hỏi) &rarr; tick <strong>I accept the agreement</strong> &rarr; <strong>Next</strong> liên tục &rarr; <strong>Install</strong> &rarr; <strong>Finish</strong>.</p>
+                  </div>
+                </div>
+                <div class="shot-frame zoomable-shot" data-caption="Bước 2: Chọn I accept the agreement rồi bấm Next để cài đặt">
+                  <img src="assets/ai04_chuong1/04_cai_dat_chap_nhan_dieu_khoan.png" alt="Setup Antigravity IDE">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+              </div>
+
+              <!-- Bước 3 -->
+              <div class="step-guide-card">
+                <div class="step-guide-head">
+                  <div class="step-num-badge blue">3</div>
+                  <div>
+                    <h4>Đăng nhập bằng tài khoản Google</h4>
+                    <p>Bấm <strong>Continue with Google</strong> &rarr; chọn Gmail công việc/cá nhân &rarr; bấm Cho phép &rarr; Next qua màn hình chào.</p>
+                  </div>
+                </div>
+                <div class="shot-frame zoomable-shot" data-caption="Bước 3: Bấm Continue with Google để đăng nhập">
+                  <img src="assets/ai04_chuong1/05_dang_nhap_google.jpg" alt="Đăng nhập Google">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-guide-card" style="margin-top:1rem;">
+              <div class="step-guide-head">
+                <div class="step-num-badge amber"><i class="fa-solid fa-check"></i></div>
+                <div>
+                  <h4>Kết quả sau khi cài &amp; đăng nhập xong</h4>
+                  <p>Màn hình chính hiện nút <strong>Open Folder</strong> ở giữa và <strong>Khung Agent</strong> bên phải. Nếu giao diện khác hẳn, kiểm tra xem có tải nhầm bản 2.0 hay không.</p>
+                </div>
+              </div>
+              <div class="shot-frame zoomable-shot" data-caption="Màn hình Antigravity IDE sau khi cài đặt & đăng nhập thành công">
+                <img src="assets/ai04_chuong1/06_man_hinh_chao_antigravity.png" alt="Màn hình Antigravity sau khi cài xong">
+                <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB B: TẠO THƯ MỤC & 4 VÙNG GIAO DIỆN -->
+          <div class="lesson-tab-panel" data-tab-group="slide2" data-panel="s2-workspace">
+            <div class="rule-callout warn" style="margin-bottom:12px;">
+              <i class="fa-solid fa-shield-halved" style="margin-top:2px;"></i>
+              <div>
+                <strong>Tại sao phải tạo thư mục riêng?</strong> Agent chỉ đọc/ghi file bên trong thư mục bạn mở (an toàn cho file riêng tư, tìm nhanh ít nhầm).
+                Quy tắc đặt tên: <strong>VIẾT HOA, KHÔNG DẤU, DÙNG GẠCH NGANG</strong> (<code>AI-VAN-PHONG</code>) để Agent không đọc sai đường dẫn.
+              </div>
+            </div>
+
+            <div class="steps-visual-grid">
+              <!-- Bước 1 -->
+              <div class="step-guide-card">
+                <div class="step-guide-head">
+                  <div class="step-num-badge">1</div>
+                  <div>
+                    <h4>Tạo thư mục AI-VAN-PHONG trên Desktop</h4>
+                    <p>Chuột phải chỗ trống trên <strong>Desktop</strong> &rarr; <strong>New</strong> &rarr; <strong>Folder</strong> &rarr; gõ <code>AI-VAN-PHONG</code> rồi nhấn Enter.</p>
+                  </div>
+                </div>
+                <div class="shot-frame zoomable-shot" data-caption="Bước 1: Tạo thư mục AI-VAN-PHONG trên màn hình Desktop">
+                  <img src="assets/ai04_chuong1/07_tao_thu_muc_desktop.jpg" alt="Tạo thư mục trên Desktop">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+              </div>
+
+              <!-- Bước 2 -->
+              <div class="step-guide-card">
+                <div class="step-guide-head">
+                  <div class="step-num-badge">2</div>
+                  <div>
+                    <h4>Mở thư mục trong Antigravity</h4>
+                    <p>Bấm nút xanh <strong>Open Folder</strong> (hoặc menu <code>File &rarr; Open Folder</code>) &rarr; chọn <code>Desktop &rarr; AI-VAN-PHONG</code> &rarr; <strong>Select Folder</strong>.</p>
+                  </div>
+                </div>
+                <div class="shot-frame zoomable-shot" data-caption="Bước 2: Bấm nút Open Folder trên màn hình chính">
+                  <img src="assets/ai04_chuong1/08_bam_open_folder.png" alt="Nút Open Folder">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+              </div>
+
+              <!-- Bước 3 -->
+              <div class="step-guide-card">
+                <div class="step-guide-head">
+                  <div class="step-num-badge blue">3</div>
+                  <div>
+                    <h4>Xác nhận tin cậy thư mục</h4>
+                    <p>Hộp thoại bảo mật hiện lên, bấm <strong>Yes, I trust the authors</strong> (vì đây là thư mục do chính bạn tạo).</p>
+                  </div>
+                </div>
+                <div class="shot-frame zoomable-shot" data-caption="Bước 3: Bấm Yes, I trust the authors để bật đầy đủ tính năng cho Agent">
+                  <img src="assets/ai04_chuong1/09_xac_nhan_trust_folder.png" alt="Xác nhận Yes I trust the authors">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bước 4: Toàn cảnh 4 vùng làm việc -->
+            <div class="step-guide-card" style="margin-top:1rem;">
+              <div class="step-guide-head">
+                <div class="step-num-badge amber">4</div>
+                <div>
+                  <h4>Làm chủ đúng 4 vùng trên màn hình Antigravity (Các nút khác bỏ qua)</h4>
+                  <p>Kiểm tra đủ 3 dấu hiệu: Explorer có <code>AI-VAN-PHONG</code>, tiêu đề ghi <code>AI-VAN-PHONG - Antigravity IDE</code>, ô nhập có dòng mờ <code>Ask anything</code>.</p>
+                </div>
+              </div>
+              <div class="shot-frame zoomable-shot" data-caption="Toàn cảnh 4 vùng làm việc cốt lõi trong Antigravity IDE">
+                <img src="assets/ai04_chuong1/10_bon_vung_giao_dien_antigravity.png" alt="4 vùng giao diện Antigravity IDE">
+                <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+              </div>
+              <div class="regions-grid-4">
+                <div class="region-chip-card">
+                  <h5><i class="fa-solid fa-folder-tree"></i> 1. Explorer</h5>
+                  <p>Hiển thị toàn bộ file trong <code>AI-VAN-PHONG</code>. Agent chỉ đọc được file đã hiện ở đây.</p>
+                </div>
+                <div class="region-chip-card">
+                  <h5><i class="fa-solid fa-robot"></i> 2. Khung Agent</h5>
+                  <p>Nơi bạn giao việc, xem Agent đang làm bước gì và đọc báo cáo kết quả.</p>
+                </div>
+                <div class="region-chip-card">
+                  <h5><i class="fa-solid fa-keyboard"></i> 3. Ô nhập yêu cầu</h5>
+                  <p>Gõ lệnh tại đây. Nhấn <code>Shift + Enter</code> để xuống dòng, <code>Enter</code> để gửi.</p>
+                </div>
+                <div class="region-chip-card">
+                  <h5><i class="fa-solid fa-microchip"></i> 4. Tên Model</h5>
+                  <p>Bộ máy AI mà Agent đang dùng. Ban đầu giữ nguyên model mặc định.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 4: GIAO VIỆC ĐẦU TIÊN (BÀI 04) ================= -->
+      <section class="slide-page" data-slide="4" id="slide-4">
+        <div class="slide-content">
+          <div class="section-badge gsap-fade">CHẶNG THỰC HÀNH 2 · BÀI 04 (TRANG 9–14)</div>
+          <h2 class="slide-title gsap-fade">Thực Hành Giao Việc Đầu Tiên: Từ Excel Nhân Sự Ra File Báo Cáo Word</h2>
+          <p class="slide-desc gsap-fade">
+            Đưa file dữ liệu vào đúng thư mục <code>AI-VAN-PHONG</code>, thử nghiệm đối chứng giữa <strong>yêu cầu mơ hồ</strong> và <strong>yêu cầu chuẩn 4 nhãn</strong>, rồi mở file Word nghiệm thu từng con số.
+          </p>
+
+          <!-- Thanh tải file dữ liệu mẫu -->
+          <div class="download-excel-bar">
+            <div>
+              <strong style="color:#065f46;font-size:0.92rem;"><i class="fa-solid fa-file-excel"></i> File Thực Hành Chuẩn Giáo Trình: <code>Data thong tin nhan su.xlsx</code></strong>
+              <div style="font-size:0.8rem;color:#334155;margin-top:2px;">
+                Gồm 2 trang tính: <code>Danh muc NV</code> (50 nhân viên NV001–NV050, dùng ở bài này) &amp; <code>Quyết định tăng lương</code> (bảng khác, không dùng).
+              </div>
+            </div>
+            <a href="assets/ai04_chuong1/Data thong tin nhan su.xlsx" download="Data thong tin nhan su.xlsx" class="btn-download-file">
+              <i class="fa-solid fa-download"></i> Tải File Excel Thực Hành
+            </a>
+          </div>
+
+          <div class="lesson-tabs" role="tablist">
+            <button class="lesson-tab-btn active" data-tab-group="slide3" data-tab="s3-prep">
+              <i class="fa-solid fa-truck-fast"></i> Bước 1–3: Chuyển File Vào AI-VAN-PHONG &amp; Kiểm Tra Explorer
+            </button>
+            <button class="lesson-tab-btn" data-tab-group="slide3" data-tab="s3-run">
+              <i class="fa-solid fa-terminal"></i> Bước 4–5: Giao Việc (Thử Sai vs Chuẩn) &amp; Đối Chiếu Kết Quả
+            </button>
+          </div>
+
+          <!-- TAB 1: CHUYỂN FILE -->
+          <div class="lesson-tab-panel active" data-tab-group="slide3" data-panel="s3-prep">
+            <div class="steps-visual-grid">
+              <div class="step-guide-card">
+                <div class="step-guide-head">
+                  <div class="step-num-badge">1</div>
+                  <div>
+                    <h4>Tải file Data thong tin nhan su.xlsx</h4>
+                    <p>Tải file về máy (chuột phải &rarr; <strong>Tải xuống / Download</strong> hoặc bấm nút tải xanh ở trên). File sẽ nằm trong thư mục <code>Downloads</code>.</p>
+                  </div>
+                </div>
+                <div class="shot-frame zoomable-shot" data-caption="Bước 1: Chuột phải vào file Data thong tin nhan su.xlsx chọn Tải xuống">
+                  <img src="assets/ai04_chuong1/11_tai_file_excel_nhan_su.png" alt="Tải file Excel nhân sự">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+              </div>
+
+              <div class="step-guide-card">
+                <div class="step-guide-head">
+                  <div class="step-num-badge">2A</div>
+                  <div>
+                    <h4>Mở File Explorer &amp; vào mục Downloads</h4>
+                    <p>Bấm biểu tượng thư mục màu vàng trên thanh tác vụ Windows, chọn <strong>Downloads</strong> ở cột trái — file nằm ở nhóm <em>Today</em>.</p>
+                  </div>
+                </div>
+                <div class="shot-frame strip zoomable-shot" data-caption="Biểu tượng File Explorer màu vàng trên thanh tác vụ">
+                  <img src="assets/ai04_chuong1/12_mo_file_explorer_taskbar.png" alt="Biểu tượng File Explorer">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+                <div class="shot-frame zoomable-shot" data-caption="Bước 2A: Chọn Downloads bên trái để thấy Data thong tin nhan su.xlsx">
+                  <img src="assets/ai04_chuong1/13_file_trong_downloads.png" alt="File trong Downloads">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+              </div>
+
+              <div class="step-guide-card">
+                <div class="step-guide-head">
+                  <div class="step-num-badge blue">2B</div>
+                  <div>
+                    <h4>Cut (Ctrl + X) và Paste (Ctrl + V) sang AI-VAN-PHONG</h4>
+                    <p>Chuột phải file chọn <strong>Cut</strong> &rarr; mở <code>Desktop &rarr; AI-VAN-PHONG</code> &rarr; chuột phải vùng trống chọn <strong>Paste</strong>.</p>
+                  </div>
+                </div>
+                <div class="shot-frame zoomable-shot" data-caption="Bước 2B: Chuột phải vào file trong Downloads chọn Cut (Ctrl + X)">
+                  <img src="assets/ai04_chuong1/14_cut_file_khoi_downloads.png" alt="Cut file khỏi Downloads">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+                <div class="shot-frame zoomable-shot" data-caption="Bước 2C: Vào Desktop > AI-VAN-PHONG rồi Paste (Ctrl + V)">
+                  <img src="assets/ai04_chuong1/15_paste_vao_ai_van_phong.png" alt="Paste vào AI-VAN-PHONG">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+              </div>
+
+              <div class="step-guide-card">
+                <div class="step-guide-head">
+                  <div class="step-num-badge amber">3</div>
+                  <div>
+                    <h4>Kiểm tra Antigravity đã thấy file</h4>
+                    <p>Cột <strong>Explorer</strong> bên trái Antigravity phải hiện dòng <code>Data thong tin nhan su.xlsx</code>. Nếu chưa thấy: chuột phải vào Explorer &rarr; <strong>Refresh</strong>.</p>
+                  </div>
+                </div>
+                <div class="shot-frame zoomable-shot" data-caption="Bước 3: Explorer của Antigravity đã hiển thị file Excel thực hành">
+                  <img src="assets/ai04_chuong1/16_kiem_tra_file_trong_explorer.png" alt="File hiện trong Explorer">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+                <div class="rule-callout info">
+                  <i class="fa-solid fa-eye" style="margin-top:2px;"></i>
+                  <div><strong>Nguyên tắc:</strong> Agent chỉ đọc được file nào đã hiện rõ trong khung Explorer này.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: GIAO VIỆC & ĐỐI CHIẾU -->
+          <div class="lesson-tab-panel" data-tab-group="slide3" data-panel="s3-run">
+            <div class="grid-2-col" style="align-items:stretch;">
+              <!-- Cột trái: Yêu cầu chưa tốt -->
+              <div class="glass-card" style="border-color:#fecdd3;display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <h3 style="margin:0;color:#be123c;font-size:1rem;"><i class="fa-solid fa-circle-xmark"></i> Cách 1: Yêu Cầu Chưa Tốt</h3>
+                  <span class="badge-no">4 chỗ hổng</span>
+                </div>
+                <div class="rule-callout danger">
+                  <i class="fa-solid fa-quote-left" style="margin-top:2px;"></i>
+                  <div><code>"Đọc file Excel rồi cho tôi biết thông tin nhân sự."</code></div>
+                </div>
+                <div class="shot-frame zoomable-shot" data-caption="Hậu quả lệnh mơ hồ: Agent trả lời dài trong chat, đọc cả 2 sheet và không tạo file Word">
+                  <img src="assets/ai04_chuong1/17_yeu_cau_chua_tot_chat.png" alt="Kết quả yêu cầu chưa tốt">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+                <div class="clean-table-wrap">
+                  <table class="clean-table" style="font-size:0.8rem;">
+                    <thead>
+                      <tr><th>Chỗ hổng</th><th>Hậu quả thực tế</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Không nói trang tính</td><td>Đọc lẫn cả trang <em>Quyết định tăng lương</em></td></tr>
+                      <tr><td>Không nói cần gì</td><td>Tự kể tuổi, quỹ lương, top 10 người... khó tìm số cần</td></tr>
+                      <tr><td>Không nói lưu ở đâu</td><td>Trả lời trong chat, Explorer vẫn không có file mới</td></tr>
+                      <tr><td>Không nói tên file</td><td>Thư mục có nhiều file thì Agent phải đoán mò</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Cột phải: Yêu cầu tốt 4 nhãn & kết quả -->
+              <div class="glass-card" style="border-color:#a7f3d0;display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <h3 style="margin:0;color:#047857;font-size:1rem;"><i class="fa-solid fa-circle-check"></i> Cách 2: Yêu Cầu Chuẩn 4 Nhãn</h3>
+                  <span class="badge-yes">Tạo đúng file Word</span>
+                </div>
+                <div class="prompt-box-pro">
+                  <div class="prompt-box-head">
+                    <span><i class="fa-solid fa-terminal"></i> Shift + Enter xuống dòng · Enter để gửi</span>
+                    <button class="btn-copy-oneclick" data-copy-target="promptBai04">
+                      <i class="fa-regular fa-copy"></i> <span>Sao chép</span>
+                    </button>
+                  </div>
+                  <pre class="prompt-box-code" id="promptBai04">VIỆC: Đếm và phân loại nhân viên
+NGUỒN: Trang tính "Danh muc NV" trong file Data thong tin nhan su.xlsx
+KẾT QUẢ: Lưu vào file bao-cao-nhan-su.docx trong cùng thư mục
+LƯU Ý: Cho tôi biết tổng số nhân viên, số nam và số nữ, và số người theo từng mức thời hạn hợp đồng</pre>
+                </div>
+
+                <div class="steps-visual-grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-top:0;">
+                  <div class="shot-frame zoomable-shot" data-caption="Gõ yêu cầu 4 nhãn vào ô nhập và bấm nút gửi">
+                    <img src="assets/ai04_chuong1/18_yeu_cau_tot_4_nhan.png" alt="Gõ yêu cầu tốt 4 nhãn">
+                    <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                  </div>
+                  <div class="shot-frame zoomable-shot" data-caption="Explorer xuất hiện file bao-cao-nhan-su.docx sau 1-2 phút">
+                    <img src="assets/ai04_chuong1/19_explorer_co_file_word.png" alt="File bao-cao-nhan-su.docx trong Explorer">
+                    <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                  </div>
+                </div>
+
+                <div class="shot-frame zoomable-shot" data-caption="Mở file bao-cao-nhan-su.docx bằng Word và đối chiếu con số chuẩn">
+                  <img src="assets/ai04_chuong1/20_ket_qua_word_chuan.png" alt="Kết quả trong Word">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+
+                <div class="clean-table-wrap">
+                  <table class="clean-table" style="font-size:0.8rem;">
+                    <thead>
+                      <tr><th>Nội dung nghiệm thu</th><th>Kết quả chuẩn (phải khớp 100%)</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><strong>Tổng số nhân viên</strong></td><td><strong>50 người</strong> (mã <code>NV001</code> &rarr; <code>NV050</code>)</td></tr>
+                      <tr><td><strong>Giới tính</strong></td><td><strong>37 nam</strong> · <strong>13 nữ</strong></td></tr>
+                      <tr><td><strong>Thời hạn hợp đồng</strong></td><td>12T: <strong>28</strong> | 24T: <strong>9</strong> | 36T: <strong>7</strong> | Số <code>0</code> (Không XĐTH): <strong>6</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 5: TOKEN, CHỌN MODEL & CÔNG THỨC 4 NHÃN (BÀI 05) ================= -->
+      <section class="slide-page" data-slide="5" id="slide-5">
+        <div class="slide-content">
+          <div class="section-badge gsap-fade">CHẶNG 3 · BÀI 05 (TRANG 15–17)</div>
+          <h2 class="slide-title gsap-fade">Token Là Gì, Chọn Model Khác Nhau &amp; Công Thức 4 Nhãn</h2>
+
+          <!-- Sub-tabs điều hướng Slide 5 -->
+          <div class="lesson-tabs" role="tablist">
+            <button class="lesson-tab-btn active" data-tab-group="slide5" data-tab="s5-token-model">
+              <i class="fa-solid fa-cubes"></i> Phần A: Token, Bàn Làm Việc &amp; Chọn Model
+            </button>
+            <button class="lesson-tab-btn" data-tab-group="slide5" data-tab="s5-4labels">
+              <i class="fa-solid fa-tags"></i> Phần B: Công Thức 4 Nhãn &amp; 3 Lỗi Hay Gặp
+            </button>
+          </div>
+
+          <!-- TAB A: TOKEN & CHỌN MODEL (TRÌNH BÀY TRỰC QUAN BẰNG ẢNH & ICON) -->
+          <div class="lesson-tab-panel active" data-tab-group="slide5" data-panel="s5-token-model">
+            <div class="grid-2-col" style="align-items:stretch;">
+              <!-- Cột trái: Token & Bàn Làm Việc -->
+              <div class="glass-card" style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <h3 style="margin:0;font-size:1.05rem;"><i class="fa-solid fa-cubes text-warning"></i> Token &amp; Bàn Làm Việc Có Hạn</h3>
+                  <span class="badge-yes" style="background:#fef3c7;color:#92400e;">Nhấn ảnh để phóng to</span>
+                </div>
+
+                <div class="shot-frame zoomable-shot" style="border:none;padding:0;background:#ffffff;" data-caption="Token là từng mẩu chữ/file được cắt nhỏ xếp lên Bàn Ngữ Cảnh — bàn đầy thì phần cũ bị rơi ra ngoài">
+                  <img src="assets/ai04_chuong1/02_token_ban_lam_viec.jpg" alt="Minh họa Token và Bàn làm việc có hạn" style="max-height:290px;">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+                  <div class="icon-cmp-card" style="padding:10px;gap:6px;">
+                    <div class="icon-cmp-circle" style="width:36px;height:36px;font-size:1rem;"><i class="fa-solid fa-puzzle-piece"></i></div>
+                    <div style="font-size:0.8rem;font-weight:800;color:#0f172a;">Token = Mẩu chữ</div>
+                    <div style="font-size:0.73rem;color:#64748b;">Tiếng Việt tốn nhiều hơn</div>
+                  </div>
+                  <div class="icon-cmp-card" style="padding:10px;gap:6px;">
+                    <div class="icon-cmp-circle" style="width:36px;height:36px;font-size:1rem;background:#fff1f2;color:#e11d48;"><i class="fa-solid fa-chair"></i></div>
+                    <div style="font-size:0.8rem;font-weight:800;color:#0f172a;">Bàn đầy = Quên</div>
+                    <div style="font-size:0.73rem;color:#64748b;">Thư mục chỉ để file cần</div>
+                  </div>
+                  <div class="icon-cmp-card" style="padding:10px;gap:6px;">
+                    <div class="icon-cmp-circle" style="width:36px;height:36px;font-size:1rem;background:#ecfdf5;color:#059669;"><i class="fa-solid fa-plus"></i></div>
+                    <div style="font-size:0.8rem;font-weight:800;color:#0f172a;">Xong việc bấm +</div>
+                    <div style="font-size:0.73rem;color:#64748b;">Dọn sạch bàn cho việc mới</div>
+                  </div>
+                </div>
+
+                <div class="shot-frame strip zoomable-shot" data-caption="Thao tác: Bấm dấu cộng (+) góc trên khung Agent để mở cuộc trò chuyện mới">
+                  <img src="assets/ai04_chuong1/23_nut_cuoc_tro_chuyen_moi.png" alt="Nút mở cuộc trò chuyện mới">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+              </div>
+
+              <!-- Cột phải: Tầm quan trọng khi chọn Model & Mức suy nghĩ -->
+              <div class="glass-card" style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <h3 style="margin:0;font-size:1.05rem;"><i class="fa-solid fa-sliders text-primary"></i> Chọn Model &amp; Mức Suy Nghĩ</h3>
+                  <span class="badge-yes">Khác nhau về tốc độ &amp; độ sâu</span>
+                </div>
+
+                <div class="shot-frame zoomable-shot" style="border:none;padding:0;background:#ffffff;" data-caption="So sánh Fast Model · Low (nhanh, tiết kiệm token) vs Pro Model · High (chính xác cao với việc khó)">
+                  <img src="assets/ai04_chuong1/03_chon_model_suy_nghi.jpg" alt="So sánh tầm quan trọng của việc chọn Model và mức suy nghĩ" style="max-height:290px;">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <div class="rule-callout info" style="padding:10px;">
+                    <i class="fa-solid fa-bolt" style="margin-top:2px;"></i>
+                    <div><strong>Nhanh · Low:</strong> Việc rõ quy tắc, lặp nhiều &rarr; <em>tiết kiệm token</em>.</div>
+                  </div>
+                  <div class="rule-callout ok" style="padding:10px;background:#f5f3ff;border-color:#ddd6fe;color:#5b21b6;">
+                    <i class="fa-solid fa-brain" style="margin-top:2px;"></i>
+                    <div><strong>Mạnh · High:</strong> Việc khó, nhiều ràng buộc &rarr; <em>chính xác hơn</em>.</div>
+                  </div>
+                </div>
+
+                <div class="shot-frame strip zoomable-shot" style="min-height:110px;" data-caption="Thao tác: Bấm tên Model dưới ô nhập -> Chọn Model -> Chọn Low / Medium / High">
+                  <img src="assets/ai04_chuong1/24_chon_model_muc_suy_nghi.png" alt="Menu chọn Model và mức suy nghĩ" style="max-height:110px;">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB B: CÔNG THỨC 4 NHÃN & 3 LỖI HAY GẶP -->
+          <div class="lesson-tab-panel" data-tab-group="slide5" data-panel="s5-4labels">
+            <div class="grid-2-col" style="align-items:stretch;">
+              <div class="glass-card" style="display:flex;flex-direction:column;gap:12px;">
+                <h3 style="margin:0;font-size:1.05rem;"><i class="fa-solid fa-tags text-primary"></i> Công Thức 4 Nhãn (4–8 Dòng)</h3>
+                <div class="shot-frame zoomable-shot" data-caption="Bảng 4 phần của một yêu cầu rõ ràng: VIỆC - NGUỒN - KẾT QUẢ - LƯU Ý">
+                  <img src="assets/ai04_chuong1/21_bang_4_nhan_yeu_cau.png" alt="Bảng 4 nhãn yêu cầu">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+                <div class="rule-callout ok">
+                  <i class="fa-solid fa-comment-dots" style="margin-top:2px;"></i>
+                  <div><strong>Khi sửa kết quả:</strong> Chỉ cần <strong>1 câu ngắn</strong> (Agent vẫn nhớ việc vừa làm).</div>
+                </div>
+              </div>
+
+              <div class="glass-card" style="display:flex;flex-direction:column;gap:10px;justify-content:center;">
+                <h3 style="margin:0;font-size:1.05rem;"><i class="fa-solid fa-triangle-exclamation text-danger"></i> 3 Lỗi Hay Gặp &amp; Cách Tránh</h3>
+                <div class="rule-callout danger">
+                  <i class="fa-solid fa-layer-group" style="margin-top:2px;"></i>
+                  <div><strong>Gộp nhiều việc (&gt; 10 dòng):</strong> Mỗi lượt chỉ giao 1 việc, kiểm xong mới giao tiếp.</div>
+                </div>
+                <div class="rule-callout warn">
+                  <i class="fa-solid fa-wand-magic-sparkles" style="margin-top:2px;"></i>
+                  <div><strong>Từ chung chung ("làm đẹp"):</strong> Nói cụ thể (<em>tiêu đề in đậm, số tiền có dấu chấm</em>).</div>
+                </div>
+                <div class="rule-callout info">
+                  <i class="fa-solid fa-file-export" style="margin-top:2px;"></i>
+                  <div><strong>Quên nhãn KẾT QUẢ:</strong> Luôn ghi rõ tên file + đuôi file + nơi lưu.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 6: KHI AGENT LÀM CHƯA ĐÚNG (BÀI 06) ================= -->
+      <section class="slide-page" data-slide="6" id="slide-6">
+        <div class="slide-content">
+          <div class="section-badge gsap-fade">CHẶNG THỰC HÀNH 3 · BÀI 06 (TRANG 18)</div>
+          <h2 class="slide-title gsap-fade">Khi Agent Làm Chưa Đúng: 4 Lỗi Thực Tế &amp; Cách Sửa Ngay Trong 1 Câu</h2>
+          <p class="slide-desc gsap-fade">
+            Kết quả bị lệch là chuyện bình thường. <strong>Không cần xóa làm lại từ đầu</strong> — hãy gõ tiếp vào ô nhập, nói rõ chỗ sai và cần sửa thành gì.
+          </p>
+
+          <!-- Spotlight ảnh thực tế sửa lỗi lưu file -->
+          <div class="glass-card gsap-fade" style="margin-bottom:1.1rem;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <h3 style="margin:0;font-size:1.02rem;"><i class="fa-solid fa-wand-magic-sparkles text-success"></i> Minh Chứng Thực Tế: Nhắc 1 Câu Để Agent Xuất File Word Ngay</h3>
+              <span class="badge-yes">Không cần chạy lại từ đầu</span>
+            </div>
+            <div class="shot-frame zoomable-shot" data-caption="Gõ tiếp 1 câu nhắc lưu file -> Agent tự chạy script tạo thong-tin-nhan-su.docx hiện trong Explorer">
+              <img src="assets/ai04_chuong1/25_sua_loi_xuat_file_word.png" alt="Agent tạo file sau một câu nhắc">
+              <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+            </div>
+          </div>
+
+          <!-- 4 tình huống sửa lỗi -->
+          <div class="troubleshoot-grid gsap-stagger">
+            <!-- Lỗi 1 -->
+            <div class="trouble-card">
+              <span class="trouble-tag err"><i class="fa-solid fa-comment-slash"></i> Tình huống 1: Chỉ trả lời trong chat, không tạo file</span>
+              <p style="font-size:0.83rem;color:#475569;margin:0;">Do quên ghi <code>KẾT QUẢ</code>. Gõ tiếp ngay câu này vào ô chat:</p>
+              <div class="prompt-box-pro">
+                <div class="prompt-box-head">
+                  <span>Câu lệnh sửa</span>
+                  <button class="btn-copy-oneclick" data-copy-target="fix1"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
+                </div>
+                <pre class="prompt-box-code" id="fix1">Hãy lưu kết quả vừa rồi thành file Word tên thong-tin-nhan-su.docx trong thư mục làm việc.</pre>
+              </div>
+            </div>
+
+            <!-- Lỗi 2 -->
+            <div class="trouble-card">
+              <span class="trouble-tag err"><i class="fa-solid fa-file-circle-question"></i> Tình huống 2: Agent báo không tìm thấy file</span>
+              <p style="font-size:0.83rem;color:#475569;margin:0;">File chưa nằm trong <code>AI-VAN-PHONG</code> hoặc bạn gõ nhầm tên/thiếu đuôi.</p>
+              <div class="rule-callout info">
+                <i class="fa-solid fa-hand-point-right" style="margin-top:2px;"></i>
+                <div><strong>Cách xử lý:</strong> Mở cột <strong>Explorer</strong> bên trái, chép <em>chính xác từng ký tự</em> tên file đang hiện (kể cả phần đuôi <code>.xlsx</code>) dán vào nhãn <code>NGUỒN</code>.</div>
+              </div>
+            </div>
+
+            <!-- Lỗi 3 -->
+            <div class="trouble-card">
+              <span class="trouble-tag err"><i class="fa-solid fa-calculator"></i> Tình huống 3: Con số không khớp với file gốc</span>
+              <p style="font-size:0.83rem;color:#475569;margin:0;">Bảng có dòng trống, dòng tiêu đề phụ hoặc sheet khác làm Agent đếm lẫn.</p>
+              <div class="prompt-box-pro">
+                <div class="prompt-box-head">
+                  <span>Câu lệnh khóa phạm vi đếm</span>
+                  <button class="btn-copy-oneclick" data-copy-target="fix3"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
+                </div>
+                <pre class="prompt-box-code" id="fix3">Kiểm tra lại. Chỉ đếm những dòng có mã nhân viên bắt đầu bằng NV, bỏ qua dòng trống và dòng tiêu đề.</pre>
+              </div>
+            </div>
+
+            <!-- Lỗi 4 -->
+            <div class="trouble-card">
+              <span class="trouble-tag err"><i class="fa-solid fa-scissors"></i> Tình huống 4: Agent làm thừa (vẽ thêm biểu đồ/bảng phụ)</span>
+              <p style="font-size:0.83rem;color:#475569;margin:0;">Bạn chỉ nhờ đếm mà Agent tự thêm phần phân tích dư thừa. Khóa ngay bằng:</p>
+              <div class="prompt-box-pro">
+                <div class="prompt-box-head">
+                  <span>Câu lệnh giới hạn LƯU Ý</span>
+                  <button class="btn-copy-oneclick" data-copy-target="fix4"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
+                </div>
+                <pre class="prompt-box-code" id="fix4">Chỉ trả lời đúng ba câu hỏi trên, không thêm phần nào khác.</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="rule-callout warn" style="margin-top:1rem;">
+            <i class="fa-solid fa-triangle-exclamation" style="margin-top:2px;"></i>
+            <div>
+              <strong>Thói quen vàng phải rèn từ Chương 1:</strong> Mỗi lần Agent báo <em>"đã xong"</em>, <strong>luôn mở file kết quả ra kiểm tra</strong>. Lời Agent báo xong chưa phải bằng chứng là kết quả đúng!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 7: TÓM TẮT & BÀI TẬP THỰC HÀNH TẠI LỚP ================= -->
+      <section class="slide-page" data-slide="7" id="slide-7">
+        <div class="slide-content">
+          <div class="section-badge gsap-fade">TỔNG KẾT CHƯƠNG 1 &amp; KIỂM TRA TAY NGHỀ (TRANG 19)</div>
+          <h2 class="slide-title gsap-fade">6 Điều Cốt Lõi Cần Nhớ &amp; Thử Thách Thực Hành Tại Lớp</h2>
+          <p class="slide-desc gsap-fade">
+            Hoàn thành đủ 6 đầu mục kiểm tra và tự chạy bài thực hành mở rộng trước khi bước sang <strong>Chương 2: Sinh 50 Hợp Đồng Lao Động Hàng Loạt</strong>.
+          </p>
+
+          <div class="grid-2-col" style="align-items:stretch;">
+            <!-- Cột trái: Checklist tương tác 6 ý tóm tắt chương -->
+            <div class="glass-card gsap-stagger" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 style="margin:0;font-size:1.05rem;"><i class="fa-solid fa-list-check text-success"></i> Checklist Hoàn Thành Chương 1</h3>
+                <span id="checklistProgressBadge" class="badge-yes">0 / 6 đã xong</span>
+              </div>
+              <div class="checklist-interactive" id="ch1Checklist">
+                <label class="check-row-item">
+                  <input type="checkbox">
+                  <span><strong>1.</strong> Hiểu bản chất AI Agent: tự mở file, xử lý nhiều bước và ghi kết quả ra file trên máy.</span>
+                </label>
+                <label class="check-row-item">
+                  <input type="checkbox">
+                  <span><strong>2.</strong> Cài đúng <em>Antigravity IDE (Standalone)</em> và đăng nhập tài khoản Google thành công.</span>
+                </label>
+                <label class="check-row-item">
+                  <input type="checkbox">
+                  <span><strong>3.</strong> Tạo thư mục <code>Desktop\AI-VAN-PHONG</code> và mở bằng <code>Open Folder &rarr; Yes, I trust the authors</code>.</span>
+                </label>
+                <label class="check-row-item">
+                  <input type="checkbox">
+                  <span><strong>4.</strong> Phân biệt thành thạo 4 vùng: <em>Explorer, Khung Agent, Ô nhập, Tên Model</em> &amp; nút <code>+</code> New Chat.</span>
+                </label>
+                <label class="check-row-item">
+                  <input type="checkbox">
+                  <span><strong>5.</strong> Giao việc thành công theo 4 nhãn <code>VIỆC / NGUỒN / KẾT QUẢ / LƯU Ý</code> (4–8 dòng) ra file Word.</span>
+                </label>
+                <label class="check-row-item">
+                  <input type="checkbox">
+                  <span><strong>6.</strong> Biết cách sửa lỗi ngay bằng 1 câu ngắn và luôn mở file kết quả ra kiểm tra chéo.</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Cột phải: Thử thách thực hành tại lớp -->
+            <div class="glass-card gsap-stagger" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 style="margin:0;font-size:1.05rem;"><i class="fa-solid fa-trophy text-warning"></i> Bài Tập Thực Hành Tại Lớp (10 Phút)</h3>
+                <span class="badge-yes" style="background:#fef3c7;color:#92400e;">Thực hành độc lập</span>
+              </div>
+              <p style="font-size:0.86rem;color:#334155;margin:0;">
+                <strong>Yêu cầu:</strong> Bấm dấu <strong>+</strong> mở cuộc trò chuyện mới trong Antigravity. Sử dụng chính file <code>Data thong tin nhan su.xlsx</code> trong thư mục <code>AI-VAN-PHONG</code> để tự thống kê theo <strong>Vị trí công việc &amp; Mức lương chính</strong>.
+              </p>
+
+              <div class="prompt-box-pro">
+                <div class="prompt-box-head">
+                  <span><i class="fa-solid fa-terminal"></i> Mẫu gợi ý 4 nhãn (Thử tự gõ trước khi copy!)</span>
+                  <button class="btn-copy-oneclick" data-copy-target="practicePromptCh1">
+                    <i class="fa-regular fa-copy"></i> <span>Sao chép</span>
+                  </button>
+                </div>
+                <pre class="prompt-box-code" id="practicePromptCh1">VIỆC: Thống kê nhân sự theo vị trí công việc và mức lương chính
+NGUỒN: Trang tính "Danh muc NV" trong file Data thong tin nhan su.xlsx
+KẾT QUẢ: Lưu vào file thong-ke-luong.docx trong cùng thư mục
+LƯU Ý: Chỉ đếm dòng có mã nhân viên bắt đầu bằng NV, trình bày thành bảng, số tiền có dấu chấm ngăn cách hàng nghìn, không vẽ biểu đồ</pre>
+              </div>
+
+              <div class="rule-callout ok">
+                <i class="fa-solid fa-magnifying-glass" style="margin-top:2px;"></i>
+                <div>
+                  <strong>Nghiệm thu bắt buộc:</strong> Sau khi Explorer hiện <code>thong-ke-luong.docx</code>, mở bằng Word kiểm tra xem tổng số dòng có đúng <strong>50 nhân viên</strong> không và định dạng số tiền đã có dấu phân cách chưa!
+                </div>
+              </div>
+
+              <div class="rule-callout info">
+                <i class="fa-solid fa-forward-step" style="margin-top:2px;"></i>
+                <div>
+                  <strong>Chuẩn bị Chương 2:</strong> Tiếp theo học viên sẽ dùng chính thư mục <code>AI-VAN-PHONG</code> này để sinh tự động <strong>50 bản Hợp đồng Lao động</strong> từ file Word mẫu và bảng Excel!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SPEAKER NOTES DRAWER -->
+    <aside class="speaker-drawer" id="speakerDrawer">
+      <div class="drawer-header">
+        <div class="drawer-title">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>KỊCH BẢN SƯ PHẠM GIẢNG VIÊN (AI-04 CHƯƠNG 1)</span>
+        </div>
+        <div class="drawer-tools">
+          <span class="slide-indicator-tag" id="drawerSlideTag">Slide 1 / 7</span>
+          <button id="closeDrawerBtn" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="drawer-body" id="drawerContent"></div>
+    </aside>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="imageLightbox" class="image-lightbox">
+      <div class="lightbox-content">
+        <button class="lightbox-close-btn" id="lightboxCloseBtn" title="Đóng (Esc)"><i class="fa-solid fa-xmark"></i></button>
+        <img id="lightboxImg" src="" alt="Phóng to ảnh hướng dẫn">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="ai04-chuong1.js?v=20261209_0935"></script>
+</body>
+</html>

@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thu Chi Doanh Nghiệp - Interactive Modern Dashboard</title>
+  <meta name="description" content="Dashboard phân tích thu chi doanh nghiệp thế hệ mới, trực quan hóa dữ liệu động, chuyển đổi linh hoạt đa chiều.">
+  
+  <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Chart.js & GSAP Animation -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       1. CORE DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --bg-page: #f0f3f8;
+      --card-white: #ffffff;
+      --card-dark: #0f172a;
+      --card-navy: #1e293b;
+      --border-light: #e2e8f0;
+      --border-subtle: rgba(226, 232, 240, 0.8);
+      
+      --cyan-neon: #00d2ff;
+      --cyan-glow: rgba(0, 210, 255, 0.35);
+      --blue-primary: #0284c7;
+      --blue-accent: #38bdf8;
+      --emerald-accent: #10b981;
+      --amber-accent: #f59e0b;
+      --purple-accent: #8b5cf6;
+      --pink-neon: #ec4899;
+
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+      --text-white: #ffffff;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 32px -4px rgba(15, 23, 42, 0.12);
+      --shadow-dark-card: 0 20px 40px -10px rgba(15, 23, 42, 0.45);
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top global session navigation */
+    .top-session-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0284c7, #00d2ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 15px;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+    }
+
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.3px;
+    }
+
+    .session-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 3px;
+      border-radius: 999px;
+    }
+
+    .session-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #64748b;
+      text-decoration: none;
+      transition: var(--transition);
+      line-height: 1.2;
+    }
+
+    .session-btn:hover {
+      color: #0284c7;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .session-btn.active {
+      background: #ffffff;
+      color: #0284c7;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Main Container */
+    .dashboard-viewport {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px;
+      width: 100%;
+      flex: 1;
+      position: relative;
+    }
+
+    /* ==========================================================================
+       2. EXCEL / RAW DATA SIMULATION VIEW (INITIAL STATE)
+       ========================================================================== */
+    #excelRawView {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    /* Excel Ribbon Mock */
+    .excel-ribbon-bar {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-light);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .excel-file-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #15803d;
+      background: #dcfce7;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .excel-tabs-mock {
+      display: flex;
+      gap: 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .excel-tabs-mock span.active {
+      color: var(--blue-primary);
+      position: relative;
+    }
+
+    .excel-tabs-mock span.active::after {
+      content: '';
+      position: absolute;
+      bottom: -11px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--blue-primary);
+    }
+
+    /* Hero Build Button Overlay inside Raw Data */
+    .raw-data-hero {
+      position: relative;
+      padding: 30px;
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.85), rgba(241, 245, 249, 0.98));
+      border-bottom: 1px solid var(--border-light);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .raw-hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(2, 132, 199, 0.1);
+      color: var(--blue-primary);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .raw-hero-title {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+    }
+
+    .raw-hero-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      line-height: 1.5;
+    }
+
+    /* THE ICONIC "BUILD DASHBOARD" BUTTON */
+    .btn-build-dashboard {
+      background: linear-gradient(135deg, #0284c7 0%, #00d2ff 100%);
+      color: #ffffff;
+      border: none;
+      padding: 16px 42px;
+      border-radius: var(--radius-full);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 25px -4px rgba(0, 210, 255, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-build-dashboard::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transition: 0.6s;
+    }
+
+    .btn-build-dashboard:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 32px -4px rgba(0, 210, 255, 0.5), 0 0 0 2px #00d2ff;
+    }
+
+    .btn-build-dashboard:hover::before {
+      left: 100%;
+    }
+
+    .btn-build-dashboard:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    /* Spreadsheet Table Mock */
+    .spreadsheet-scroll {
+      max-height: 480px;
+      overflow-y: auto;
+      overflow-x: auto;
+    }
+
+    .sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+    }
+
+    .sheet-table th {
+      background: #f1f5f9;
+      color: #475569;
+      padding: 10px 14px;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      text-align: right;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .sheet-table th:first-child,
+    .sheet-table th:nth-child(2),
+    .sheet-table th:nth-child(3) {
+      text-align: center;
+    }
+
+    .sheet-table td {
+      padding: 8px 14px;
+      border: 1px solid #e2e8f0;
+      text-align: right;
+      white-space: nowrap;
+      color: #334155;
+    }
+
+    .sheet-table td:first-child,
+    .sheet-table td:nth-child(2),
+    .sheet-table td:nth-child(3) {
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .sheet-table tr:hover td {
+      background: #f8fafc;
+    }
+
+    /* Sheet Tabs Footer */
+    .sheet-tabs-footer {
+      background: #f8fafc;
+      border-top: 1px solid var(--border-light);
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sheet-tab-item {
+      padding: 5px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .sheet-tab-item.active {
+      background: #ffffff;
+      color: var(--blue-primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    /* ==========================================================================
+       3. MODAL / POPUP: "DASHBOARD CREATED SUCCESSFULLY"
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .excel-dialog-box {
+      background: #ffffff;
+      border-radius: 12px;
+      width: 380px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0,0,0,0.05);
+      overflow: hidden;
+      transform: scale(0.92);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-overlay.active .excel-dialog-box {
+      transform: scale(1);
+    }
+
+    .dialog-header {
+      background: #f8fafc;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .dialog-body {
+      padding: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .dialog-info-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      color: var(--blue-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .dialog-text-content h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .dialog-text-content p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .dialog-footer {
+      background: #f8fafc;
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-dialog-ok {
+      background: var(--blue-primary);
+      color: #ffffff;
+      border: none;
+      padding: 8px 24px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(2, 132, 199, 0.25);
+      transition: var(--transition);
+    }
+
+    .btn-dialog-ok:hover {
+      background: #0369a1;
+      transform: translateY(-1px);
+    }
+
+    /* Build Progress Indicator */
+    .build-progress-wrap {
+      display: none;
+      margin-top: 14px;
+      width: 100%;
+    }
+
+    .build-progress-wrap.active {
+      display: block;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, #00d2ff);
+      transition: width 0.3s ease;
+    }
+
+    .progress-status-txt {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--blue-primary);
+      margin-top: 6px;
+      display: block;
+    }
+
+    /* ==========================================================================
+       4. FULL WEB DASHBOARD VIEW (STATE 2)
+       ========================================================================== */
+    #dashboardAppView {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    #dashboardAppView.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* Dashboard Header Bar */
+    .dashboard-header-bar {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .dash-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dash-live-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--cyan-neon);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--cyan-neon);
+      animation: pulseGlow 1.8s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.6; }
+    }
+
+    .dash-main-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      color: var(--text-main);
+    }
+
+    /* Segmented Tab Navigation */
+    .tab-navigation {
+      display: inline-flex;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 4px;
+      border-radius: var(--radius-full);
+      gap: 4px;
+    }
+
+    .tab-nav-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-nav-btn:hover {
+      color: var(--blue-primary);
+    }
+
+    .tab-nav-btn.active {
+      background: var(--card-navy);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+    }
+
+    /* Right Controls: Year Selector & Reset Button */
+    .dash-header-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .year-selector-group {
+      display: inline-flex;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      padding: 3px;
+      border-radius: var(--radius-full);
+      gap: 2px;
+    }
+
+    .year-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .year-btn:hover {
+      color: var(--text-main);
+    }
+
+    .year-btn.active {
+      background: #ffffff;
+      color: var(--blue-primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .btn-return-raw {
+      background: #f1f5f9;
+      border: 1px solid var(--border-light);
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .btn-return-raw:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       5. DASHBOARD GRID LAYOUT: LEFT SIDEBAR & MAIN PANELS
+       ========================================================================== */
+    .dashboard-layout-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      .dashboard-layout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* --- LEFT SIDEBAR KPI STACK --- */
+    .left-sidebar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* DARK NAVY SUMMARY CARD */
+    .kpi-dark-card {
+      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      color: var(--text-white);
+      box-shadow: var(--shadow-dark-card);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .kpi-dark-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 140px; height: 140px;
+      background: radial-gradient(circle, var(--cyan-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .kpi-dark-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .kpi-dark-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .kpi-user-avatar {
+      width: 34px;
+      height: 34px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan-neon);
+      font-size: 0.95rem;
+      border: 1px solid rgba(0, 210, 255, 0.2);
+    }
+
+    .kpi-big-number {
+      font-size: 2.3rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: #ffffff;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .kpi-big-number span.unit {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--cyan-neon);
+    }
+
+    /* 2-Column Sub Metrics */
+    .kpi-sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 16px;
+    }
+
+    .sub-kpi-item h5 {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .sub-kpi-item .val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .usage-gauge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .usage-circular-ring {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: conic-gradient(var(--cyan-neon) var(--usage-deg, 288deg), rgba(255,255,255,0.1) 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .usage-circular-ring::after {
+      content: '';
+      width: 22px;
+      height: 22px;
+      background: #152238;
+      border-radius: 50%;
+    }
+
+    /* Real-Time Variation & Sparkline Wave */
+    .variation-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .variation-label {
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    .variation-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+    }
+
+    .variation-badge.negative {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+    }
+
+    /* SVG Glowing Spline Sparkline */
+    .sparkline-svg-container {
+      width: 100%;
+      height: 52px;
+      margin-top: 4px;
+    }
+
+    .sparkline-path {
+      fill: none;
+      stroke: var(--cyan-neon);
+      stroke-width: 2.5;
+      filter: drop-shadow(0 2px 8px var(--cyan-neon));
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400;
+      animation: drawLine 1.5s ease-out forwards;
+    }
+
+    .sparkline-area {
+      fill: url(#cyanGrad);
+      opacity: 0.25;
+    }
+
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* CARD 2: TARGET PILLARS PROGRESS */
+    .kpi-pillars-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pillars-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .pillars-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .pillars-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--blue-primary);
+      background: #e0f2fe;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .pillar-row-item {
+      margin-bottom: 12px;
+    }
+
+    .pillar-row-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .pillar-info-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .pillar-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pillar-tag .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+    }
+
+    .pillar-progress-track {
+      width: 100%;
+      height: 7px;
+      background: #f1f5f9;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .pillar-progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* MONTH SLICER CARD (SIDEBAR CONTROLLER) */
+    .month-controller-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .month-ctrl-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .month-ctrl-title span.cur-name {
+      color: var(--blue-primary);
+      font-weight: 800;
+    }
+
+    .month-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .month-btn-item {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 6px 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .month-btn-item:hover {
+      border-color: var(--blue-primary);
+      color: var(--blue-primary);
+      background: #ffffff;
+    }
+
+    .month-btn-item.active {
+      background: var(--blue-primary);
+      color: #ffffff;
+      border-color: var(--blue-primary);
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
+    }
+
+    /* ==========================================================================
+       6. MAIN CONTENT AREA & TAB VIEWS
+       ========================================================================== */
+    .tab-content-container {
+      position: relative;
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fadeInTab 0.35s ease;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeInTab {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* White Chart Card Container */
+    .chart-panel-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .chart-panel-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .chart-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .chart-card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chart-card-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--blue-primary);
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* 2-Column Split for Donut & Detail Table */
+    .split-grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .split-grid-2col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chart-container-box {
+      position: relative;
+      height: 280px;
+      width: 100%;
+    }
+
+    .chart-container-tall {
+      position: relative;
+      height: 320px;
+      width: 100%;
+    }
+
+    /* Modern KPI Data Table in Card */
+    .kpi-modern-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .kpi-modern-table th {
+      padding: 10px 12px;
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .kpi-modern-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-light);
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .kpi-modern-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .status-pill.success {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .status-pill.warning {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .status-pill.info {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    /* Donut Center Overlay KPI */
+    .donut-center-kpi {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-center-kpi h3 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .donut-center-kpi p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP GLOBAL SESSION BAR (ĐỒNG BỘ TOÀN WORKSPACE)
+       ======================================================================== -->
+  <header class="top-session-bar">
+    <div class="brand-group">
+      <div class="brand-logo">
+        <i class="fa-solid fa-chart-pie"></i>
+      </div>
+      <div>
+        <div class="brand-title">FINTECH ANALYTICS DASHBOARD</div>
+      </div>
+    </div>
+
+    <!-- Navigation Switcher giữa các Buổi trong Khóa học -->
+    <nav class="session-switcher">
+      <a href="index.html" class="session-btn">
+        <i class="fa-solid fa-graduation-cap"></i> Buổi 1
+      </a>
+      <a href="buoi2.html" class="session-btn">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Buổi 2
+      </a>
+      <a href="buoi3.html" class="session-btn">
+        <i class="fa-solid fa-robot"></i> Buổi 3
+      </a>
+      <a href="buoi4.html" class="session-btn">
+        <i class="fa-solid fa-cloud"></i> Buổi 4
+      </a>
+      <a href="dashboard.html" class="session-btn active">
+        <i class="fa-solid fa-bolt"></i> Dashboard FinTech
+      </a>
+      <a href="ai04-chuong1.html" class="session-btn" title="Giáo trình AI-04 · Chương 1: Làm Quen Với AI Agent">
+        <i class="fa-solid fa-book-open"></i> AI-04 Ch.1
+      </a>
+    </nav>
+  </header>
+
+  <main class="dashboard-viewport">
+
+    <!-- ========================================================================
+         VIEW 1: RAW DATA & SPREADSHEET (MÔ PHỎNG NGUỒN DATA.XLSX CÓ NÚT BUILD)
+         ======================================================================== -->
+    <section id="excelRawView">
+      <div class="excel-ribbon-bar">
+        <div class="excel-file-badge">
+          <i class="fa-solid fa-file-excel"></i> Data.xlsx - Excel Worksheet
+        </div>
+        <div class="excel-tabs-mock">
+          <span>Home</span>
+          <span>Insert</span>
+          <span class="active">Automate</span>
+          <span>Formulas</span>
+          <span>Data</span>
+          <span>Power Pivot</span>
+        </div>
+      </div>
+
+      <!-- Hero Call To Action: "BUILD DASHBOARD" -->
+      <div class="raw-data-hero">
+        <span class="raw-hero-pill">
+          <i class="fa-solid fa-microchip"></i> Excel AI Automation Engine
+        </span>
+        <h1 class="raw-hero-title">Khởi Tạo Dashboard Báo Cáo Thu Chi Doanh Nghiệp</h1>
+        <p class="raw-hero-desc">
+          Bảng tính chứa 36 tháng dữ liệu giao dịch tài chính. Nhấn nút bên dưới để AI Agent tự động biên dịch sang giao diện Web Dashboard trực quan và hiện đại.
+        </p>
+
+        <!-- NÚT BUILD DASHBOARD HUYỀN THOẠI -->
+        <button id="btnBuildDashboard" class="btn-build-dashboard">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> BUILD DASHBOARD
+        </button>
+
+        <!-- Thanh tiến trình ảo khi bấm nút -->
+        <div id="buildProgressWrap" class="build-progress-wrap">
+          <div class="progress-bar-bg">
+            <div id="progressBarFill" class="progress-bar-fill"></div>
+          </div>
+          <span id="progressStatusTxt" class="progress-status-txt">Đang đọc dữ liệu bảng thô Data.xlsx...</span>
+        </div>
+      </div>
+
+      <!-- Preview bảng tính thô -->
+      <div class="spreadsheet-scroll">
+        <table class="sheet-table">
+          <thead>
+            <tr>
+              <th>Năm</th>
+              <th>Tháng</th>
+              <th>Kỳ</th>
+              <th>Doanh Thu (VNĐ)</th>
+              <th>Mục Tiêu (VNĐ)</th>
+              <th>Ngân Sách (VNĐ)</th>
+              <th>Nguyên Vật Liệu</th>
+              <th>Marketing</th>
+              <th>Chi Phí Khác</th>
+              <th>Mặt Bằng</th>
+              <th>Nhân Sự</th>
+              <th>Tổng Dòng Tiền</th>
+            </tr>
+          </thead>
+          <tbody id="rawDataTableBody">
+            <!-- Data will be populated via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sheet-tabs-footer">
+        <div class="sheet-tab-item active">Data</div>
+        <div class="sheet-tab-item">Control</div>
+        <div class="sheet-tab-item">Processing</div>
+        <div class="sheet-tab-item"><i class="fa-solid fa-plus"></i></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         MODAL WINDOWS DIALOG: "DONE - DASHBOARD CREATED SUCCESSFULLY"
+         ======================================================================== -->
+    <div id="doneModalOverlay" class="modal-overlay">
+      <div class="excel-dialog-box">
+        <div class="dialog-header">
+          <span><i class="fa-solid fa-window-maximize"></i> Done</span>
+          <span>✕</span>
+        </div>
+        <div class="dialog-body">
+          <div class="dialog-info-icon">
+            <i class="fa-solid fa-circle-info"></i>
+          </div>
+          <div class="dialog-text-content">
+            <h4>Dashboard Created Successfully</h4>
+            <p>Hệ thống đã tự động liên kết Pivot Table, tính toán chuỗi biểu đồ và khởi tạo hoàn tất giao diện phân tích tài chính.</p>
+          </div>
+        </div>
+        <div class="dialog-footer">
+          <button id="btnModalOk" class="btn-dialog-ok">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         VIEW 2: THE MODERN INTERACTIVE WEB DASHBOARD
+         ======================================================================== -->
+    <section id="dashboardAppView">
+
+      <!-- Top Header Navigation Bar -->
+      <div class="dashboard-header-bar">
+        <div class="dash-title-wrap">
+          <div class="dash-live-dot"></div>
+          <h2 class="dash-main-title">Thu chi doanh nghiệp</h2>
+        </div>
+
+        <!-- 4 Tab Switcher (Segmented Control) -->
+        <div class="tab-navigation">
+          <button class="tab-nav-btn active" data-tab="tong-quan">
+            <i class="fa-solid fa-gauge-high"></i> Tổng Quan
+          </button>
+          <button class="tab-nav-btn" data-tab="co-cau">
+            <i class="fa-solid fa-chart-radar"></i> Cơ Cấu
+          </button>
+          <button class="tab-nav-btn" data-tab="chi-phi">
+            <i class="fa-solid fa-receipt"></i> Chi Phí
+          </button>
+          <button class="tab-nav-btn" data-tab="ngan-sach">
+            <i class="fa-solid fa-wallet"></i> Ngân Sách
+          </button>
+        </div>
+
+        <!-- Controls: Year Selector & Reset Button -->
+        <div class="dash-header-controls">
+          <div class="year-selector-group">
+            <button class="year-btn active" data-year="2028">2028</button>
+            <button class="year-btn" data-year="2029">2029</button>
+            <button class="year-btn" data-year="2030">2030</button>
+          </div>
+
+          <button id="btnReturnRaw" class="btn-return-raw">
+            <i class="fa-solid fa-table"></i> Bảng thô
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Layout Grid: Sidebar Left + Tabs Content Right -->
+      <div class="dashboard-layout-grid">
+
+        <!-- ======================= LEFT SIDEBAR ======================= -->
+        <aside class="left-sidebar-stack">
+
+          <!-- 1. Dark Navy KPI Card (Số Dư & Dòng Tiền) -->
+          <div class="kpi-dark-card">
+            <div class="kpi-dark-header">
+              <span class="kpi-dark-label">Số Dư Khả Dụng</span>
+              <div class="kpi-user-avatar">
+                <i class="fa-regular fa-user"></i>
+              </div>
+            </div>
+
+            <div class="kpi-big-number">
+              <span id="kpiBalanceValue">31.5</span>
+              <span class="unit">tỷ</span>
+            </div>
+
+            <div class="kpi-sub-grid">
+              <div class="sub-kpi-item">
+                <h5>TỔNG DÒNG TIỀN</h5>
+                <div class="val" id="kpiCashFlowValue">245.7 tỷ</div>
+              </div>
+              <div class="sub-kpi-item">
+                <h5>MỨC SỬ DỤNG</h5>
+                <div class="usage-gauge-wrap">
+                  <div class="usage-circular-ring" id="usageRing"></div>
+                  <div class="val" id="kpiUsagePct">80%</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="variation-row">
+              <span class="variation-label">Biến động thực tế</span>
+              <div class="variation-badge" id="variationBadge">
+                <i class="fa-solid fa-arrow-trend-up"></i> <span id="kpiVariationValue">+3.9 tỷ</span>
+              </div>
+            </div>
+
+            <!-- SVG Neon Spline Wave -->
+            <div class="sparkline-svg-container">
+              <svg width="100%" height="100%" viewBox="0 0 280 60" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="cyanGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#00d2ff" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#00d2ff" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path class="sparkline-area" d="M0,45 C40,40 70,55 110,35 C150,15 180,38 220,20 C250,5 280,25 280,25 L280,60 L0,60 Z"/>
+                <path class="sparkline-path" d="M0,45 C40,40 70,55 110,35 C150,15 180,38 220,20 C250,5 280,25 280,25"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 2. Target Pillars Progress Card -->
+          <div class="kpi-pillars-card">
+            <div class="pillars-header">
+              <h4 class="pillars-title">Mục Tiêu Phòng Ban</h4>
+              <span class="pillars-badge" id="pillarMonthBadge">Tháng 9</span>
+            </div>
+
+            <div class="pillar-row-item">
+              <div class="pillar-info-meta">
+                <span class="pillar-tag"><span class="dot" style="background:#0284c7"></span> Mở rộng</span>
+                <span id="txtPillarMoRong">6.0 tỷ / 4.2 tỷ</span>
+              </div>
+              <div class="pillar-progress-track">
+                <div class="pillar-progress-fill" id="barPillarMoRong" style="width: 85%; background: #0284c7;"></div>
+              </div>
+            </div>
+
+            <div class="pillar-row-item">
+              <div class="pillar-info-meta">
+                <span class="pillar-tag"><span class="dot" style="background:#10b981"></span> Công nghệ</span>
+                <span id="txtPillarCongNghe">5.2 tỷ / 3.4 tỷ</span>
+              </div>
+              <div class="pillar-progress-track">
+                <div class="pillar-progress-fill" id="barPillarCongNghe" style="width: 78%; background: #10b981;"></div>
+              </div>
+            </div>
+
+            <div class="pillar-row-item">
+              <div class="pillar-info-meta">
+                <span class="pillar-tag"><span class="dot" style="background:#f59e0b"></span> Thiết bị</span>
+                <span id="txtPillarThietBi">3.9 tỷ / 2.6 tỷ</span>
+              </div>
+              <div class="pillar-progress-track">
+                <div class="pillar-progress-fill" id="barPillarThietBi" style="width: 90%; background: #f59e0b;"></div>
+              </div>
+            </div>
+
+            <div class="pillar-row-item">
+              <div class="pillar-info-meta">
+                <span class="pillar-tag"><span class="dot" style="background:#8b5cf6"></span> Đào tạo</span>
+                <span id="txtPillarDaoTao">2.6 tỷ / 2.0 tỷ</span>
+              </div>
+              <div class="pillar-progress-track">
+                <div class="pillar-progress-fill" id="barPillarDaoTao" style="width: 95%; background: #8b5cf6;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Month Slicer Controller -->
+          <div class="month-controller-card">
+            <div class="month-ctrl-title">
+              <span>Chọn Tháng Phân Tích</span>
+              <span class="cur-name" id="curMonthNameLabel">Tháng 9 (SEP)</span>
+            </div>
+            <div class="month-pill-grid">
+              <button class="month-btn-item" data-month="1">1</button>
+              <button class="month-btn-item" data-month="2">2</button>
+              <button class="month-btn-item" data-month="3">3</button>
+              <button class="month-btn-item" data-month="4">4</button>
+              <button class="month-btn-item" data-month="5">5</button>
+              <button class="month-btn-item" data-month="6">6</button>
+              <button class="month-btn-item" data-month="7">7</button>
+              <button class="month-btn-item" data-month="8">8</button>
+              <button class="month-btn-item active" data-month="9">9</button>
+              <button class="month-btn-item" data-month="10">10</button>
+              <button class="month-btn-item" data-month="11">11</button>
+              <button class="month-btn-item" data-month="12">12</button>
+            </div>
+          </div>
+
+        </aside>
+
+        <!-- ======================= MAIN CONTENT TABS ======================= -->
+        <div class="tab-content-container">
+
+          <!-- TAB 1: TỔNG QUAN -->
+          <div class="tab-pane active" id="pane-tong-quan">
+            
+            <!-- Biểu đồ Mục Tiêu 12 Tháng (Highlight Cột Tháng Chọn) -->
+            <div class="chart-panel-card">
+              <div class="chart-card-header">
+                <h3 class="chart-card-title">
+                  <i class="fa-solid fa-chart-column" style="color: var(--blue-primary)"></i>
+                  Mục Tiêu Doanh Thu 12 Tháng
+                </h3>
+                <span class="chart-card-badge" id="badgeTargetMonthVal">Cột Tháng 9 Đang Chọn: 16.3 tỷ</span>
+              </div>
+              <div class="chart-container-box">
+                <canvas id="chartTarget12Months"></canvas>
+              </div>
+            </div>
+
+            <!-- Split 2 Cột: Donut Ngân Sách & Bảng Chỉ Số -->
+            <div class="split-grid-2col">
+              <!-- Donut Ngân Sách -->
+              <div class="chart-panel-card">
+                <div class="chart-card-header">
+                  <h3 class="chart-card-title">
+                    <i class="fa-solid fa-chart-pie" style="color: #10b981"></i>
+                    Cơ Cấu Ngân Sách
+                  </h3>
+                  <span class="chart-card-badge" id="badgeNganSachTotal">152.5 tỷ</span>
+                </div>
+                <div class="chart-container-box" style="height: 240px;">
+                  <canvas id="chartNganSachDonut"></canvas>
+                  <div class="donut-center-kpi">
+                    <h3 id="txtDonutCenterTotal">152.5 tỷ</h3>
+                    <p>Tổng phân bổ</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bảng Phân Bổ Ngân Sách -->
+              <div class="chart-panel-card">
+                <div class="chart-card-header">
+                  <h3 class="chart-card-title">
+                    <i class="fa-solid fa-list-check" style="color: var(--purple-accent)"></i>
+                    Chi Tiết Phân Bổ Nhóm
+                  </h3>
+                  <span class="status-pill success">Đã Duyệt</span>
+                </div>
+                <table class="kpi-modern-table">
+                  <thead>
+                    <tr>
+                      <th>Nhóm Ngân Sách</th>
+                      <th>Tỷ Trọng</th>
+                      <th>Hạn Mức</th>
+                      <th>Trạng Thái</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tblBodyNganSachDetail">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Biểu đồ Combo So Sánh Chi Phí, Doanh Thu, Mục Tiêu -->
+            <div class="chart-panel-card">
+              <div class="chart-card-header">
+                <h3 class="chart-card-title">
+                  <i class="fa-solid fa-chart-line" style="color: #f59e0b"></i>
+                  So Sánh Chi Phí - Doanh Thu - Mục Tiêu
+                </h3>
+                <span class="chart-card-badge">Theo Dõi Xu Hướng</span>
+              </div>
+              <div class="chart-container-box">
+                <canvas id="chartComboExpenseRevenue"></canvas>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- TAB 2: CƠ CẤU (SPIDER / RADAR CHART) -->
+          <div class="tab-pane" id="pane-co-cau">
+            
+            <div class="split-grid-2col">
+              <!-- Radar Chart 4 Trụ Cột -->
+              <div class="chart-panel-card">
+                <div class="chart-card-header">
+                  <h3 class="chart-card-title">
+                    <i class="fa-solid fa-network-wired" style="color: var(--blue-primary)"></i>
+                    Biểu Đồ Mạng Nhện (Radar Chart)
+                  </h3>
+                  <span class="chart-card-badge">4 Trụ Cột Đầu Tư</span>
+                </div>
+                <div class="chart-container-tall">
+                  <canvas id="chartRadarCoCau"></canvas>
+                </div>
+              </div>
+
+              <!-- Chi Tiết Kế Hoạch 4 Trụ Cột -->
+              <div class="chart-panel-card">
+                <div class="chart-card-header">
+                  <h3 class="chart-card-title">
+                    <i class="fa-solid fa-crosshairs" style="color: #10b981"></i>
+                    Đánh Giá Thực Hiện vs Kế Hoạch
+                  </h3>
+                  <span class="status-pill info">Chuẩn Hóa</span>
+                </div>
+                <table class="kpi-modern-table">
+                  <thead>
+                    <tr>
+                      <th>Trụ Cột</th>
+                      <th>Thực Hiện</th>
+                      <th>Kế Hoạch</th>
+                      <th>Tiến Độ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tblBodyRadarDetail">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Biểu Đồ Cột Tiến Độ Mục Tiêu -->
+            <div class="chart-panel-card">
+              <div class="chart-card-header">
+                <h3 class="chart-card-title">
+                  <i class="fa-solid fa-layer-group" style="color: var(--purple-accent)"></i>
+                  Tiến Độ Giải Ngân Trụ Cột Qua 12 Tháng
+                </h3>
+              </div>
+              <div class="chart-container-box">
+                <canvas id="chartCoCauMonthlyBar"></canvas>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- TAB 3: CHI PHÍ -->
+          <div class="tab-pane" id="pane-chi-phi">
+            
+            <div class="split-grid-2col">
+              <!-- Donut Chart 6 Khoản Mục Chi Phí -->
+              <div class="chart-panel-card">
+                <div class="chart-card-header">
+                  <h3 class="chart-card-title">
+                    <i class="fa-solid fa-chart-pie" style="color: #ec4899"></i>
+                    Cơ Cấu 6 Khoản Mục Chi Phí
+                  </h3>
+                  <span class="chart-card-badge" id="badgeChiPhiTotal">107.1 tỷ</span>
+                </div>
+                <div class="chart-container-box" style="height: 250px;">
+                  <canvas id="chartChiPhiDonut"></canvas>
+                </div>
+              </div>
+
+              <!-- Bảng Kê Chi Tiết Chi Phí -->
+              <div class="chart-panel-card">
+                <div class="chart-card-header">
+                  <h3 class="chart-card-title">
+                    <i class="fa-solid fa-receipt" style="color: #0284c7"></i>
+                    Bảng Kê Chi Phí Tháng Đang Chọn
+                  </h3>
+                  <span class="status-pill warning">Cảnh Báo Tỷ Trọng</span>
+                </div>
+                <table class="kpi-modern-table">
+                  <thead>
+                    <tr>
+                      <th>Khoản Mục</th>
+                      <th>Số Tiền</th>
+                      <th>Tỷ Trọng</th>
+                      <th>Đánh Giá</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tblBodyChiPhiDetail">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Diễn Biến Chi Phí 12 Tháng có Highlight Cột Hồng Neon -->
+            <div class="chart-panel-card">
+              <div class="chart-card-header">
+                <h3 class="chart-card-title">
+                  <i class="fa-solid fa-chart-simple" style="color: #ec4899"></i>
+                  Diễn Biến Tổng Chi Phí 12 Tháng
+                </h3>
+                <span class="chart-card-badge">Cột Hồng Phát Sáng Theo Tháng</span>
+              </div>
+              <div class="chart-container-box">
+                <canvas id="chartChiPhiMonthlyBar"></canvas>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- TAB 4: NGÂN SÁCH -->
+          <div class="tab-pane" id="pane-ngan-sach">
+            
+            <div class="split-grid-2col">
+              <!-- Donut Ngân Sách Chi Tiết -->
+              <div class="chart-panel-card">
+                <div class="chart-card-header">
+                  <h3 class="chart-card-title">
+                    <i class="fa-solid fa-coins" style="color: #0284c7"></i>
+                    Hạn Mức Ngân Sách 4 Khối
+                  </h3>
+                </div>
+                <div class="chart-container-box" style="height: 250px;">
+                  <canvas id="chartNganSachTabDonut"></canvas>
+                </div>
+              </div>
+
+              <!-- Kế Hoạch Giải Ngân -->
+              <div class="chart-panel-card">
+                <div class="chart-card-header">
+                  <h3 class="chart-card-title">
+                    <i class="fa-solid fa-hand-holding-dollar" style="color: #10b981"></i>
+                    Kiểm Soát Vốn Khả Dụng
+                  </h3>
+                  <span class="status-pill success">An Toàn</span>
+                </div>
+                <table class="kpi-modern-table">
+                  <thead>
+                    <tr>
+                      <th>Hạng Mục</th>
+                      <th>Đã Cấp Vốn</th>
+                      <th>Tỷ Trọng</th>
+                      <th>Hạn Mức Còn</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tblBodyNganSachTab">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Monthly Budget Bar Chart -->
+            <div class="chart-panel-card">
+              <div class="chart-card-header">
+                <h3 class="chart-card-title">
+                  <i class="fa-solid fa-chart-area" style="color: var(--blue-primary)"></i>
+                  Tiến Độ Giải Ngân Ngân Sách 12 Tháng
+                </h3>
+              </div>
+              <div class="chart-container-box">
+                <canvas id="chartNganSachMonthlyBar"></canvas>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       JAVASCRIPT LOGIC & INTERACTION ENGINE
+       ======================================================================== -->
+  <script>
+    // 1. DATA GENERATOR (3 YEARS: 2028, 2029, 2030)
+    const monthsAbbr = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    const dataset = {};
+
+    function initFinancialData() {
+      [2028, 2029, 2030].forEach(year => {
+        dataset[year] = [];
+        const baseGrowth = 1.0 + (year - 2028) * 0.15;
+        let prevBal = 25.0 * baseGrowth;
+
+        for (let m = 1; m <= 12; m++) {
+          const season = 1.0 + (m * 0.03) + (m === 9 || m === 11 || m === 12 ? 0.1 : -0.05);
+          const revenue = +(15.0 * baseGrowth * season + (Math.sin(m) * 1.2)).toFixed(1);
+          const target = +(16.0 * baseGrowth * (1 + m * 0.02)).toFixed(1);
+          const budget = +(14.0 * baseGrowth * season).toFixed(1);
+
+          // Cost breakdown
+          const costMatBang = +(revenue * 0.12).toFixed(1);
+          const costNhanSu = +(revenue * 0.28).toFixed(1);
+          const costVanChuyen = +(revenue * 0.09).toFixed(1);
+          const costNguyenLieu = +(revenue * 0.22).toFixed(1);
+          const costMarketing = +(revenue * 0.08).toFixed(1);
+          const costKhac = +(revenue * 0.05).toFixed(1);
+          const totalCost = +(costMatBang + costNhanSu + costVanChuyen + costNguyenLieu + costMarketing + costKhac).toFixed(1);
+
+          // Target pillars
+          const mtMoRong = +(target * 0.35).toFixed(1);
+          const mtCongNghe = +(target * 0.30).toFixed(1);
+          const mtThietBi = +(target * 0.22).toFixed(1);
+          const mtDaoTao = +(target * 0.13).toFixed(1);
+
+          // Budget breakdown
+          const nsVanHanh = +(budget * 0.40).toFixed(1);
+          const nsDuPhong = +(budget * 0.20).toFixed(1);
+          const nsPhatTrien = +(budget * 0.22).toFixed(1);
+          const nsTraNo = +(budget * 0.18).toFixed(1);
+
+          const cashFlow = +(revenue + budget).toFixed(1);
+          const usagePct = Math.min(100, Math.round(72 + (m * 2) + Math.cos(m) * 4));
+          const variation = +((revenue - target) * 0.8).toFixed(1);
+          const balance = +(prevBal + variation).toFixed(1);
+          prevBal = balance;
+
+          dataset[year].push({
+            month: m,
+            abbr: monthsAbbr[m - 1],
+            revenue,
+            target,
+            budget,
+            totalCost,
+            costs: {
+              matBang: costMatBang,
+              nhanSu: costNhanSu,
+              vanChuyen: costVanChuyen,
+              nguyenLieu: costNguyenLieu,
+              marketing: costMarketing,
+              khac: costKhac
+            },
+            pillars: {
+              moRong: mtMoRong,
+              congNghe: mtCongNghe,
+              thietBi: mtThietBi,
+              daoTao: mtDaoTao
+            },
+            budgetGroups: {
+              vanHanh: nsVanHanh,
+              duPhong: nsDuPhong,
+              phatTrien: nsPhatTrien,
+              traNo: nsTraNo
+            },
+            cashFlow,
+            usagePct,
+            balance,
+            variation
+          });
+        }
+      });
+    }
+
+    initFinancialData();
+
+    // App State
+    let currentYear = 2028;
+    let currentMonth = 9; // Month 9 default (SEP)
+
+    // Chart Instances Store
+    const charts = {};
+
+    // 2. RENDER RAW SPREADSHEET TABLE PREVIEW
+    function renderRawTable() {
+      const tbody = document.getElementById('rawDataTableBody');
+      tbody.innerHTML = '';
+      dataset[2028].forEach(row => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>2028</td>
+          <td>${row.month}</td>
+          <td>${row.abbr}</td>
+          <td>${(row.revenue * 1000000000).toLocaleString('vi-VN')}</td>
+          <td>${(row.target * 1000000000).toLocaleString('vi-VN')}</td>
+          <td>${(row.budget * 1000000000).toLocaleString('vi-VN')}</td>
+          <td>${(row.costs.nguyenLieu * 1000000000).toLocaleString('vi-VN')}</td>
+          <td>${(row.costs.marketing * 1000000000).toLocaleString('vi-VN')}</td>
+          <td>${(row.costs.khac * 1000000000).toLocaleString('vi-VN')}</td>
+          <td>${(row.costs.matBang * 1000000000).toLocaleString('vi-VN')}</td>
+          <td>${(row.costs.nhanSu * 1000000000).toLocaleString('vi-VN')}</td>
+          <td>${(row.cashFlow * 1000000000).toLocaleString('vi-VN')}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+    renderRawTable();
+
+    // 3. THE "BUILD DASHBOARD" FLOW WITH SMOOTH ANIMATION
+    const btnBuild = document.getElementById('btnBuildDashboard');
+    const buildProgressWrap = document.getElementById('buildProgressWrap');
+    const progressBarFill = document.getElementById('progressBarFill');
+    const progressStatusTxt = document.getElementById('progressStatusTxt');
+    const doneModalOverlay = document.getElementById('doneModalOverlay');
+    const btnModalOk = document.getElementById('btnModalOk');
+    const excelRawView = document.getElementById('excelRawView');
+    const dashboardAppView = document.getElementById('dashboardAppView');
+    const btnReturnRaw = document.getElementById('btnReturnRaw');
+
+    btnBuild.addEventListener('click', () => {
+      buildProgressWrap.classList.add('active');
+      btnBuild.disabled = true;
+      btnBuild.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> BUILDING...';
+
+      let p = 0;
+      const steps = [
+        { pct: 20, txt: 'Đang đọc 36 tháng dữ liệu thô Data.xlsx...' },
+        { pct: 45, txt: 'Tạo các khối Pivot Tables trung gian...' },
+        { pct: 70, txt: 'Tính toán chuỗi Dummy Series & Highlight Cursor...' },
+        { pct: 90, txt: 'Dựng 4 màn hình Dashboard & Khởi tạo Biểu đồ...' },
+        { pct: 100, txt: 'Hoàn tất khởi tạo Dashboard thành công!' }
+      ];
+
+      let stepIdx = 0;
+      const interval = setInterval(() => {
+        if (stepIdx < steps.length) {
+          progressBarFill.style.width = steps[stepIdx].pct + '%';
+          progressStatusTxt.innerText = steps[stepIdx].txt;
+          stepIdx++;
+        } else {
+          clearInterval(interval);
+          setTimeout(() => {
+            doneModalOverlay.classList.add('active');
+          }, 300);
+        }
+      }, 250);
+    });
+
+    btnModalOk.addEventListener('click', () => {
+      doneModalOverlay.classList.remove('active');
+      
+      // Smooth Transition from Raw View to Full Dashboard
+      gsap.to(excelRawView, {
+        opacity: 0,
+        y: -20,
+        duration: 0.35,
+        onComplete: () => {
+          excelRawView.style.display = 'none';
+          dashboardAppView.classList.add('active');
+          dashboardAppView.style.display = 'block';
+          gsap.fromTo(dashboardAppView, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45 });
+          
+          // Initialize & render all Chart.js instances!
+          initAllCharts();
+          updateAllDashboardMetrics();
+        }
+      });
+    });
+
+    btnReturnRaw.addEventListener('click', () => {
+      gsap.to(dashboardAppView, {
+        opacity: 0,
+        y: 20,
+        duration: 0.35,
+        onComplete: () => {
+          dashboardAppView.style.display = 'none';
+          dashboardAppView.classList.remove('active');
+          excelRawView.style.display = 'block';
+          gsap.fromTo(excelRawView, { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.45 });
+          
+          // Reset button
+          btnBuild.disabled = false;
+          btnBuild.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> BUILD DASHBOARD';
+          buildProgressWrap.classList.remove('active');
+          progressBarFill.style.width = '0%';
+        }
+      });
+    });
+
+    // 4. CHART.JS CONFIGURATIONS & INITIALIZATION
+    function initAllCharts() {
+      // 1. Chart Target 12 Months with Highlight Bar
+      const ctxTarget = document.getElementById('chartTarget12Months').getContext('2d');
+      const yearRows = dataset[currentYear];
+
+      charts.target12 = new Chart(ctxTarget, {
+        type: 'bar',
+        data: {
+          labels: monthsAbbr,
+          datasets: [{
+            label: 'Mục Tiêu (tỷ VNĐ)',
+            data: yearRows.map(r => r.target),
+            backgroundColor: yearRows.map(r => r.month === currentMonth ? '#00d2ff' : '#334155'),
+            borderRadius: 6,
+            borderSkipped: false
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `Mục tiêu: ${ctx.parsed.y} tỷ VNĐ ${ctx.dataIndex + 1 === currentMonth ? '🔥 (Đang chọn)' : ''}`
+              }
+            }
+          },
+          scales: {
+            y: {
+              grid: { color: '#f1f5f9' },
+              ticks: { callback: v => v + ' tỷ', font: { family: 'Plus Jakarta Sans', weight: '600' } }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: 'Plus Jakarta Sans', weight: '700' } }
+            }
+          }
+        }
+      });
+
+      // 2. Chart Ngan Sach Donut
+      const curData = yearRows[currentMonth - 1];
+      const ctxNS = document.getElementById('chartNganSachDonut').getContext('2d');
+      charts.nganSach = new Chart(ctxNS, {
+        type: 'doughnut',
+        data: {
+          labels: ['Vận hành', 'Dự phòng', 'Phát triển', 'Trả nợ'],
+          datasets: [{
+            data: [
+              curData.budgetGroups.vanHanh,
+              curData.budgetGroups.duPhong,
+              curData.budgetGroups.phatTrien,
+              curData.budgetGroups.traNo
+            ],
+            backgroundColor: ['#0284c7', '#10b981', '#f59e0b', '#8b5cf6'],
+            borderWidth: 3,
+            borderColor: '#ffffff',
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '72%',
+          plugins: {
+            legend: { position: 'right', labels: { font: { family: 'Plus Jakarta Sans', weight: '700' }, boxWidth: 12 } }
+          }
+        }
+      });
+
+      // 3. Chart Combo Expense & Revenue
+      const ctxCombo = document.getElementById('chartComboExpenseRevenue').getContext('2d');
+      charts.combo = new Chart(ctxCombo, {
+        type: 'bar',
+        data: {
+          labels: monthsAbbr,
+          datasets: [
+            {
+              type: 'line',
+              label: 'Doanh Thu',
+              data: yearRows.map(r => r.revenue),
+              borderColor: '#0284c7',
+              backgroundColor: '#0284c7',
+              borderWidth: 2.5,
+              tension: 0.35,
+              pointRadius: 4,
+              order: 1
+            },
+            {
+              type: 'line',
+              label: 'Mục Tiêu',
+              data: yearRows.map(r => r.target),
+              borderColor: '#f59e0b',
+              borderDash: [5, 5],
+              borderWidth: 2,
+              pointRadius: 0,
+              order: 2
+            },
+            {
+              type: 'bar',
+              label: 'Tổng Chi Phí',
+              data: yearRows.map(r => r.totalCost),
+              backgroundColor: '#94a3b8',
+              borderRadius: 6,
+              order: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { font: { family: 'Plus Jakarta Sans', weight: '700' } } }
+          },
+          scales: {
+            y: { grid: { color: '#f1f5f9' }, ticks: { callback: v => v + ' tỷ' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      // 4. Chart Radar Co Cau
+      const ctxRadar = document.getElementById('chartRadarCoCau').getContext('2d');
+      charts.radar = new Chart(ctxRadar, {
+        type: 'radar',
+        data: {
+          labels: ['Mở rộng', 'Công nghệ', 'Thiết bị', 'Đào tạo'],
+          datasets: [
+            {
+              label: 'Thực Hiện (tỷ)',
+              data: [curData.pillars.moRong, curData.pillars.congNghe, curData.pillars.thietBi, curData.pillars.daoTao],
+              borderColor: '#0284c7',
+              backgroundColor: 'rgba(56, 189, 248, 0.35)',
+              borderWidth: 2.5,
+              pointBackgroundColor: '#0284c7'
+            },
+            {
+              label: 'Kế Hoạch (tỷ)',
+              data: [curData.pillars.moRong * 1.15, curData.pillars.congNghe * 1.15, curData.pillars.thietBi * 1.15, curData.pillars.daoTao * 1.15],
+              borderColor: '#94a3b8',
+              borderDash: [4, 4],
+              borderWidth: 1.5,
+              pointRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              angleLines: { color: '#e2e8f0' },
+              grid: { color: '#f1f5f9' },
+              pointLabels: { font: { family: 'Plus Jakarta Sans', weight: '800', size: 12 } }
+            }
+          }
+        }
+      });
+
+      // 5. Chart Co Cau Monthly Bar
+      const ctxCoCauBar = document.getElementById('chartCoCauMonthlyBar').getContext('2d');
+      charts.coCauBar = new Chart(ctxCoCauBar, {
+        type: 'bar',
+        data: {
+          labels: monthsAbbr,
+          datasets: [
+            {
+              label: 'Mục Tiêu Hàng Tháng',
+              data: yearRows.map(r => r.target),
+              backgroundColor: yearRows.map(r => r.month === currentMonth ? '#00d2ff' : '#64748b'),
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }
+        }
+      });
+
+      // 6. Chart Chi Phi Donut
+      const ctxCP = document.getElementById('chartChiPhiDonut').getContext('2d');
+      charts.chiPhiDonut = new Chart(ctxCP, {
+        type: 'doughnut',
+        data: {
+          labels: ['Mặt bằng', 'Nhân sự', 'Vận chuyển', 'Nguyên vật liệu', 'Marketing', 'Khác'],
+          datasets: [{
+            data: [
+              curData.costs.matBang,
+              curData.costs.nhanSu,
+              curData.costs.vanChuyen,
+              curData.costs.nguyenLieu,
+              curData.costs.marketing,
+              curData.costs.khac
+            ],
+            backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#64748b'],
+            borderWidth: 3,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '65%',
+          plugins: { legend: { position: 'right', labels: { boxWidth: 12, font: { weight: '700' } } } }
+        }
+      });
+
+      // 7. Chart Chi Phi Monthly Bar (Highlight Pink Neon)
+      const ctxCPBar = document.getElementById('chartChiPhiMonthlyBar').getContext('2d');
+      charts.chiPhiBar = new Chart(ctxCPBar, {
+        type: 'bar',
+        data: {
+          labels: monthsAbbr,
+          datasets: [{
+            label: 'Tổng Chi Phí (tỷ)',
+            data: yearRows.map(r => r.totalCost),
+            backgroundColor: yearRows.map(r => r.month === currentMonth ? '#ec4899' : '#64748b'),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }
+        }
+      });
+
+      // 8. Chart Ngan Sach Tab Donut & Monthly Bar
+      const ctxNSTab = document.getElementById('chartNganSachTabDonut').getContext('2d');
+      charts.nsTabDonut = new Chart(ctxNSTab, {
+        type: 'doughnut',
+        data: {
+          labels: ['Vận hành', 'Dự phòng', 'Phát triển', 'Trả nợ'],
+          datasets: [{
+            data: [
+              curData.budgetGroups.vanHanh,
+              curData.budgetGroups.duPhong,
+              curData.budgetGroups.phatTrien,
+              curData.budgetGroups.traNo
+            ],
+            backgroundColor: ['#0284c7', '#10b981', '#f59e0b', '#8b5cf6']
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '65%'
+        }
+      });
+
+      const ctxNSMonthly = document.getElementById('chartNganSachMonthlyBar').getContext('2d');
+      charts.nsMonthlyBar = new Chart(ctxNSMonthly, {
+        type: 'bar',
+        data: {
+          labels: monthsAbbr,
+          datasets: [{
+            label: 'Ngân Sách Giải Ngân',
+            data: yearRows.map(r => r.budget),
+            backgroundColor: '#0284c7',
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    // 5. UPDATE ALL DASHBOARD METRICS & RE-RENDER
+    function updateAllDashboardMetrics() {
+      const yearRows = dataset[currentYear];
+      const curData = yearRows[currentMonth - 1];
+
+      // Update Left Dark Card
+      document.getElementById('kpiBalanceValue').innerText = curData.balance.toFixed(1);
+      document.getElementById('kpiCashFlowValue').innerText = curData.cashFlow.toFixed(1) + ' tỷ';
+      document.getElementById('kpiUsagePct').innerText = curData.usagePct + '%';
+      
+      const usageDeg = Math.round(curData.usagePct * 3.6) + 'deg';
+      document.getElementById('usageRing').style.setProperty('--usage-deg', usageDeg);
+
+      const varBadge = document.getElementById('variationBadge');
+      const varVal = document.getElementById('kpiVariationValue');
+      if (curData.variation >= 0) {
+        varBadge.className = 'variation-badge';
+        varBadge.innerHTML = `<i class="fa-solid fa-arrow-trend-up"></i> +${curData.variation.toFixed(1)} tỷ`;
+      } else {
+        varBadge.className = 'variation-badge negative';
+        varBadge.innerHTML = `<i class="fa-solid fa-arrow-trend-down"></i> ${curData.variation.toFixed(1)} tỷ`;
+      }
+
+      // Update Pillar Card
+      document.getElementById('pillarMonthBadge').innerText = `Tháng ${currentMonth}`;
+      document.getElementById('txtPillarMoRong').innerText = `${curData.pillars.moRong} tỷ / ${(curData.pillars.moRong * 1.15).toFixed(1)} tỷ`;
+      document.getElementById('txtPillarCongNghe').innerText = `${curData.pillars.congNghe} tỷ / ${(curData.pillars.congNghe * 1.15).toFixed(1)} tỷ`;
+      document.getElementById('txtPillarThietBi').innerText = `${curData.pillars.thietBi} tỷ / ${(curData.pillars.thietBi * 1.15).toFixed(1)} tỷ`;
+      document.getElementById('txtPillarDaoTao').innerText = `${curData.pillars.daoTao} tỷ / ${(curData.pillars.daoTao * 1.15).toFixed(1)} tỷ`;
+
+      document.getElementById('barPillarMoRong').style.width = '87%';
+      document.getElementById('barPillarCongNghe').style.width = '79%';
+      document.getElementById('barPillarThietBi').style.width = '88%';
+      document.getElementById('barPillarDaoTao').style.width = '92%';
+
+      // Update Month Label
+      document.getElementById('curMonthNameLabel').innerText = `Tháng ${currentMonth} (${curData.abbr})`;
+      document.getElementById('badgeTargetMonthVal').innerText = `Cột Tháng ${currentMonth} Đang Chọn: ${curData.target} tỷ`;
+
+      // Update Donut Total Center
+      const totalBudgetYear = yearRows.reduce((acc, r) => acc + r.budget, 0).toFixed(1);
+      document.getElementById('badgeNganSachTotal').innerText = totalBudgetYear + ' tỷ';
+      document.getElementById('txtDonutCenterTotal').innerText = curData.budget.toFixed(1) + ' tỷ';
+
+      // Update Ngan Sach Table
+      const tblNS = document.getElementById('tblBodyNganSachDetail');
+      tblNS.innerHTML = `
+        <tr>
+          <td><span style="color:#0284c7">●</span> Vận hành</td>
+          <td>40%</td>
+          <td>${curData.budgetGroups.vanHanh} tỷ</td>
+          <td><span class="status-pill success">Bình thường</span></td>
+        </tr>
+        <tr>
+          <td><span style="color:#10b981">●</span> Dự phòng</td>
+          <td>20%</td>
+          <td>${curData.budgetGroups.duPhong} tỷ</td>
+          <td><span class="status-pill success">Duyệt 100%</span></td>
+        </tr>
+        <tr>
+          <td><span style="color:#f59e0b">●</span> Phát triển</td>
+          <td>22%</td>
+          <td>${curData.budgetGroups.phatTrien} tỷ</td>
+          <td><span class="status-pill info">Đang giải ngân</span></td>
+        </tr>
+        <tr>
+          <td><span style="color:#8b5cf6">●</span> Trả nợ</td>
+          <td>18%</td>
+          <td>${curData.budgetGroups.traNo} tỷ</td>
+          <td><span class="status-pill success">Đúng hạn</span></td>
+        </tr>
+      `;
+
+      // Update Radar Table
+      const tblRadar = document.getElementById('tblBodyRadarDetail');
+      if (tblRadar) {
+        tblRadar.innerHTML = `
+          <tr>
+            <td>Mở rộng thị trường</td>
+            <td>${curData.pillars.moRong} tỷ</td>
+            <td>${(curData.pillars.moRong * 1.15).toFixed(1)} tỷ</td>
+            <td><span class="status-pill success">Đạt 87%</span></td>
+          </tr>
+          <tr>
+            <td>Nâng cấp Công nghệ</td>
+            <td>${curData.pillars.congNghe} tỷ</td>
+            <td>${(curData.pillars.congNghe * 1.15).toFixed(1)} tỷ</td>
+            <td><span class="status-pill info">Đạt 79%</span></td>
+          </tr>
+          <tr>
+            <td>Đầu tư Thiết bị</td>
+            <td>${curData.pillars.thietBi} tỷ</td>
+            <td>${(curData.pillars.thietBi * 1.15).toFixed(1)} tỷ</td>
+            <td><span class="status-pill success">Đạt 88%</span></td>
+          </tr>
+          <tr>
+            <td>Đào tạo & Phát triển</td>
+            <td>${curData.pillars.daoTao} tỷ</td>
+            <td>${(curData.pillars.daoTao * 1.15).toFixed(1)} tỷ</td>
+            <td><span class="status-pill success">Đạt 92%</span></td>
+          </tr>
+        `;
+      }
+
+      // Update Chi Phi Table
+      const tblCP = document.getElementById('tblBodyChiPhiDetail');
+      if (tblCP) {
+        tblCP.innerHTML = `
+          <tr><td>Mặt bằng</td><td>${curData.costs.matBang} tỷ</td><td>12%</td><td><span class="status-pill success">Chuẩn</span></td></tr>
+          <tr><td>Nhân sự</td><td>${curData.costs.nhanSu} tỷ</td><td>28%</td><td><span class="status-pill warning">Chiếm tỷ trọng lớn</span></td></tr>
+          <tr><td>Vận chuyển</td><td>${curData.costs.vanChuyen} tỷ</td><td>9%</td><td><span class="status-pill success">Hợp lý</span></td></tr>
+          <tr><td>Nguyên vật liệu</td><td>${curData.costs.nguyenLieu} tỷ</td><td>22%</td><td><span class="status-pill info">Kiểm soát tốt</span></td></tr>
+          <tr><td>Marketing</td><td>${curData.costs.marketing} tỷ</td><td>8%</td><td><span class="status-pill success">Hiệu quả cao</span></td></tr>
+          <tr><td>Chi phí khác</td><td>${curData.costs.khac} tỷ</td><td>5%</td><td><span class="status-pill success">Tiết kiệm</span></td></tr>
+        `;
+        document.getElementById('badgeChiPhiTotal').innerText = curData.totalCost.toFixed(1) + ' tỷ';
+      }
+
+      // Update Ngan Sach Tab Table
+      const tblNSTab = document.getElementById('tblBodyNganSachTab');
+      if (tblNSTab) {
+        tblNSTab.innerHTML = `
+          <tr><td>Vận hành DN</td><td>${curData.budgetGroups.vanHanh} tỷ</td><td>40%</td><td>+8.5 tỷ</td></tr>
+          <tr><td>Quỹ Dự phòng</td><td>${curData.budgetGroups.duPhong} tỷ</td><td>20%</td><td>+12.0 tỷ</td></tr>
+          <tr><td>Dự án Mới</td><td>${curData.budgetGroups.phatTrien} tỷ</td><td>22%</td><td>+4.2 tỷ</td></tr>
+          <tr><td>Nợ vay & Lãi</td><td>${curData.budgetGroups.traNo} tỷ</td><td>18%</td><td>+0.0 tỷ</td></tr>
+        `;
+      }
+
+      // Update Charts Data
+      if (charts.target12) {
+        charts.target12.data.datasets[0].data = yearRows.map(r => r.target);
+        charts.target12.data.datasets[0].backgroundColor = yearRows.map(r => r.month === currentMonth ? '#00d2ff' : '#334155');
+        charts.target12.update();
+      }
+
+      if (charts.nganSach) {
+        charts.nganSach.data.datasets[0].data = [
+          curData.budgetGroups.vanHanh,
+          curData.budgetGroups.duPhong,
+          curData.budgetGroups.phatTrien,
+          curData.budgetGroups.traNo
+        ];
+        charts.nganSach.update();
+      }
+
+      if (charts.combo) {
+        charts.combo.data.datasets[0].data = yearRows.map(r => r.revenue);
+        charts.combo.data.datasets[1].data = yearRows.map(r => r.target);
+        charts.combo.data.datasets[2].data = yearRows.map(r => r.totalCost);
+        charts.combo.update();
+      }
+
+      if (charts.radar) {
+        charts.radar.data.datasets[0].data = [curData.pillars.moRong, curData.pillars.congNghe, curData.pillars.thietBi, curData.pillars.daoTao];
+        charts.radar.data.datasets[1].data = [curData.pillars.moRong * 1.15, curData.pillars.congNghe * 1.15, curData.pillars.thietBi * 1.15, curData.pillars.daoTao * 1.15];
+        charts.radar.update();
+      }
+
+      if (charts.coCauBar) {
+        charts.coCauBar.data.datasets[0].data = yearRows.map(r => r.target);
+        charts.coCauBar.data.datasets[0].backgroundColor = yearRows.map(r => r.month === currentMonth ? '#00d2ff' : '#64748b');
+        charts.coCauBar.update();
+      }
+
+      if (charts.chiPhiDonut) {
+        charts.chiPhiDonut.data.datasets[0].data = [
+          curData.costs.matBang,
+          curData.costs.nhanSu,
+          curData.costs.vanChuyen,
+          curData.costs.nguyenLieu,
+          curData.costs.marketing,
+          curData.costs.khac
+        ];
+        charts.chiPhiDonut.update();
+      }
+
+      if (charts.chiPhiBar) {
+        charts.chiPhiBar.data.datasets[0].data = yearRows.map(r => r.totalCost);
+        charts.chiPhiBar.data.datasets[0].backgroundColor = yearRows.map(r => r.month === currentMonth ? '#ec4899' : '#64748b');
+        charts.chiPhiBar.update();
+      }
+
+      if (charts.nsTabDonut) {
+        charts.nsTabDonut.data.datasets[0].data = [
+          curData.budgetGroups.vanHanh,
+          curData.budgetGroups.duPhong,
+          curData.budgetGroups.phatTrien,
+          curData.budgetGroups.traNo
+        ];
+        charts.nsTabDonut.update();
+      }
+
+      if (charts.nsMonthlyBar) {
+        charts.nsMonthlyBar.data.datasets[0].data = yearRows.map(r => r.budget);
+        charts.nsMonthlyBar.update();
+      }
+    }
+
+    // 6. EVENT LISTENERS: TABS, YEARS & MONTHS
+    // Tab Switching
+    document.querySelectorAll('.tab-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const targetTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        document.getElementById(`pane-${targetTab}`).classList.add('active');
+
+        // Resize charts upon tab reveal
+        Object.values(charts).forEach(c => c && c.resize());
+      });
+    });
+
+    // Year Selector
+    document.querySelectorAll('.year-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.year-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentYear = parseInt(btn.getAttribute('data-year'), 10);
+        updateAllDashboardMetrics();
+      });
+    });
+
+    // Month Slicer Buttons (1 to 12)
+    document.querySelectorAll('.month-btn-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.month-btn-item').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMonth = parseInt(btn.getAttribute('data-month'), 10);
+        updateAllDashboardMetrics();
+      });
+    });
+  </script>
+</body>
+</html>
