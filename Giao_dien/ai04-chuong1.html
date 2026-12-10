@@ -323,6 +323,61 @@
     @media (max-width: 768px) {
       .quick-rule-strip { grid-template-columns: 1fr; }
     }
+
+    /* Slide 1: 6 compact clickable roadmap cards */
+    .roadmap-jump-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-top: 1rem;
+    }
+    @media (max-width: 1024px) {
+      .roadmap-jump-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .roadmap-jump-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .roadmap-jump-card {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 12px 10px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .roadmap-jump-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #10b981;
+    }
+    .roadmap-jump-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: #ecfdf5;
+      color: #059669;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+    }
+    .roadmap-jump-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+    .roadmap-jump-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #64748b;
+    }
     .shot-frame.strip {
       min-height: 74px;
       padding: 10px;
@@ -740,75 +795,66 @@
     <!-- MAIN SLIDE STAGE -->
     <main class="presentation-stage" id="presentationStage">
 
-      <!-- ================= SLIDE 1: MỞ ĐẦU & LỘ TRÌNH CHƯƠNG 1 ================= -->
+      <!-- ================= SLIDE 1: MỞ ĐẦU CHƯƠNG 1 (GỌN & TRỰC QUAN) ================= -->
       <section class="slide-page active" data-slide="1" id="slide-1">
         <div class="slide-content hero-slide">
-          <div class="hero-header gsap-fade">
+          <div class="hero-header gsap-fade" style="margin-bottom:0.85rem;">
             <div class="ai04-pill">
-              <i class="fa-solid fa-robot"></i> GIÁO TRÌNH AI-04 · CHƯƠNG 1 (TRANG 1–19) · 6 BÀI NHỎ GOM THÀNH 7 SLIDE THỰC CHIẾN
+              <i class="fa-solid fa-robot"></i> CHƯƠNG 1 · LÀM QUEN VỚI AI AGENT
             </div>
-            <h1 class="hero-title">
-              Làm Quen Với <span class="text-gradient">AI Agent Văn Phòng</span>:<br>
-              Từ Làm Tay Sang Quy Trình Tự Chạy
+            <h1 class="hero-title" style="margin-bottom:8px;">
+              Làm Quen Với <span class="text-gradient">AI Agent</span>
             </h1>
-            <p class="hero-subtitle">
-              Dành cho nhân sự, kế toán, kho vận &amp; hành chính. Chương 1 tập trung <strong>cầm tay chỉ việc từng thao tác trên màn hình</strong>:
-              cài Antigravity IDE, mở thư mục làm việc và giao việc đầu tiên xuất file Word hoàn chỉnh.
+            <p class="hero-subtitle" style="margin-bottom:0;">
+              Cài đặt Antigravity, tạo thư mục làm việc và giao việc đầu tiên ngay trên máy tính.
             </p>
+          </div>
 
-            <!-- Bản đồ gom bài -->
-            <div class="merge-map-bar">
-              <span class="merge-chip"><i class="fa-solid fa-compass"></i> Slide 1: Lộ trình chương</span>
-              <span class="merge-chip"><i class="fa-solid fa-scale-balanced"></i> Slide 2: AI vs AI Agent (Bài 01)</span>
-              <span class="merge-chip"><i class="fa-solid fa-download"></i> Slide 3: Cài đặt &amp; Thư mục (Bài 02 + 03)</span>
-              <span class="merge-chip"><i class="fa-solid fa-play"></i> Slide 4: Giao việc đầu tiên (Bài 04)</span>
-              <span class="merge-chip"><i class="fa-solid fa-sliders"></i> Slide 5: Lệnh 4 nhãn &amp; Model (Bài 05)</span>
-              <span class="merge-chip"><i class="fa-solid fa-wrench"></i> Slide 6: Sửa lỗi thực tế (Bài 06)</span>
-              <span class="merge-chip"><i class="fa-solid fa-list-check"></i> Slide 7: Tổng kết &amp; Thực hành</span>
+          <!-- ẢNH LỘ TRÌNH 4 BƯỚC CHƯƠNG 1 -->
+          <div class="glass-card gsap-fade" style="padding:10px;">
+            <div class="shot-frame hero-wide zoomable-shot" data-caption="Lộ trình Chương 1: So sánh -> Cài đặt -> Làm việc đầu tiên -> Kiểm tra & sửa">
+              <img src="assets/ai04_chuong1/00_chuong1_lo_trinh.jpg" alt="Lộ trình 4 bước Chương 1" style="max-height:360px;">
+              <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
             </div>
           </div>
 
-          <div class="grid-2-col" style="margin-top:1.35rem; align-items:stretch;">
-            <!-- Cột trái: 6 Mục tiêu của Chương 1 -->
-            <div class="glass-card gsap-stagger" style="display:flex;flex-direction:column;gap:12px;">
-              <h3 style="margin:0;font-size:1.08rem;"><i class="fa-solid fa-bullseye text-success"></i> 6 Mục Tiêu Sau Khi Học Xong Chương 1</h3>
-              <div class="clean-table-wrap">
-                <table class="clean-table" style="font-size:0.86rem;">
-                  <tbody>
-                    <tr><td><span class="badge-yes">1</span></td><td>Phân biệt rõ <strong>AI Agent</strong> với AI chat trên trình duyệt (tại sao phải chuyển sang Agent).</td></tr>
-                    <tr><td><span class="badge-yes">2</span></td><td>Cài đúng <strong>Antigravity IDE (Standalone)</strong> và mở thư mục làm việc chuẩn <code>AI-VAN-PHONG</code>.</td></tr>
-                    <tr><td><span class="badge-yes">3</span></td><td>Giao được việc đầu tiên từ file Excel ra file Word <code>bao-cao-nhan-su.docx</code> trên máy.</td></tr>
-                    <tr><td><span class="badge-yes">4</span></td><td>Viết yêu cầu gọn trong 4–8 dòng theo <strong>4 nhãn: VIỆC, NGUỒN, KẾT QUẢ, LƯU Ý</strong>.</td></tr>
-                    <tr><td><span class="badge-yes">5</span></td><td>Biết chọn <strong>Model &amp; mức suy nghĩ</strong> hợp lý và mở cuộc trò chuyện mới (<code>+</code>) đúng lúc.</td></tr>
-                    <tr><td><span class="badge-yes">6</span></td><td>Nói lại cho Agent tự sửa ngay khi kết quả chưa đúng và mở file nghiệm thu chéo.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+          <!-- 6 THẺ CHUYỂN NHANH TỪNG PHẦN (ÍT CHỮ, BẤM ĐỂ MỞ SLIDE) -->
+          <div class="roadmap-jump-grid gsap-stagger">
+            <button type="button" class="roadmap-jump-card" data-go-slide="2">
+              <div class="roadmap-jump-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+              <div class="roadmap-jump-title">AI vs Agent</div>
+              <div class="roadmap-jump-sub">Slide 2</div>
+            </button>
 
-            <!-- Cột phải: Phương pháp học tập trung thao tác -->
-            <div class="glass-card gsap-stagger" style="display:flex;flex-direction:column;gap:12px;justify-content:space-between;">
-              <div>
-                <h3 style="margin:0 0 10px 0;font-size:1.08rem;"><i class="fa-solid fa-hand-pointer text-primary"></i> Phương Pháp Học Chương 1 (Ưu Tiên Thao Tác)</h3>
-                <div class="rule-callout info" style="margin-bottom:10px;">
-                  <i class="fa-solid fa-images" style="margin-top:2px;"></i>
-                  <div><strong>Học qua ảnh màn hình từng bước:</strong> Mỗi thao tác cài đặt, tạo thư mục, Cut/Paste file và kiểm tra Explorer đều có ảnh minh họa đánh số <code>1 &rarr; 2 &rarr; 3</code> (bấm ảnh để phóng to).</div>
-                </div>
-                <div class="rule-callout ok" style="margin-bottom:10px;">
-                  <i class="fa-solid fa-file-excel" style="margin-top:2px;"></i>
-                  <div><strong>Thực hành trên dữ liệu thật:</strong> Tải trực tiếp file <code>Data thong tin nhan su.xlsx</code> (50 nhân viên) và đối chiếu từng con số sau khi Agent chạy.</div>
-                </div>
-                <div class="rule-callout warn">
-                  <i class="fa-solid fa-arrow-right" style="margin-top:2px;"></i>
-                  <div><strong>Chuyển sang Slide 2 ngay:</strong> Trước khi chạm máy cài đặt, hãy nhìn thật rõ <em>sự khác biệt sống còn</em> giữa AI trên trình duyệt và AI Agent!</div>
-                </div>
-              </div>
-              <div style="display:flex;justify-content:flex-end;">
-                <button class="btn-copy-oneclick" id="btnJumpToSlide2" style="padding:10px 18px;font-size:0.86rem;">
-                  <i class="fa-solid fa-arrow-right"></i> <span>Xem Trang So Sánh AI vs AI Agent (Slide 2)</span>
-                </button>
-              </div>
-            </div>
+            <button type="button" class="roadmap-jump-card" data-go-slide="3">
+              <div class="roadmap-jump-icon" style="background:#eff6ff;color:#2563eb;"><i class="fa-solid fa-folder-plus"></i></div>
+              <div class="roadmap-jump-title">Cài &amp; Thư mục</div>
+              <div class="roadmap-jump-sub">Slide 3</div>
+            </button>
+
+            <button type="button" class="roadmap-jump-card" data-go-slide="4">
+              <div class="roadmap-jump-icon"><i class="fa-solid fa-play"></i></div>
+              <div class="roadmap-jump-title">Giao việc đầu</div>
+              <div class="roadmap-jump-sub">Slide 4</div>
+            </button>
+
+            <button type="button" class="roadmap-jump-card" data-go-slide="5">
+              <div class="roadmap-jump-icon" style="background:#fef3c7;color:#d97706;"><i class="fa-solid fa-sliders"></i></div>
+              <div class="roadmap-jump-title">Token &amp; Model</div>
+              <div class="roadmap-jump-sub">Slide 5</div>
+            </button>
+
+            <button type="button" class="roadmap-jump-card" data-go-slide="6">
+              <div class="roadmap-jump-icon" style="background:#fff1f2;color:#e11d48;"><i class="fa-solid fa-wrench"></i></div>
+              <div class="roadmap-jump-title">Khi làm sai</div>
+              <div class="roadmap-jump-sub">Slide 6</div>
+            </button>
+
+            <button type="button" class="roadmap-jump-card" data-go-slide="7">
+              <div class="roadmap-jump-icon" style="background:#f5f3ff;color:#7c3aed;"><i class="fa-solid fa-list-check"></i></div>
+              <div class="roadmap-jump-title">Làm thử</div>
+              <div class="roadmap-jump-sub">Slide 7</div>
+            </button>
           </div>
         </div>
       </section>
@@ -883,10 +929,10 @@
       <!-- ================= SLIDE 3: CÀI ĐẶT & KHÔNG GIAN LÀM VIỆC (GỘP BÀI 02 + 03) ================= -->
       <section class="slide-page" data-slide="3" id="slide-3">
         <div class="slide-content">
-          <div class="section-badge gsap-fade">CHẶNG THỰC HÀNH 1 · GỘP BÀI 02 &amp; BÀI 03 (TRANG 3–8)</div>
-          <h2 class="slide-title gsap-fade">Cài Đặt Antigravity IDE, Tạo Thư Mục &amp; Nhận Diện 4 Vùng Giao Diện</h2>
+          <div class="section-badge gsap-fade">BÀI 02 &amp; 03 · CÀI ĐẶT &amp; THƯ MỤC</div>
+          <h2 class="slide-title gsap-fade">Cài Antigravity &amp; Mở Thư Mục Làm Việc</h2>
           <p class="slide-desc gsap-fade">
-            Thay vì tách rời thành 2 bài nhỏ, học viên thực hành liền mạch từ lúc tải đúng bộ cài, đăng nhập Google, tạo thư mục chuẩn <code>AI-VAN-PHONG</code> cho tới khi mở sẵn sàng giao việc.
+            Tải đúng bản Standalone, đăng nhập Google và tạo thư mục <code>AI-VAN-PHONG</code> trên Desktop.
           </p>
 
           <!-- Sub-tabs điều hướng Slide 2 -->
@@ -1048,7 +1094,7 @@
               <div class="step-guide-head">
                 <div class="step-num-badge amber">4</div>
                 <div>
-                  <h4>Làm chủ đúng 4 vùng trên màn hình Antigravity (Các nút khác bỏ qua)</h4>
+                  <h4>4 vùng chính cần nhớ (các nút khác bỏ qua)</h4>
                   <p>Kiểm tra đủ 3 dấu hiệu: Explorer có <code>AI-VAN-PHONG</code>, tiêu đề ghi <code>AI-VAN-PHONG - Antigravity IDE</code>, ô nhập có dòng mờ <code>Ask anything</code>.</p>
                 </div>
               </div>
@@ -1082,10 +1128,10 @@
       <!-- ================= SLIDE 4: GIAO VIỆC ĐẦU TIÊN (BÀI 04) ================= -->
       <section class="slide-page" data-slide="4" id="slide-4">
         <div class="slide-content">
-          <div class="section-badge gsap-fade">CHẶNG THỰC HÀNH 2 · BÀI 04 (TRANG 9–14)</div>
-          <h2 class="slide-title gsap-fade">Thực Hành Giao Việc Đầu Tiên: Từ Excel Nhân Sự Ra File Báo Cáo Word</h2>
+          <div class="section-badge gsap-fade">BÀI 04 · GIAO VIỆC ĐẦU TIÊN</div>
+          <h2 class="slide-title gsap-fade">Giao Việc Đầu Tiên: Excel &rarr; Word</h2>
           <p class="slide-desc gsap-fade">
-            Đưa file dữ liệu vào đúng thư mục <code>AI-VAN-PHONG</code>, thử nghiệm đối chứng giữa <strong>yêu cầu mơ hồ</strong> và <strong>yêu cầu chuẩn 4 nhãn</strong>, rồi mở file Word nghiệm thu từng con số.
+            Chép file Excel vào <code>AI-VAN-PHONG</code>, thử gõ lệnh rồi mở file Word kiểm tra lại số liệu.
           </p>
 
           <!-- Thanh tải file dữ liệu mẫu -->
@@ -1253,7 +1299,7 @@ LƯU Ý: Cho tôi biết tổng số nhân viên, số nam và số nữ, và s�
                 <div class="clean-table-wrap">
                   <table class="clean-table" style="font-size:0.8rem;">
                     <thead>
-                      <tr><th>Nội dung nghiệm thu</th><th>Kết quả chuẩn (phải khớp 100%)</th></tr>
+                      <tr><th>Mục cần kiểm tra</th><th>Kết quả đúng (khớp 100%)</th></tr>
                     </thead>
                     <tbody>
                       <tr><td><strong>Tổng số nhân viên</strong></td><td><strong>50 người</strong> (mã <code>NV001</code> &rarr; <code>NV050</code>)</td></tr>
@@ -1392,16 +1438,16 @@ LƯU Ý: Cho tôi biết tổng số nhân viên, số nam và số nữ, và s�
       <!-- ================= SLIDE 6: KHI AGENT LÀM CHƯA ĐÚNG (BÀI 06) ================= -->
       <section class="slide-page" data-slide="6" id="slide-6">
         <div class="slide-content">
-          <div class="section-badge gsap-fade">CHẶNG THỰC HÀNH 3 · BÀI 06 (TRANG 18)</div>
-          <h2 class="slide-title gsap-fade">Khi Agent Làm Chưa Đúng: 4 Lỗi Thực Tế &amp; Cách Sửa Ngay Trong 1 Câu</h2>
+          <div class="section-badge gsap-fade">BÀI 06 · KHI AGENT LÀM SAI</div>
+          <h2 class="slide-title gsap-fade">Khi Agent Làm Chưa Đúng</h2>
           <p class="slide-desc gsap-fade">
-            Kết quả bị lệch là chuyện bình thường. <strong>Không cần xóa làm lại từ đầu</strong> — hãy gõ tiếp vào ô nhập, nói rõ chỗ sai và cần sửa thành gì.
+            Kết quả bị lệch thì gõ tiếp câu sửa ở dưới, không cần xóa làm lại từ đầu.
           </p>
 
-          <!-- Spotlight ảnh thực tế sửa lỗi lưu file -->
+          <!-- Ảnh ví dụ sửa lỗi lưu file -->
           <div class="glass-card gsap-fade" style="margin-bottom:1.1rem;">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-              <h3 style="margin:0;font-size:1.02rem;"><i class="fa-solid fa-wand-magic-sparkles text-success"></i> Minh Chứng Thực Tế: Nhắc 1 Câu Để Agent Xuất File Word Ngay</h3>
+              <h3 style="margin:0;font-size:1.02rem;"><i class="fa-solid fa-wand-magic-sparkles text-success"></i> Ví dụ thực tế: Nhắc 1 câu để Agent lưu thành file Word</h3>
               <span class="badge-yes">Không cần chạy lại từ đầu</span>
             </div>
             <div class="shot-frame zoomable-shot" data-caption="Gõ tiếp 1 câu nhắc lưu file -> Agent tự chạy script tạo thong-tin-nhan-su.docx hiện trong Explorer">
@@ -1465,7 +1511,7 @@ LƯU Ý: Cho tôi biết tổng số nhân viên, số nam và số nữ, và s�
           <div class="rule-callout warn" style="margin-top:1rem;">
             <i class="fa-solid fa-triangle-exclamation" style="margin-top:2px;"></i>
             <div>
-              <strong>Thói quen vàng phải rèn từ Chương 1:</strong> Mỗi lần Agent báo <em>"đã xong"</em>, <strong>luôn mở file kết quả ra kiểm tra</strong>. Lời Agent báo xong chưa phải bằng chứng là kết quả đúng!
+              <strong>Nhớ kiểm tra lại file:</strong> Agent báo xong chưa chắc đã đúng hết — cứ mở file ra xem cho chắc.
             </div>
           </div>
         </div>
@@ -1474,10 +1520,10 @@ LƯU Ý: Cho tôi biết tổng số nhân viên, số nam và số nữ, và s�
       <!-- ================= SLIDE 7: TÓM TẮT & BÀI TẬP THỰC HÀNH TẠI LỚP ================= -->
       <section class="slide-page" data-slide="7" id="slide-7">
         <div class="slide-content">
-          <div class="section-badge gsap-fade">TỔNG KẾT CHƯƠNG 1 &amp; KIỂM TRA TAY NGHỀ (TRANG 19)</div>
-          <h2 class="slide-title gsap-fade">6 Điều Cốt Lõi Cần Nhớ &amp; Thử Thách Thực Hành Tại Lớp</h2>
+          <div class="section-badge gsap-fade">TỔNG KẾT CHƯƠNG 1</div>
+          <h2 class="slide-title gsap-fade">Tóm Tắt &amp; Làm Thử Tại Lớp</h2>
           <p class="slide-desc gsap-fade">
-            Hoàn thành đủ 6 đầu mục kiểm tra và tự chạy bài thực hành mở rộng trước khi bước sang <strong>Chương 2: Sinh 50 Hợp Đồng Lao Động Hàng Loạt</strong>.
+            Rà lại 6 bước đã học và chạy thử một yêu cầu mới trên file nhân sự.
           </p>
 
           <div class="grid-2-col" style="align-items:stretch;">
@@ -1518,8 +1564,8 @@ LƯU Ý: Cho tôi biết tổng số nhân viên, số nam và số nữ, và s�
             <!-- Cột phải: Thử thách thực hành tại lớp -->
             <div class="glass-card gsap-stagger" style="display:flex;flex-direction:column;gap:12px;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <h3 style="margin:0;font-size:1.05rem;"><i class="fa-solid fa-trophy text-warning"></i> Bài Tập Thực Hành Tại Lớp (10 Phút)</h3>
-                <span class="badge-yes" style="background:#fef3c7;color:#92400e;">Thực hành độc lập</span>
+                <h3 style="margin:0;font-size:1.05rem;"><i class="fa-solid fa-trophy text-warning"></i> Bài Tập Làm Thử (10 Phút)</h3>
+                <span class="badge-yes" style="background:#fef3c7;color:#92400e;">Tự làm trên máy</span>
               </div>
               <p style="font-size:0.86rem;color:#334155;margin:0;">
                 <strong>Yêu cầu:</strong> Bấm dấu <strong>+</strong> mở cuộc trò chuyện mới trong Antigravity. Sử dụng chính file <code>Data thong tin nhan su.xlsx</code> trong thư mục <code>AI-VAN-PHONG</code> để tự thống kê theo <strong>Vị trí công việc &amp; Mức lương chính</strong>.
@@ -1541,7 +1587,7 @@ LƯU Ý: Chỉ đếm dòng có mã nhân viên bắt đầu bằng NV, trình b
               <div class="rule-callout ok">
                 <i class="fa-solid fa-magnifying-glass" style="margin-top:2px;"></i>
                 <div>
-                  <strong>Nghiệm thu bắt buộc:</strong> Sau khi Explorer hiện <code>thong-ke-luong.docx</code>, mở bằng Word kiểm tra xem tổng số dòng có đúng <strong>50 nhân viên</strong> không và định dạng số tiền đã có dấu phân cách chưa!
+                  <strong>Kiểm tra kết quả:</strong> Khi Explorer hiện <code>thong-ke-luong.docx</code>, mở bằng Word xem có đủ <strong>50 nhân viên</strong> và số tiền đã có dấu chấm ngăn cách chưa.
                 </div>
               </div>
 

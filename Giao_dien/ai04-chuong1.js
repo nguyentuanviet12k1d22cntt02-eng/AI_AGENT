@@ -119,6 +119,12 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnJumpToSlide2) {
     btnJumpToSlide2.addEventListener('click', () => goToSlide(2));
   }
+  document.querySelectorAll('[data-go-slide]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const target = parseInt(el.dataset.goSlide, 10);
+      if (target >= 1 && target <= totalSlides) goToSlide(target);
+    });
+  });
 
   // ==========================================
   // 2. KỊCH BẢN SƯ PHẠM GIẢNG VIÊN (7 SLIDES)
