@@ -334,12 +334,20 @@
       display: flex;
       gap: 10px;
       align-items: flex-start;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #1e293b;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
-    .rule-callout.warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
-    .rule-callout.info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
-    .rule-callout.ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
-    .rule-callout.danger { background: #fff1f2; border: 1px solid #fecdd3; color: #9f1239; }
-    .rule-callout.indigo { background: #eef2ff; border: 1px solid #c7d2fe; color: #3730a3; }
+    .rule-callout strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .rule-callout.warn > i { color: #d97706; }
+    .rule-callout.info > i { color: #2563eb; }
+    .rule-callout.ok > i { color: #059669; }
+    .rule-callout.danger > i { color: #e11d48; }
+    .rule-callout.indigo > i { color: #4f46e5; }
 
     /* Grid Cards inside Pager */
     .grid-2x2-pager {
@@ -848,16 +856,16 @@
                 </div>
               </div>
               <div class="grid-2x2-pager" style="grid-template-rows:1fr;">
-                <div class="mini-feature-card" style="background:#fff1f2;border-color:#fecdd3;">
-                  <h5 style="color:#be123c;"><i class="fa-solid fa-comments"></i> Bộ nhớ ngắn hạn (Khung chat)</h5>
+                <div class="mini-feature-card" style="background:#ffffff;">
+                  <h5><i class="fa-solid fa-comments" style="color:#e11d48;"></i> Bộ nhớ ngắn hạn (Khung chat)</h5>
                   <p>Là những gì bạn đang trao đổi trong phiên hiện tại. <strong>Đóng phiên hoặc mở chat mới là quên sạch.</strong></p>
                   <div class="rule-callout danger" style="margin-top:6px;">
                     <i class="fa-solid fa-xmark" style="margin-top:3px;"></i>
                     <div>Dễ bị trôi mất nếu gõ quá nhiều lượt sửa qua lại.</div>
                   </div>
                 </div>
-                <div class="mini-feature-card" style="background:#ecfdf5;border-color:#a7f3d0;">
-                  <h5 style="color:#047857;"><i class="fa-solid fa-folder-open"></i> Bộ nhớ dài hạn (File trên máy)</h5>
+                <div class="mini-feature-card" style="background:#ffffff;">
+                  <h5><i class="fa-solid fa-folder-open" style="color:#059669;"></i> Bộ nhớ dài hạn (File trên máy)</h5>
                   <p>Là các file quy chuẩn lưu sẵn trong thư mục (<code>00_MO_TA.txt</code>, biểu mẫu, <code>Handover.txt</code>).</p>
                   <div class="rule-callout ok" style="margin-top:6px;">
                     <i class="fa-solid fa-check" style="margin-top:3px;"></i>
@@ -877,7 +885,7 @@
                 </div>
               </div>
               <div class="grid-2x2-pager" style="grid-template-rows:1fr;">
-                <div class="mini-feature-card">
+                <div class="mini-feature-card" style="background:#ffffff;">
                   <h5><i class="fa-solid fa-shuffle text-warning"></i> Khi giao việc cảm tính</h5>
                   <p>Cùng một câu <em>"Làm báo cáo đẹp cho tôi"</em>:</p>
                   <div class="rule-callout warn">
@@ -889,8 +897,8 @@
                     <div>Lần 2 Agent viết đoạn văn xuôi, thêm cột tỷ lệ % không cần thiết.</div>
                   </div>
                 </div>
-                <div class="mini-feature-card" style="background:#eef2ff;border-color:#c7d2fe;">
-                  <h5 style="color:#3730a3;"><i class="fa-solid fa-lock"></i> Khi có quy chuẩn cố định</h5>
+                <div class="mini-feature-card" style="background:#ffffff;">
+                  <h5><i class="fa-solid fa-lock" style="color:#4f46e5;"></i> Khi có quy chuẩn cố định</h5>
                   <p>Ghi rõ mẫu cột, định dạng ngày/số tiền và đường dẫn lưu file vào <code>00_MO_TA.txt</code>.</p>
                   <div class="rule-callout indigo">
                     <i class="fa-solid fa-check-double" style="margin-top:3px;"></i>
@@ -991,8 +999,8 @@
                     <i class="fa-solid fa-folder-plus" style="margin-top:3px;"></i>
                     <div><code>03_KetQua_DauRa/</code>: Nơi duy nhất Agent lưu file mới.</div>
                   </div>
-                  <div class="rule-callout danger" style="padding:8px 12px;background:#f8fafc;border-color:#cbd5e1;color:#475569;">
-                    <i class="fa-solid fa-box-archive" style="margin-top:3px;"></i>
+                  <div class="rule-callout danger" style="padding:8px 12px;">
+                    <i class="fa-solid fa-box-archive" style="margin-top:3px;color:#64748b;"></i>
                     <div><code>99_LuuTru_DaXong/</code>: Hồ sơ cũ, không đọc mặc định.</div>
                   </div>
                 </div>

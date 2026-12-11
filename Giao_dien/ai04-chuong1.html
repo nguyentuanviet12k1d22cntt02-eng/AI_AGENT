@@ -576,27 +576,19 @@
       display: flex;
       gap: 10px;
       align-items: flex-start;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #1e293b;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
-    .rule-callout.warn {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
+    .rule-callout strong {
+      color: #0f172a;
+      font-weight: 700;
     }
-    .rule-callout.info {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e40af;
-    }
-    .rule-callout.ok {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-    }
-    .rule-callout.danger {
-      background: #fff1f2;
-      border: 1px solid #fecdd3;
-      color: #9f1239;
-    }
+    .rule-callout.warn > i { color: #d97706; }
+    .rule-callout.info > i { color: #2563eb; }
+    .rule-callout.ok > i { color: #059669; }
+    .rule-callout.danger > i { color: #e11d48; }
 
     /* Comparison Table */
     .clean-table-wrap {
@@ -1535,8 +1527,8 @@ LƯU Ý: Cho tôi biết tổng số nhân viên, số nam và số nữ, và s�
                     <i class="fa-solid fa-bolt" style="margin-top:2px;"></i>
                     <div><strong>Nhanh · Low:</strong> Việc rõ quy tắc, làm lặp lại &rarr; chạy nhanh, tốn ít token.</div>
                   </div>
-                  <div class="rule-callout ok" style="padding:10px 12px;background:#f5f3ff;border-color:#ddd6fe;color:#5b21b6;">
-                    <i class="fa-solid fa-brain" style="margin-top:2px;"></i>
+                  <div class="rule-callout ok" style="padding:10px 12px;">
+                    <i class="fa-solid fa-brain" style="margin-top:2px;color:#7c3aed;"></i>
                     <div><strong>Mạnh · High:</strong> Việc khó, nhiều ràng buộc &rarr; chính xác hơn, tốn token hơn.</div>
                   </div>
                   <div class="shot-frame step-wide zoomable-shot" style="padding:8px;" data-caption="Bấm tên Model dưới ô nhập -> Chọn Model -> Chọn Low / Medium / High">
