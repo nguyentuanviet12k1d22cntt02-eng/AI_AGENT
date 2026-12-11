@@ -160,10 +160,10 @@ document.addEventListener('DOMContentLoaded', () => {
     `,
     5: `
       <h4>Slide 5: Học Phần 4 (2) — Chuẩn Hóa Dữ Liệu &amp; Thực Hành Tại Lớp (30 phút)</h4>
-      <p class="tele-lead"><strong>Mục tiêu:</strong> Phân biệt bảng Excel dữ liệu thô vs báo cáo, và thực hành dọn bộ 16 file nghiệp vụ bán hàng thật (4 phòng ban · Excel + Word).</p>
+      <p class="tele-lead"><strong>Mục tiêu:</strong> Phân biệt bảng Excel dữ liệu thô vs báo cáo, và thực hành dọn bộ 15 file thuần Excel nhiều sheet nghiệp vụ bán hàng thật (5 phòng ban).</p>
       <div class="tele-checklist">
         <div><strong>Trang 1:</strong> Chỉ rõ vì sao nên dùng <code>.txt</code> viết luật và tại sao Excel đầu vào tuyệt đối không được Merge Cells hay để dòng trống xen giữa.</div>
-        <div><strong>Trang 2:</strong> Cho cả lớp tải <code>Bai_Tap_Nghiep_Vu_Ban_Hang_An_Khang.zip</code>, phân loại 16 file vào 5 ngăn, dọn file Excel đơn hàng, đặt <code>00_MO_TA.txt</code> rồi chạy 1 câu lệnh để Agent vừa lập bảng lương/hoa hồng Excel vừa soạn công văn nhắc nợ Word <code>.docx</code>.</div>
+        <div><strong>Trang 2:</strong> Cho cả lớp tải <code>Bai_Tap_Nghiep_Vu_Ban_Hang_An_Khang.zip</code> (215 đơn hàng, 45 SKU, 28 NV, 32 công nợ, 85 phiếu kho), phân loại 15 file vào 5 ngăn, dọn file Excel đơn hàng, đặt <code>00_MO_TA.txt</code> rồi chạy 1 câu lệnh xuất 2 file Excel kết quả.</div>
       </div>
     `,
     6: `
