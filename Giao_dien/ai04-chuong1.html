@@ -256,6 +256,113 @@
       max-width: 100%;
       object-fit: contain;
     }
+    .shot-frame.step-wide {
+      min-height: 240px;
+      padding: 12px;
+      background: #ffffff;
+    }
+    .shot-frame.step-wide img {
+      max-height: 410px;
+    }
+
+    /* Step Pager (Chuyển trang từng bước thao tác rộng toàn khung) */
+    .step-pager {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-pager-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .step-pager-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .step-pager-tab {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .step-pager-tab:hover {
+      border-color: #93c5fd;
+      color: #0f172a;
+    }
+    .step-pager-tab.active {
+      background: #059669;
+      border-color: #059669;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.22);
+    }
+    .step-pager-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .step-nav-btn:hover:not(:disabled) {
+      border-color: #059669;
+      color: #059669;
+      background: #ecfdf5;
+    }
+    .step-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .step-pager-counter {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #475569;
+      min-width: 44px;
+      text-align: center;
+    }
+    .step-pager-item {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .step-pager-item.active {
+      display: flex;
+      animation: fadeTabIn 0.22s ease;
+    }
+    .step-2shots-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 768px) {
+      .step-2shots-grid { grid-template-columns: 1fr; }
+    }
 
     /* Icon-first comparison strip on Slide 2 */
     .icon-compare-grid {
@@ -944,29 +1051,41 @@
             <div class="rule-callout info" style="margin-bottom:12px;">
               <i class="fa-solid fa-laptop" style="margin-top:2px;"></i>
               <div>
-                <strong>Điều kiện máy tính &amp; chi phí:</strong> Windows 10 (64-bit)+ hoặc macOS 12+, có Internet.
-                Tải &amp; cài <strong>miễn phí</strong>, đăng nhập bằng tài khoản Google (bản miễn phí giới hạn lượt dùng trong ngày).
+                <strong>Điều kiện &amp; chi phí:</strong> Windows 10 (64-bit)+ hoặc macOS 12+, có Internet. Tải &amp; cài miễn phí, đăng nhập bằng tài khoản Google.
               </div>
             </div>
 
-            <div class="steps-visual-grid">
-              <!-- Bước 1A -->
-              <div class="step-guide-card">
+            <div class="step-pager" data-step-pager>
+              <div class="step-pager-bar">
+                <div class="step-pager-tabs">
+                  <button type="button" class="step-pager-tab active">1A. Trang tải</button>
+                  <button type="button" class="step-pager-tab">1B. Chọn bản cài</button>
+                  <button type="button" class="step-pager-tab">2. Chạy cài đặt</button>
+                  <button type="button" class="step-pager-tab">3. Đăng nhập Google</button>
+                  <button type="button" class="step-pager-tab">4. Màn hình chính</button>
+                </div>
+                <div class="step-pager-nav">
+                  <button type="button" class="step-nav-btn step-prev"><i class="fa-solid fa-chevron-left"></i> Bước trước</button>
+                  <span class="step-pager-counter">1 / 5</span>
+                  <button type="button" class="step-nav-btn step-next">Bước tiếp <i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+              </div>
+
+              <div class="step-pager-item active">
                 <div class="step-guide-head">
                   <div class="step-num-badge">1A</div>
                   <div>
                     <h4>Vào antigravity.google/download (Bỏ qua bản 2.0)</h4>
-                    <p>Chọn hệ điều hành <strong>Windows</strong> (hoặc macOS). <strong>Không bấm</strong> vào mục <em>Antigravity 2.0</em> ở đầu trang mà kéo xuống dưới.</p>
+                    <p>Chọn <strong>Windows</strong> (hoặc macOS). <strong>Không bấm</strong> mục <em>Antigravity 2.0</em> ở đầu trang mà kéo xuống dưới.</p>
                   </div>
                 </div>
-                <div class="shot-frame zoomable-shot" data-caption="Bước 1A: Chọn Windows và bỏ qua phần Antigravity 2.0 ở đầu trang">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="Bước 1A: Chọn Windows và bỏ qua phần Antigravity 2.0 ở đầu trang">
                   <img src="assets/ai04_chuong1/02_tai_bo_qua_antigravity_2.png" alt="Bỏ qua Antigravity 2.0">
                   <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
                 </div>
               </div>
 
-              <!-- Bước 1B -->
-              <div class="step-guide-card">
+              <div class="step-pager-item">
                 <div class="step-guide-head">
                   <div class="step-num-badge">1B</div>
                   <div>
@@ -974,29 +1093,27 @@
                     <p>Kéo xuống nửa dưới trang, tìm mục <strong>Antigravity IDE (Standalone)</strong> &rarr; bấm <strong>Download for x64</strong> (Mac chọn Apple Silicon / Intel).</p>
                   </div>
                 </div>
-                <div class="shot-frame zoomable-shot" data-caption="Bước 1B: Tải đúng phiên bản Antigravity IDE (Standalone) for x64">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="Bước 1B: Tải đúng phiên bản Antigravity IDE (Standalone) for x64">
                   <img src="assets/ai04_chuong1/03_tai_antigravity_ide_standalone.png" alt="Tải Antigravity IDE Standalone">
                   <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
                 </div>
               </div>
 
-              <!-- Bước 2 -->
-              <div class="step-guide-card">
+              <div class="step-pager-item">
                 <div class="step-guide-head">
                   <div class="step-num-badge blue">2</div>
                   <div>
                     <h4>Chạy bộ cài: Chấp nhận &amp; Next</h4>
-                    <p>Mở file vừa tải (bấm <em>Yes</em> nếu Windows hỏi) &rarr; tick <strong>I accept the agreement</strong> &rarr; <strong>Next</strong> liên tục &rarr; <strong>Install</strong> &rarr; <strong>Finish</strong>.</p>
+                    <p>Mở file vừa tải &rarr; tick <strong>I accept the agreement</strong> &rarr; bấm <strong>Next</strong> liên tục &rarr; <strong>Install</strong> &rarr; <strong>Finish</strong>.</p>
                   </div>
                 </div>
-                <div class="shot-frame zoomable-shot" data-caption="Bước 2: Chọn I accept the agreement rồi bấm Next để cài đặt">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="Bước 2: Chọn I accept the agreement rồi bấm Next để cài đặt">
                   <img src="assets/ai04_chuong1/04_cai_dat_chap_nhan_dieu_khoan.png" alt="Setup Antigravity IDE">
                   <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
                 </div>
               </div>
 
-              <!-- Bước 3 -->
-              <div class="step-guide-card">
+              <div class="step-pager-item">
                 <div class="step-guide-head">
                   <div class="step-num-badge blue">3</div>
                   <div>
@@ -1004,24 +1121,24 @@
                     <p>Bấm <strong>Continue with Google</strong> &rarr; chọn Gmail công việc/cá nhân &rarr; bấm Cho phép &rarr; Next qua màn hình chào.</p>
                   </div>
                 </div>
-                <div class="shot-frame zoomable-shot" data-caption="Bước 3: Bấm Continue with Google để đăng nhập">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="Bước 3: Bấm Continue with Google để đăng nhập">
                   <img src="assets/ai04_chuong1/05_dang_nhap_google.jpg" alt="Đăng nhập Google">
                   <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
                 </div>
               </div>
-            </div>
 
-            <div class="step-guide-card" style="margin-top:1rem;">
-              <div class="step-guide-head">
-                <div class="step-num-badge amber"><i class="fa-solid fa-check"></i></div>
-                <div>
-                  <h4>Kết quả sau khi cài &amp; đăng nhập xong</h4>
-                  <p>Màn hình chính hiện nút <strong>Open Folder</strong> ở giữa và <strong>Khung Agent</strong> bên phải. Nếu giao diện khác hẳn, kiểm tra xem có tải nhầm bản 2.0 hay không.</p>
+              <div class="step-pager-item">
+                <div class="step-guide-head">
+                  <div class="step-num-badge amber"><i class="fa-solid fa-check"></i></div>
+                  <div>
+                    <h4>Kết quả sau khi cài &amp; đăng nhập xong</h4>
+                    <p>Màn hình chính hiện nút <strong>Open Folder</strong> ở giữa và <strong>Khung Agent</strong> bên phải. Nếu giao diện khác hẳn, kiểm tra xem có tải nhầm bản 2.0 hay không.</p>
+                  </div>
                 </div>
-              </div>
-              <div class="shot-frame zoomable-shot" data-caption="Màn hình Antigravity IDE sau khi cài đặt & đăng nhập thành công">
-                <img src="assets/ai04_chuong1/06_man_hinh_chao_antigravity.png" alt="Màn hình Antigravity sau khi cài xong">
-                <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                <div class="shot-frame step-wide zoomable-shot" data-caption="Màn hình Antigravity IDE sau khi cài đặt & đăng nhập thành công">
+                  <img src="assets/ai04_chuong1/06_man_hinh_chao_antigravity.png" alt="Màn hình Antigravity sau khi cài xong">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
               </div>
             </div>
           </div>
@@ -1031,14 +1148,26 @@
             <div class="rule-callout warn" style="margin-bottom:12px;">
               <i class="fa-solid fa-shield-halved" style="margin-top:2px;"></i>
               <div>
-                <strong>Tại sao phải tạo thư mục riêng?</strong> Agent chỉ đọc/ghi file bên trong thư mục bạn mở (an toàn cho file riêng tư, tìm nhanh ít nhầm).
-                Quy tắc đặt tên: <strong>VIẾT HOA, KHÔNG DẤU, DÙNG GẠCH NGANG</strong> (<code>AI-VAN-PHONG</code>) để Agent không đọc sai đường dẫn.
+                <strong>Quy tắc đặt tên thư mục:</strong> <strong>VIẾT HOA, KHÔNG DẤU, DÙNG GẠCH NGANG</strong> (<code>AI-VAN-PHONG</code>) để Agent không đọc sai đường dẫn và tách riêng với file cá nhân.
               </div>
             </div>
 
-            <div class="steps-visual-grid">
-              <!-- Bước 1 -->
-              <div class="step-guide-card">
+            <div class="step-pager" data-step-pager>
+              <div class="step-pager-bar">
+                <div class="step-pager-tabs">
+                  <button type="button" class="step-pager-tab active">Bước 1: Tạo thư mục</button>
+                  <button type="button" class="step-pager-tab">Bước 2: Open Folder</button>
+                  <button type="button" class="step-pager-tab">Bước 3: Xác nhận tin cậy</button>
+                  <button type="button" class="step-pager-tab">Bước 4: 4 vùng giao diện</button>
+                </div>
+                <div class="step-pager-nav">
+                  <button type="button" class="step-nav-btn step-prev"><i class="fa-solid fa-chevron-left"></i> Bước trước</button>
+                  <span class="step-pager-counter">1 / 4</span>
+                  <button type="button" class="step-nav-btn step-next">Bước tiếp <i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+              </div>
+
+              <div class="step-pager-item active">
                 <div class="step-guide-head">
                   <div class="step-num-badge">1</div>
                   <div>
@@ -1046,14 +1175,13 @@
                     <p>Chuột phải chỗ trống trên <strong>Desktop</strong> &rarr; <strong>New</strong> &rarr; <strong>Folder</strong> &rarr; gõ <code>AI-VAN-PHONG</code> rồi nhấn Enter.</p>
                   </div>
                 </div>
-                <div class="shot-frame zoomable-shot" data-caption="Bước 1: Tạo thư mục AI-VAN-PHONG trên màn hình Desktop">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="Bước 1: Tạo thư mục AI-VAN-PHONG trên màn hình Desktop">
                   <img src="assets/ai04_chuong1/07_tao_thu_muc_desktop.jpg" alt="Tạo thư mục trên Desktop">
                   <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
                 </div>
               </div>
 
-              <!-- Bước 2 -->
-              <div class="step-guide-card">
+              <div class="step-pager-item">
                 <div class="step-guide-head">
                   <div class="step-num-badge">2</div>
                   <div>
@@ -1061,14 +1189,13 @@
                     <p>Bấm nút xanh <strong>Open Folder</strong> (hoặc menu <code>File &rarr; Open Folder</code>) &rarr; chọn <code>Desktop &rarr; AI-VAN-PHONG</code> &rarr; <strong>Select Folder</strong>.</p>
                   </div>
                 </div>
-                <div class="shot-frame zoomable-shot" data-caption="Bước 2: Bấm nút Open Folder trên màn hình chính">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="Bước 2: Bấm nút Open Folder trên màn hình chính">
                   <img src="assets/ai04_chuong1/08_bam_open_folder.png" alt="Nút Open Folder">
                   <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
                 </div>
               </div>
 
-              <!-- Bước 3 -->
-              <div class="step-guide-card">
+              <div class="step-pager-item">
                 <div class="step-guide-head">
                   <div class="step-num-badge blue">3</div>
                   <div>
@@ -1076,42 +1203,41 @@
                     <p>Hộp thoại bảo mật hiện lên, bấm <strong>Yes, I trust the authors</strong> (vì đây là thư mục do chính bạn tạo).</p>
                   </div>
                 </div>
-                <div class="shot-frame zoomable-shot" data-caption="Bước 3: Bấm Yes, I trust the authors để bật đầy đủ tính năng cho Agent">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="Bước 3: Bấm Yes, I trust the authors để bật đầy đủ tính năng cho Agent">
                   <img src="assets/ai04_chuong1/09_xac_nhan_trust_folder.png" alt="Xác nhận Yes I trust the authors">
                   <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
                 </div>
               </div>
-            </div>
 
-            <!-- Bước 4: Toàn cảnh 4 vùng làm việc -->
-            <div class="step-guide-card" style="margin-top:1rem;">
-              <div class="step-guide-head">
-                <div class="step-num-badge amber">4</div>
-                <div>
-                  <h4>4 vùng chính cần nhớ (các nút khác bỏ qua)</h4>
-                  <p>Kiểm tra đủ 3 dấu hiệu: Explorer có <code>AI-VAN-PHONG</code>, tiêu đề ghi <code>AI-VAN-PHONG - Antigravity IDE</code>, ô nhập có dòng mờ <code>Ask anything</code>.</p>
+              <div class="step-pager-item">
+                <div class="step-guide-head">
+                  <div class="step-num-badge amber">4</div>
+                  <div>
+                    <h4>4 vùng chính cần nhớ (các nút khác bỏ qua)</h4>
+                    <p>Kiểm tra đủ 3 dấu hiệu: Explorer có <code>AI-VAN-PHONG</code>, tiêu đề ghi <code>AI-VAN-PHONG - Antigravity IDE</code>, ô nhập có dòng mờ <code>Ask anything</code>.</p>
+                  </div>
                 </div>
-              </div>
-              <div class="shot-frame zoomable-shot" data-caption="Toàn cảnh 4 vùng làm việc cốt lõi trong Antigravity IDE">
-                <img src="assets/ai04_chuong1/10_bon_vung_giao_dien_antigravity.png" alt="4 vùng giao diện Antigravity IDE">
-                <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
-              </div>
-              <div class="regions-grid-4">
-                <div class="region-chip-card">
-                  <h5><i class="fa-solid fa-folder-tree"></i> 1. Explorer</h5>
-                  <p>Hiển thị toàn bộ file trong <code>AI-VAN-PHONG</code>. Agent chỉ đọc được file đã hiện ở đây.</p>
+                <div class="shot-frame step-wide zoomable-shot" data-caption="Toàn cảnh 4 vùng làm việc cốt lõi trong Antigravity IDE">
+                  <img src="assets/ai04_chuong1/10_bon_vung_giao_dien_antigravity.png" alt="4 vùng giao diện Antigravity IDE">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
                 </div>
-                <div class="region-chip-card">
-                  <h5><i class="fa-solid fa-robot"></i> 2. Khung Agent</h5>
-                  <p>Nơi bạn giao việc, xem Agent đang làm bước gì và đọc báo cáo kết quả.</p>
-                </div>
-                <div class="region-chip-card">
-                  <h5><i class="fa-solid fa-keyboard"></i> 3. Ô nhập yêu cầu</h5>
-                  <p>Gõ lệnh tại đây. Nhấn <code>Shift + Enter</code> để xuống dòng, <code>Enter</code> để gửi.</p>
-                </div>
-                <div class="region-chip-card">
-                  <h5><i class="fa-solid fa-microchip"></i> 4. Tên Model</h5>
-                  <p>Bộ máy AI mà Agent đang dùng. Ban đầu giữ nguyên model mặc định.</p>
+                <div class="regions-grid-4">
+                  <div class="region-chip-card">
+                    <h5><i class="fa-solid fa-folder-tree"></i> 1. Explorer</h5>
+                    <p>Hiện các file trong <code>AI-VAN-PHONG</code>. Agent chỉ đọc được file đã hiện ở đây.</p>
+                  </div>
+                  <div class="region-chip-card">
+                    <h5><i class="fa-solid fa-robot"></i> 2. Khung Agent</h5>
+                    <p>Nơi giao việc, xem Agent đang làm gì và đọc kết quả.</p>
+                  </div>
+                  <div class="region-chip-card">
+                    <h5><i class="fa-solid fa-keyboard"></i> 3. Ô nhập yêu cầu</h5>
+                    <p>Gõ lệnh tại đây. <code>Shift + Enter</code> xuống dòng, <code>Enter</code> để gửi.</p>
+                  </div>
+                  <div class="region-chip-card">
+                    <h5><i class="fa-solid fa-microchip"></i> 4. Tên Model</h5>
+                    <p>Bộ máy AI đang chạy. Ban đầu giữ nguyên mặc định.</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1150,42 +1276,58 @@
             </button>
           </div>
 
-          <!-- TAB 1: CHUYỂN FILE -->
+          <!-- TAB 1: CHUYỂN FILE (CHUYỂN TRANG RỘNG TỪNG BƯỚC) -->
           <div class="lesson-tab-panel active" data-tab-group="slide3" data-panel="s3-prep">
-            <div class="steps-visual-grid">
-              <div class="step-guide-card">
+            <div class="step-pager" data-step-pager>
+              <div class="step-pager-bar">
+                <div class="step-pager-tabs">
+                  <button type="button" class="step-pager-tab active">Bước 1: Tải file</button>
+                  <button type="button" class="step-pager-tab">Bước 2A: Mở Downloads</button>
+                  <button type="button" class="step-pager-tab">Bước 2B: Cut &amp; Paste</button>
+                  <button type="button" class="step-pager-tab">Bước 3: Kiểm tra Explorer</button>
+                </div>
+                <div class="step-pager-nav">
+                  <button type="button" class="step-nav-btn step-prev"><i class="fa-solid fa-chevron-left"></i> Bước trước</button>
+                  <span class="step-pager-counter">1 / 4</span>
+                  <button type="button" class="step-nav-btn step-next">Bước tiếp <i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+              </div>
+
+              <div class="step-pager-item active">
                 <div class="step-guide-head">
                   <div class="step-num-badge">1</div>
                   <div>
                     <h4>Tải file Data thong tin nhan su.xlsx</h4>
-                    <p>Tải file về máy (chuột phải &rarr; <strong>Tải xuống / Download</strong> hoặc bấm nút tải xanh ở trên). File sẽ nằm trong thư mục <code>Downloads</code>.</p>
+                    <p>Chuột phải &rarr; <strong>Tải xuống / Download</strong> (hoặc bấm nút xanh ở trên). File sẽ lưu vào thư mục <code>Downloads</code>.</p>
                   </div>
                 </div>
-                <div class="shot-frame zoomable-shot" data-caption="Bước 1: Chuột phải vào file Data thong tin nhan su.xlsx chọn Tải xuống">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="Bước 1: Chuột phải vào file Data thong tin nhan su.xlsx chọn Tải xuống">
                   <img src="assets/ai04_chuong1/11_tai_file_excel_nhan_su.png" alt="Tải file Excel nhân sự">
                   <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
                 </div>
               </div>
 
-              <div class="step-guide-card">
+              <div class="step-pager-item">
                 <div class="step-guide-head">
                   <div class="step-num-badge">2A</div>
                   <div>
                     <h4>Mở File Explorer &amp; vào mục Downloads</h4>
-                    <p>Bấm biểu tượng thư mục màu vàng trên thanh tác vụ Windows, chọn <strong>Downloads</strong> ở cột trái — file nằm ở nhóm <em>Today</em>.</p>
+                    <p>Bấm biểu tượng thư mục màu vàng trên thanh tác vụ, chọn <strong>Downloads</strong> bên trái — file nằm ở nhóm <em>Today</em>.</p>
                   </div>
                 </div>
-                <div class="shot-frame strip zoomable-shot" data-caption="Biểu tượng File Explorer màu vàng trên thanh tác vụ">
-                  <img src="assets/ai04_chuong1/12_mo_file_explorer_taskbar.png" alt="Biểu tượng File Explorer">
-                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
-                </div>
-                <div class="shot-frame zoomable-shot" data-caption="Bước 2A: Chọn Downloads bên trái để thấy Data thong tin nhan su.xlsx">
-                  <img src="assets/ai04_chuong1/13_file_trong_downloads.png" alt="File trong Downloads">
-                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                <div class="step-2shots-grid">
+                  <div class="shot-frame step-wide zoomable-shot" data-caption="Biểu tượng File Explorer màu vàng trên thanh tác vụ">
+                    <img src="assets/ai04_chuong1/12_mo_file_explorer_taskbar.png" alt="Biểu tượng File Explorer" style="max-height:140px;">
+                    <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                  </div>
+                  <div class="shot-frame step-wide zoomable-shot" data-caption="Bước 2A: Chọn Downloads bên trái để thấy Data thong tin nhan su.xlsx">
+                    <img src="assets/ai04_chuong1/13_file_trong_downloads.png" alt="File trong Downloads">
+                    <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                  </div>
                 </div>
               </div>
 
-              <div class="step-guide-card">
+              <div class="step-pager-item">
                 <div class="step-guide-head">
                   <div class="step-num-badge blue">2B</div>
                   <div>
@@ -1193,31 +1335,33 @@
                     <p>Chuột phải file chọn <strong>Cut</strong> &rarr; mở <code>Desktop &rarr; AI-VAN-PHONG</code> &rarr; chuột phải vùng trống chọn <strong>Paste</strong>.</p>
                   </div>
                 </div>
-                <div class="shot-frame zoomable-shot" data-caption="Bước 2B: Chuột phải vào file trong Downloads chọn Cut (Ctrl + X)">
-                  <img src="assets/ai04_chuong1/14_cut_file_khoi_downloads.png" alt="Cut file khỏi Downloads">
-                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
-                </div>
-                <div class="shot-frame zoomable-shot" data-caption="Bước 2C: Vào Desktop > AI-VAN-PHONG rồi Paste (Ctrl + V)">
-                  <img src="assets/ai04_chuong1/15_paste_vao_ai_van_phong.png" alt="Paste vào AI-VAN-PHONG">
-                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                <div class="step-2shots-grid">
+                  <div class="shot-frame step-wide zoomable-shot" data-caption="Bước 2B: Chuột phải vào file trong Downloads chọn Cut (Ctrl + X)">
+                    <img src="assets/ai04_chuong1/14_cut_file_khoi_downloads.png" alt="Cut file khỏi Downloads">
+                    <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                  </div>
+                  <div class="shot-frame step-wide zoomable-shot" data-caption="Bước 2C: Vào Desktop > AI-VAN-PHONG rồi Paste (Ctrl + V)">
+                    <img src="assets/ai04_chuong1/15_paste_vao_ai_van_phong.png" alt="Paste vào AI-VAN-PHONG">
+                    <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                  </div>
                 </div>
               </div>
 
-              <div class="step-guide-card">
+              <div class="step-pager-item">
                 <div class="step-guide-head">
                   <div class="step-num-badge amber">3</div>
                   <div>
                     <h4>Kiểm tra Antigravity đã thấy file</h4>
-                    <p>Cột <strong>Explorer</strong> bên trái Antigravity phải hiện dòng <code>Data thong tin nhan su.xlsx</code>. Nếu chưa thấy: chuột phải vào Explorer &rarr; <strong>Refresh</strong>.</p>
+                    <p>Cột <strong>Explorer</strong> bên trái Antigravity phải hiện dòng <code>Data thong tin nhan su.xlsx</code>. Chưa thấy thì chuột phải Explorer &rarr; <strong>Refresh</strong>.</p>
                   </div>
                 </div>
-                <div class="shot-frame zoomable-shot" data-caption="Bước 3: Explorer của Antigravity đã hiển thị file Excel thực hành">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="Bước 3: Explorer của Antigravity đã hiển thị file Excel thực hành">
                   <img src="assets/ai04_chuong1/16_kiem_tra_file_trong_explorer.png" alt="File hiện trong Explorer">
                   <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
                 </div>
                 <div class="rule-callout info">
                   <i class="fa-solid fa-eye" style="margin-top:2px;"></i>
-                  <div><strong>Nguyên tắc:</strong> Agent chỉ đọc được file nào đã hiện rõ trong khung Explorer này.</div>
+                  <div><strong>Lưu ý:</strong> Agent chỉ đọc được file nào đã hiện rõ trong khung Explorer này.</div>
                 </div>
               </div>
             </div>

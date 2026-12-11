@@ -216,6 +216,33 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================
+  // 3B. STEP PAGER (CHUYỂN TRANG TỪNG BƯỚC RỘNG)
+  // ==========================================
+  document.querySelectorAll('[data-step-pager]').forEach((pager) => {
+    const tabs = pager.querySelectorAll('.step-pager-tab');
+    const items = pager.querySelectorAll('.step-pager-item');
+    const prevStepBtn = pager.querySelector('.step-prev');
+    const nextStepBtn = pager.querySelector('.step-next');
+    const counterEl = pager.querySelector('.step-pager-counter');
+    let idx = 0;
+
+    const renderStep = (newIdx) => {
+      if (newIdx < 0 || newIdx >= items.length) return;
+      idx = newIdx;
+      tabs.forEach((t, i) => t.classList.toggle('active', i === idx));
+      items.forEach((it, i) => it.classList.toggle('active', i === idx));
+      if (counterEl) counterEl.textContent = `${idx + 1} / ${items.length}`;
+      if (prevStepBtn) prevStepBtn.disabled = idx === 0;
+      if (nextStepBtn) nextStepBtn.disabled = idx === items.length - 1;
+    };
+
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => renderStep(i)));
+    if (prevStepBtn) prevStepBtn.addEventListener('click', () => renderStep(idx - 1));
+    if (nextStepBtn) nextStepBtn.addEventListener('click', () => renderStep(idx + 1));
+    renderStep(0);
+  });
+
+  // ==========================================
   // 4. LIGHTBOX PHÓNG TO ẢNH THAO TÁC
   // ==========================================
   const imageLightbox = document.getElementById('imageLightbox');
