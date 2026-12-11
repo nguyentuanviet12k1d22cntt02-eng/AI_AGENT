@@ -1,0 +1,6 @@
+# HANDOVER - BAN GIAO PHIEN LAM VIEC
+- Muc tieu dang lam: Tong hop danh sach nghi phep & phu cap thang 12/2026.
+- Da xong: Da lam sach bang Excel dau vao (bo gop o, bo dong trong), loc ra 18 nhan vien hop le.
+- Chua xong: Chưa xuat file Word tong hop vao thu muc 03_KetQua_DauRa/.
+- Quy tac can giu: So tien co dau cham ngan cach, kem bang doi chieu tong so dong o cuoi file.
+- Viec can lam tiep: Doc file trong 02_DuLieu_CanXuLy/ va xuat bao cao hoan chinh.

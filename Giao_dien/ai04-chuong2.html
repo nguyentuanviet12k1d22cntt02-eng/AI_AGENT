@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giáo Trình AI-04 · Chương 2: Thiết Lập &amp; Điều Khiển AI Agent Hiệu Quả</title>
+  <meta name="description" content="Chương 2 (AI-04): Cửa sổ ngữ cảnh, 4 lỗi thường gặp của AI Agent, thiết kế thư mục chuẩn 00-01-02-03-99, chuẩn hóa dữ liệu và 5 kỹ thuật điều khiển Agent.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- GSAP 3 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=20261211_0915">
+
+  <style>
+    /* Critical CSS for Session Switcher */
+    .session-switcher {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 4px !important;
+      background: #f1f5f9 !important;
+      border: 1px solid #e2e8f0 !important;
+      padding: 3px !important;
+      border-radius: 999px !important;
+      margin-left: 12px !important;
+      vertical-align: middle !important;
+      flex-wrap: wrap;
+    }
+    .session-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      padding: 5px 11px !important;
+      border-radius: 999px !important;
+      font-size: 0.76rem !important;
+      font-weight: 700 !important;
+      color: #64748b !important;
+      text-decoration: none !important;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      line-height: 1.2 !important;
+      white-space: nowrap !important;
+    }
+    .session-btn:hover {
+      color: #4f46e5 !important;
+      background: rgba(255, 255, 255, 0.75) !important;
+    }
+    .session-btn.active {
+      background: #ffffff !important;
+      color: #4f46e5 !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    }
+    .session-btn .dot-indicator {
+      width: 6px !important;
+      height: 6px !important;
+      border-radius: 50% !important;
+      background: #94a3b8 !important;
+      display: inline-block !important;
+    }
+    .session-btn.active .dot-indicator {
+      background: #4f46e5 !important;
+    }
+
+    /* =======================================================
+       TYPOGRAPHY & LAYOUT (CLASSROOM READABLE)
+       ======================================================= */
+    .section-badge {
+      font-size: 0.86rem !important;
+      padding: 5px 14px !important;
+    }
+    .slide-title { font-size: 2.35rem !important; }
+    .slide-desc { font-size: 1.18rem !important; }
+    .hero-title { font-size: 3.05rem !important; }
+    .hero-subtitle { font-size: 1.28rem !important; }
+    .drawer-body {
+      font-size: 1rem !important;
+      line-height: 1.65 !important;
+    }
+    .ai04-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #eef2ff 0%, #ecfdf5 100%);
+      border: 1px solid #c7d2fe;
+      color: #3730a3;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    /* Fixed-height Step Pager with Side < > Arrows */
+    .step-pager {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 22px 74px 16px;
+      height: 555px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    @media (max-width: 900px) {
+      .step-pager {
+        padding: 16px 52px 14px;
+        height: auto;
+        min-height: 480px;
+      }
+    }
+    .step-side-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      transition: all 0.18s ease;
+      z-index: 5;
+    }
+    .step-side-btn.step-prev { left: 14px; }
+    .step-side-btn.step-next { right: 14px; }
+    .step-side-btn:hover:not(:disabled) {
+      background: #4f46e5;
+      border-color: #4f46e5;
+      color: #ffffff;
+      transform: translateY(-50%) scale(1.06);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+    }
+    .step-side-btn:disabled {
+      opacity: 0.28;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .step-pager-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-shrink: 0;
+    }
+    .step-pager-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: #cbd5e1;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+    .step-pager-dot.active {
+      width: 28px;
+      background: #4f46e5;
+    }
+    .step-pager-item {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      min-height: 0;
+    }
+    .step-pager-item.active {
+      display: flex;
+      animation: fadeTabIn 0.22s ease;
+    }
+    @keyframes fadeTabIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .step-pager-item .step-guide-head,
+    .step-pager-item .rule-callout {
+      flex-shrink: 0;
+    }
+
+    /* Step Guide Head */
+    .step-guide-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .step-num-badge {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25);
+    }
+    .step-num-badge.emerald {
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 3px 8px rgba(5, 150, 105, 0.25);
+    }
+    .step-num-badge.amber {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      box-shadow: 0 3px 8px rgba(217, 119, 6, 0.25);
+    }
+    .step-num-badge.rose {
+      background: linear-gradient(135deg, #e11d48, #f43f5e);
+      box-shadow: 0 3px 8px rgba(225, 29, 72, 0.25);
+    }
+    .step-guide-head h4 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0 0 3px 0;
+    }
+    .step-guide-head p {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.48;
+    }
+
+    /* Zoomable Screenshot / Visual Frame */
+    .shot-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .shot-frame.hero-wide {
+      min-height: 240px;
+      border: none;
+      padding: 4px;
+    }
+    .shot-frame.hero-wide img {
+      max-height: 365px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    .shot-frame.step-wide {
+      flex: 1;
+      min-height: 0;
+      height: 100%;
+      width: 100%;
+      padding: 8px;
+    }
+    .shot-frame.step-wide img {
+      max-height: 100%;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      transition: transform 0.25s ease;
+    }
+    .shot-frame:hover img { transform: scale(1.015); }
+    .shot-zoom-pill {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+    .shot-frame:hover .shot-zoom-pill { opacity: 1; }
+
+    /* Split layout inside pager */
+    .pager-split {
+      display: grid;
+      grid-template-columns: 1.42fr 1fr;
+      grid-template-rows: minmax(0, 1fr);
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+    .pager-split.equal {
+      grid-template-columns: 1fr 1fr;
+    }
+    .pager-side-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      min-height: 0;
+    }
+    @media (max-width: 920px) {
+      .pager-split, .pager-split.equal {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+    }
+
+    /* Callouts & Cards */
+    .rule-callout {
+      border-radius: 11px;
+      padding: 12px 15px;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .rule-callout.warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+    .rule-callout.info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+    .rule-callout.ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+    .rule-callout.danger { background: #fff1f2; border: 1px solid #fecdd3; color: #9f1239; }
+    .rule-callout.indigo { background: #eef2ff; border: 1px solid #c7d2fe; color: #3730a3; }
+
+    /* Grid Cards inside Pager */
+    .grid-2x2-pager {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      flex: 1;
+      min-height: 0;
+    }
+    @media (max-width: 820px) {
+      .grid-2x2-pager { grid-template-columns: 1fr; }
+    }
+    .mini-feature-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .mini-feature-card h5 {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-feature-card p {
+      font-size: 0.96rem;
+      color: #475569;
+      margin: 0;
+      line-height: 1.48;
+    }
+
+    /* 5-strip footer tags */
+    .strip-5-cards {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 960px) {
+      .strip-5-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    .strip-tag-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .strip-tag-card strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #0f172a;
+    }
+    .strip-tag-card span {
+      font-size: 0.82rem;
+      color: #475569;
+    }
+
+    /* Slide 1: 5 clickable roadmap cards */
+    .roadmap-jump-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 1rem;
+    }
+    @media (max-width: 1024px) { .roadmap-jump-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 600px) { .roadmap-jump-grid { grid-template-columns: repeat(2, 1fr); } }
+    .roadmap-jump-card {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 13px 10px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .roadmap-jump-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #6366f1;
+    }
+    .roadmap-jump-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: #eef2ff;
+      color: #4f46e5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+    .roadmap-jump-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+    .roadmap-jump-sub {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    /* Prompt Copy Box & Download Bar */
+    .prompt-box-pro {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      border: 1px solid #1e293b;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .prompt-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: #1e293b;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+    .btn-copy-oneclick {
+      background: #4f46e5;
+      color: #ffffff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-family: var(--font-main);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-copy-oneclick:hover {
+      background: #4338ca;
+      transform: translateY(-1px);
+    }
+    .prompt-box-code {
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      line-height: 1.52;
+      white-space: pre-wrap;
+      margin: 0;
+      color: #f8fafc;
+      overflow-y: auto;
+    }
+    .download-bar-ch2 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #eef2ff 0%, #ecfdf5 100%);
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .btn-download-file {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #059669;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.94rem;
+      padding: 9px 16px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+      transition: all 0.2s ease;
+    }
+    .btn-download-file:hover {
+      background: #047857;
+      transform: translateY(-1px);
+    }
+
+    /* Checklist */
+    .checklist-interactive {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .check-row-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 1rem;
+      color: #1e293b;
+    }
+    .check-row-item:hover { border-color: #6366f1; background: #eef2ff; }
+    .check-row-item.checked { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .check-row-item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: #059669;
+      cursor: pointer;
+    }
+    .badge-yes {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #dcfce7; color: #166534; font-weight: 800;
+      padding: 4px 12px; border-radius: 999px; font-size: 0.88rem;
+    }
+
+    /* Lightbox Modal */
+    .image-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .image-lightbox.active { display: flex; opacity: 1; }
+    .lightbox-content {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .lightbox-caption {
+      margin-top: 12px;
+      color: #f8fafc;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      text-align: center;
+    }
+    .lightbox-close-btn {
+      position: absolute;
+      top: -44px;
+      right: 0;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: background 0.2s ease;
+    }
+    .lightbox-close-btn:hover { background: rgba(239, 68, 68, 0.9); }
+  </style>
+</head>
+<body class="light-theme">
+  <div class="mesh-bg-container" aria-hidden="true">
+    <div class="mesh-orb orb-1"></div>
+    <div class="mesh-orb orb-2"></div>
+    <div class="mesh-orb orb-3"></div>
+    <div class="mesh-grid-pattern"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- TOP NAVIGATION BAR -->
+    <header class="top-nav">
+      <div class="nav-left">
+        <div class="brand-badge">
+          <span class="pulsing-dot"></span>
+          <span class="brand-text">AI &amp; AGENT WORKSHOP</span>
+        </div>
+
+        <div class="session-switcher">
+          <a href="index.html" class="session-btn" title="Buổi 1: Giải Mã Mô Hình Hoạt Động Của AI">
+            <span class="dot-indicator"></span> Buổi 1
+          </a>
+          <a href="buoi2.html" class="session-btn" title="Buổi 2: Tư Duy Quản Lý & Khởi Tạo Văn Bản">
+            <span class="dot-indicator"></span> Buổi 2
+          </a>
+          <a href="buoi3.html" class="session-btn" title="Buổi 3: Google NotebookLM & Xử Lý Đa Phương Tiện">
+            <span class="dot-indicator"></span> Buổi 3
+          </a>
+          <a href="buoi4.html" class="session-btn" title="Buổi 4: Tự Động Hóa Google Sheets Với Google Cloud API & Biểu Đồ 3D">
+            <span class="dot-indicator"></span> Buổi 4
+          </a>
+          <a href="dashboard.html" class="session-btn" title="Dashboard Thu Chi Doanh Nghiệp (FinTech)">
+            <span class="dot-indicator"></span> ⚡ Dashboard
+          </a>
+          <a href="ai04-chuong1.html" class="session-btn" title="Giáo trình AI-04 · Chương 1: Làm Quen Với AI Agent">
+            <span class="dot-indicator"></span> 📘 AI-04 Ch.1
+          </a>
+          <a href="ai04-chuong2.html" class="session-btn active" title="Đang ở Giáo trình AI-04 · Chương 2: Thiết Lập & Điều Khiển Agent">
+            <span class="dot-indicator"></span> 📙 AI-04 Ch.2
+          </a>
+        </div>
+
+        <div class="session-info">
+          <span class="session-tag" style="background:#eef2ff;color:#4f46e5;border-color:#c7d2fe;">AI-04 · CHƯƠNG 2</span>
+          <span class="session-title">Thiết Lập Thư Mục, Hiểu Ngữ Cảnh &amp; Điều Khiển Agent Hiệu Quả</span>
+        </div>
+      </div>
+
+      <div class="nav-center">
+        <div class="slide-indicator">
+          <button id="prevBtn" class="nav-btn" title="Slide trước (Phím ←)"><i class="fa-solid fa-chevron-left"></i></button>
+          <div class="slide-pills" id="slidePillsContainer"></div>
+          <button id="nextBtn" class="nav-btn" title="Slide tiếp (Phím →)"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <button id="speakerNotesToggle" class="action-btn" title="Bật/Tắt Kịch bản Giảng viên (Phím S)">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>Kịch bản Giảng viên</span>
+        </button>
+        <button id="fullscreenToggle" class="action-btn icon-only" title="Toàn màn hình (Phím F)">
+          <i class="fa-solid fa-expand"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN SLIDE STAGE -->
+    <main class="presentation-stage" id="presentationStage">
+
+      <!-- ================= SLIDE 1: MỞ ĐẦU CHƯƠNG 2 ================= -->
+      <section class="slide-page active" data-slide="1" id="slide-1">
+        <div class="slide-content hero-slide">
+          <div class="hero-header gsap-fade" style="margin-bottom:0.85rem;">
+            <div class="ai04-pill">
+              <i class="fa-solid fa-sliders"></i> CHƯƠNG 2 · THIẾT LẬP &amp; ĐIỀU KHIỂN AGENT HIỆU QUẢ
+            </div>
+            <h1 class="hero-title" style="margin-bottom:8px;">
+              Làm Chủ <span class="text-gradient">Cách Làm Việc Với Agent</span>
+            </h1>
+            <p class="hero-subtitle" style="margin-bottom:0;">
+              Hiểu trí nhớ Agent, tránh 4 lỗi hay gặp, sắp xếp thư mục chuẩn và điều khiển Agent làm việc chắc tay.
+            </p>
+          </div>
+
+          <div class="glass-card gsap-fade" style="padding:10px;">
+            <div class="shot-frame hero-wide zoomable-shot" data-caption="Lộ trình Chương 2: Hiểu ngữ cảnh -> Tránh lỗi -> Chuẩn hóa thư mục -> Điều khiển hiệu quả">
+              <img src="assets/ai04_chuong2/01_ch2_roadmap.jpg" alt="Lộ trình 4 phần Chương 2">
+              <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+            </div>
+          </div>
+
+          <div class="roadmap-jump-grid gsap-stagger">
+            <button type="button" class="roadmap-jump-card" data-go-slide="2">
+              <div class="roadmap-jump-icon"><i class="fa-solid fa-brain"></i></div>
+              <div class="roadmap-jump-title">Nền tảng &amp; Ngữ cảnh</div>
+              <div class="roadmap-jump-sub">Slide 2</div>
+            </button>
+
+            <button type="button" class="roadmap-jump-card" data-go-slide="3">
+              <div class="roadmap-jump-icon" style="background:#fff1f2;color:#e11d48;"><i class="fa-solid fa-triangle-exclamation"></i></div>
+              <div class="roadmap-jump-title">4 Lỗi hay gặp</div>
+              <div class="roadmap-jump-sub">Slide 3</div>
+            </button>
+
+            <button type="button" class="roadmap-jump-card" data-go-slide="4">
+              <div class="roadmap-jump-icon" style="background:#ecfdf5;color:#059669;"><i class="fa-solid fa-folder-tree"></i></div>
+              <div class="roadmap-jump-title">Thư mục 00–99</div>
+              <div class="roadmap-jump-sub">Slide 4</div>
+            </button>
+
+            <button type="button" class="roadmap-jump-card" data-go-slide="5">
+              <div class="roadmap-jump-icon" style="background:#fef3c7;color:#d97706;"><i class="fa-solid fa-table"></i></div>
+              <div class="roadmap-jump-title">Dữ liệu &amp; Thực hành</div>
+              <div class="roadmap-jump-sub">Slide 5</div>
+            </button>
+
+            <button type="button" class="roadmap-jump-card" data-go-slide="6">
+              <div class="roadmap-jump-icon" style="background:#eff6ff;color:#2563eb;"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+              <div class="roadmap-jump-title">5 Chiêu điều khiển</div>
+              <div class="roadmap-jump-sub">Slide 6</div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 2: HỌC PHẦN 2 - KỸ THUẬT NỀN TẢNG ================= -->
+      <section class="slide-page" data-slide="2" id="slide-2">
+        <div class="slide-content">
+          <div class="section-badge gsap-fade">HỌC PHẦN 2 · KỸ THUẬT NỀN TẢNG</div>
+          <h2 class="slide-title gsap-fade">Hiểu Trí Nhớ &amp; Bản Chất Của Agent</h2>
+
+          <div class="step-pager" data-step-pager>
+            <button type="button" class="step-side-btn step-prev" title="Trang trước"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="step-side-btn step-next" title="Trang tiếp"><i class="fa-solid fa-chevron-right"></i></button>
+
+            <!-- TRANG 1: CỬA SỔ NGỮ CẢNH, LOST IN THE MIDDLE & CONTEXT ROT -->
+            <div class="step-pager-item active">
+              <div class="step-guide-head">
+                <div class="step-num-badge"><i class="fa-solid fa-table-columns"></i></div>
+                <div>
+                  <h4>Cửa Sổ Ngữ Cảnh, Quên Ở Giữa &amp; Nhiễu Ngữ Cảnh</h4>
+                  <p>Bàn rộng chứa được nhiều hồ sơ, nhưng bày bừa giấy tờ cũ khiến trợ lý bỏ sót hoặc đọc sai thông tin.</p>
+                </div>
+              </div>
+              <div class="pager-split">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="Lost in the Middle & Context Rot: Nhớ tốt đầu và cuối, hay quên phần ở giữa bị chôn vùi">
+                  <img src="assets/ai04_chuong2/02_context_rot_lost_middle.jpg" alt="Minh họa Lost in the Middle và Context Rot">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+                <div class="pager-side-col">
+                  <div class="rule-callout info">
+                    <i class="fa-solid fa-cubes" style="margin-top:3px;"></i>
+                    <div><strong>Cửa sổ ngữ cảnh &amp; Token:</strong> Như cái bàn làm việc — chứa cả câu hỏi, file đã đọc và lịch sử chat.</div>
+                  </div>
+                  <div class="rule-callout warn">
+                    <i class="fa-solid fa-magnifying-glass" style="margin-top:3px;"></i>
+                    <div><strong>Mất trí nhớ ở giữa (Lost in the Middle):</strong> Nhớ rất rõ đoạn đầu và đoạn cuối, dễ bỏ sót thông tin nằm giữa phiên chat dài.</div>
+                  </div>
+                  <div class="rule-callout danger">
+                    <i class="fa-solid fa-broom" style="margin-top:3px;"></i>
+                    <div><strong>Nhiễu ngữ cảnh (Context Rot):</strong> Chat càng dài hoặc lẫn file lỗi thời, độ chính xác giảm mạnh dù chưa đầy giới hạn.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TRANG 2: PHÂN TẦNG BỘ NHỚ -->
+            <div class="step-pager-item">
+              <div class="step-guide-head">
+                <div class="step-num-badge emerald"><i class="fa-solid fa-layer-group"></i></div>
+                <div>
+                  <h4>Phân Tầng Bộ Nhớ: Ngắn Hạn vs Dài Hạn</h4>
+                  <p>Đừng chỉ "nói miệng" trong khung chat — mọi quy tắc quan trọng phải lưu thành file trong máy.</p>
+                </div>
+              </div>
+              <div class="grid-2x2-pager" style="grid-template-rows:1fr;">
+                <div class="mini-feature-card" style="background:#fff1f2;border-color:#fecdd3;">
+                  <h5 style="color:#be123c;"><i class="fa-solid fa-comments"></i> Bộ nhớ ngắn hạn (Khung chat)</h5>
+                  <p>Là những gì bạn đang trao đổi trong phiên hiện tại. <strong>Đóng phiên hoặc mở chat mới là quên sạch.</strong></p>
+                  <div class="rule-callout danger" style="margin-top:6px;">
+                    <i class="fa-solid fa-xmark" style="margin-top:3px;"></i>
+                    <div>Dễ bị trôi mất nếu gõ quá nhiều lượt sửa qua lại.</div>
+                  </div>
+                </div>
+                <div class="mini-feature-card" style="background:#ecfdf5;border-color:#a7f3d0;">
+                  <h5 style="color:#047857;"><i class="fa-solid fa-folder-open"></i> Bộ nhớ dài hạn (File trên máy)</h5>
+                  <p>Là các file quy chuẩn lưu sẵn trong thư mục (<code>00_MO_TA.txt</code>, biểu mẫu, <code>Handover.txt</code>).</p>
+                  <div class="rule-callout ok" style="margin-top:6px;">
+                    <i class="fa-solid fa-check" style="margin-top:3px;"></i>
+                    <div>Mở phiên mới bất cứ lúc nào Agent cũng đọc lại được chính xác.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TRANG 3: BẢN CHẤT XÁC SUẤT -->
+            <div class="step-pager-item">
+              <div class="step-guide-head">
+                <div class="step-num-badge amber"><i class="fa-solid fa-dice"></i></div>
+                <div>
+                  <h4>Bản Chất Xác Suất: Tại Sao 2 Lần Chạy Lại Khác Nhau?</h4>
+                  <p>AI dự đoán theo xác suất chứ không chạy rập khuôn như máy tính bỏ túi — cần khóa bằng quy chuẩn cố định.</p>
+                </div>
+              </div>
+              <div class="grid-2x2-pager" style="grid-template-rows:1fr;">
+                <div class="mini-feature-card">
+                  <h5><i class="fa-solid fa-shuffle text-warning"></i> Khi giao việc cảm tính</h5>
+                  <p>Cùng một câu <em>"Làm báo cáo đẹp cho tôi"</em>:</p>
+                  <div class="rule-callout warn">
+                    <i class="fa-solid fa-1" style="margin-top:3px;"></i>
+                    <div>Lần 1 Agent làm bảng dọc, tiền viết chữ <code>VNĐ</code>.</div>
+                  </div>
+                  <div class="rule-callout warn">
+                    <i class="fa-solid fa-2" style="margin-top:3px;"></i>
+                    <div>Lần 2 Agent viết đoạn văn xuôi, thêm cột tỷ lệ % không cần thiết.</div>
+                  </div>
+                </div>
+                <div class="mini-feature-card" style="background:#eef2ff;border-color:#c7d2fe;">
+                  <h5 style="color:#3730a3;"><i class="fa-solid fa-lock"></i> Khi có quy chuẩn cố định</h5>
+                  <p>Ghi rõ mẫu cột, định dạng ngày/số tiền và đường dẫn lưu file vào <code>00_MO_TA.txt</code>.</p>
+                  <div class="rule-callout indigo">
+                    <i class="fa-solid fa-check-double" style="margin-top:3px;"></i>
+                    <div>10 lần chạy khác nhau đều cho ra đúng một form đồng nhất, dễ kiểm tra.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 3: HỌC PHẦN 3 - 4 LỖI THƯỜNG GẶP ================= -->
+      <section class="slide-page" data-slide="3" id="slide-3">
+        <div class="slide-content">
+          <div class="section-badge gsap-fade">HỌC PHẦN 3 · LỖI THƯỜNG MẮC</div>
+          <h2 class="slide-title gsap-fade">4 Lỗi Hay Gặp Khi Dùng AI Agent</h2>
+
+          <div class="step-pager" data-step-pager>
+            <button type="button" class="step-side-btn step-prev" title="Trang trước"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="step-side-btn step-next" title="Trang tiếp"><i class="fa-solid fa-chevron-right"></i></button>
+
+            <!-- TRANG 1: ẢNH MINH HỌA 4 LỖI -->
+            <div class="step-pager-item active">
+              <div class="step-guide-head">
+                <div class="step-num-badge rose"><i class="fa-solid fa-bug"></i></div>
+                <div>
+                  <h4>Nhận Diện Nhanh 4 "Cái Bẫy" Khi Giao Việc</h4>
+                  <p>Biết trước 4 lỗi này giúp bạn dừng đúng lúc và giữ an toàn cho file dữ liệu gốc.</p>
+                </div>
+              </div>
+              <div class="shot-frame step-wide zoomable-shot" data-caption="4 lỗi phổ biến: Doom Loop, Goal Drift, False Done (Hoàn thành ảo) và Over-stepping (Tự ý sửa file)">
+                <img src="assets/ai04_chuong2/03_agent_4_errors.jpg" alt="4 lỗi hay gặp khi dùng AI Agent">
+                <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+              </div>
+            </div>
+
+            <!-- TRANG 2: CHI TIẾT 4 LỖI -->
+            <div class="step-pager-item">
+              <div class="step-guide-head">
+                <div class="step-num-badge rose"><i class="fa-solid fa-list"></i></div>
+                <div>
+                  <h4>Biểu Hiện Thực Tế Của Từng Lỗi</h4>
+                  <p>Các tình huống rất hay gặp khi để thư mục lộn xộn hoặc giao việc quá dài trong một lượt.</p>
+                </div>
+              </div>
+              <div class="grid-2x2-pager">
+                <div class="mini-feature-card" style="border-color:#fecdd3;">
+                  <h5 style="color:#be123c;"><i class="fa-solid fa-rotate"></i> 1. Vòng lặp sửa lỗi (Doom Loop)</h5>
+                  <p>Sửa lỗi font ở bảng A lại làm hỏng công thức bảng B, sửa B xong quay về hỏng lại A — chạy mãi tốn lượt dùng.</p>
+                </div>
+                <div class="mini-feature-card" style="border-color:#fde68a;">
+                  <h5 style="color:#b45309;"><i class="fa-solid fa-route"></i> 2. Trôi mục tiêu (Goal Drift)</h5>
+                  <p>Nhồi quá nhiều yêu cầu vào 1 câu lệnh dài làm Agent quên mất quy cách đặt tên hoặc định dạng dặn lúc đầu.</p>
+                </div>
+                <div class="mini-feature-card" style="border-color:#fed7aa;">
+                  <h5 style="color:#c2410c;"><i class="fa-solid fa-clipboard-check"></i> 3. Ảo giác hoàn thành (False Done)</h5>
+                  <p>Agent báo "Đã đối chiếu xong 100%" nhưng thực tế bỏ sót vài dòng hoặc tự đoán bừa số liệu bị thiếu.</p>
+                </div>
+                <div class="mini-feature-card" style="border-color:#fecaca;">
+                  <h5 style="color:#991b1b;"><i class="fa-solid fa-shield-virus"></i> 4. Tự ý hành động (Over-stepping)</h5>
+                  <p>Tự ghi đè luôn lên file gốc, xóa nhầm cột công thức hoặc sửa những file không nằm trong phạm vi nhờ làm.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 4: HỌC PHẦN 4 (PHẦN 1) - THƯ MỤC 00-99 ================= -->
+      <section class="slide-page" data-slide="4" id="slide-4">
+        <div class="slide-content">
+          <div class="section-badge gsap-fade">HỌC PHẦN 4 · THIẾT KẾ THƯ MỤC</div>
+          <h2 class="slide-title gsap-fade">Cấu Trúc Thư Mục Chuẩn 00–01–02–03–99</h2>
+
+          <div class="step-pager" data-step-pager>
+            <button type="button" class="step-side-btn step-prev" title="Trang trước"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="step-side-btn step-next" title="Trang tiếp"><i class="fa-solid fa-chevron-right"></i></button>
+
+            <!-- TRANG 1: CẤU TRÚC 5 NGĂN -->
+            <div class="step-pager-item active">
+              <div class="step-guide-head">
+                <div class="step-num-badge emerald"><i class="fa-solid fa-folder-tree"></i></div>
+                <div>
+                  <h4>Bàn Giao "Tủ Hồ Sơ 5 Ngăn" Cho Trợ Lý Đọc Hiểu Ngay</h4>
+                  <p>Áp dụng chung cho mọi phòng ban để chặn rủi ro ghi đè file gốc và loại bỏ nhiễu ngữ cảnh.</p>
+                </div>
+              </div>
+              <div class="pager-split">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="So sánh đống file lộn xộn vs Cấu trúc thư mục 5 ngăn chuẩn cho Agent">
+                  <img src="assets/ai04_chuong2/04_folder_structure_00_99.jpg" alt="Cấu trúc thư mục chuẩn 00-01-02-03-99">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+                <div class="pager-side-col" style="gap:7px;">
+                  <div class="rule-callout indigo" style="padding:8px 12px;">
+                    <i class="fa-solid fa-book" style="margin-top:3px;"></i>
+                    <div><code>00_MO_TA.txt</code>: Bản đồ thư mục, vai trò &amp; vùng cấm.</div>
+                  </div>
+                  <div class="rule-callout info" style="padding:8px 12px;">
+                    <i class="fa-solid fa-lock" style="margin-top:3px;"></i>
+                    <div><code>01_TaiLieu_Chuan/</code>: Biểu mẫu, quy định <strong>(chỉ đọc)</strong>.</div>
+                  </div>
+                  <div class="rule-callout warn" style="padding:8px 12px;">
+                    <i class="fa-solid fa-file-excel" style="margin-top:3px;"></i>
+                    <div><code>02_DuLieu_CanXuLy/</code>: Số liệu thô đợt hiện tại.</div>
+                  </div>
+                  <div class="rule-callout ok" style="padding:8px 12px;">
+                    <i class="fa-solid fa-folder-plus" style="margin-top:3px;"></i>
+                    <div><code>03_KetQua_DauRa/</code>: Nơi duy nhất Agent lưu file mới.</div>
+                  </div>
+                  <div class="rule-callout danger" style="padding:8px 12px;background:#f8fafc;border-color:#cbd5e1;color:#475569;">
+                    <i class="fa-solid fa-box-archive" style="margin-top:3px;"></i>
+                    <div><code>99_LuuTru_DaXong/</code>: Hồ sơ cũ, không đọc mặc định.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TRANG 2: 4 NGUYÊN TẮC TỔ CHỨC -->
+            <div class="step-pager-item">
+              <div class="step-guide-head">
+                <div class="step-num-badge emerald"><i class="fa-solid fa-compass"></i></div>
+                <div>
+                  <h4>4 Nguyên Tắc Tổ Chức Thư Mục Cho Agent</h4>
+                  <p>Chuyển từ thói quen "lưu để mình nhớ" sang "lưu để máy đọc đúng ngay lập tức".</p>
+                </div>
+              </div>
+              <div class="grid-2x2-pager">
+                <div class="mini-feature-card">
+                  <h5><i class="fa-solid fa-code-branch text-primary"></i> 1. Tách luồng rõ ràng</h5>
+                  <p>Luôn tách riêng: tài liệu chuẩn (chỉ đọc), dữ liệu đợt này, nơi xuất kết quả và kho lưu trữ cũ.</p>
+                </div>
+                <div class="mini-feature-card">
+                  <h5><i class="fa-solid fa-file-lines text-success"></i> 2. Biến trí nhớ ngầm thành văn bản</h5>
+                  <p>Mọi quy định phòng ban, văn phong, quy cách đặt tên viết hết vào <code>00_MO_TA.txt</code> thay vì gõ lại mỗi lần chat.</p>
+                </div>
+                <div class="mini-feature-card">
+                  <h5><i class="fa-solid fa-calendar-days text-warning"></i> 3. Đặt tên chuẩn để máy hiểu</h5>
+                  <p>Không dấu, nối bằng <code>_</code>, gắn ngày <code>YYYY-MM-DD</code> (vd: <code>2026-12-11_Don_xin_nghi.xlsx</code>). Bỏ kiểu <code>final_cuoi_cung_2.docx</code>.</p>
+                </div>
+                <div class="mini-feature-card">
+                  <h5><i class="fa-solid fa-box text-danger"></i> 4. Đóng gói theo từng bộ phận</h5>
+                  <p>Mỗi phòng ban / dự án mở một thư mục riêng. Không cho Agent quét cả ổ đĩa chung để tránh nhiễu ngữ cảnh từ gốc.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- TRANG 3: FILE MẪU 00_MO_TA.txt -->
+            <div class="step-pager-item">
+              <div class="step-guide-head">
+                <div class="step-num-badge"><i class="fa-solid fa-file-code"></i></div>
+                <div>
+                  <h4>File Mẫu 00_MO_TA.txt Dùng Ngay Cho Mọi Thư Mục</h4>
+                  <p>Đặt ngay ngoài thư mục gốc. Mở phiên chat mới nào cũng dặn Agent đọc file này trước tiên.</p>
+                </div>
+              </div>
+              <div class="prompt-box-pro" style="flex:1;min-height:0;">
+                <div class="prompt-box-head">
+                  <span><i class="fa-solid fa-file-lines"></i> 00_MO_TA.txt (Copy hoặc tải file về dùng)</span>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <a href="assets/ai04_chuong2/00_MO_TA.txt" download="00_MO_TA.txt" class="btn-download-file" style="padding:5px 12px;font-size:0.84rem;">
+                      <i class="fa-solid fa-download"></i> Tải file .txt
+                    </a>
+                    <button type="button" class="btn-copy-oneclick" data-copy-target="templateMoTa">
+                      <i class="fa-regular fa-copy"></i> <span>Sao chép</span>
+                    </button>
+                  </div>
+                </div>
+                <pre class="prompt-box-code" id="templateMoTa"># BAN DO THU MUC &amp; QUY TAC CHO AI AGENT
+- Vai tro: Tro ly hanh chinh - nhan su tong hop so lieu va soan van ban.
+- 01_TaiLieu_Chuan/: CHI DOC, cam sua hoac xoa.
+- 02_DuLieu_CanXuLy/: Du lieu phat sinh dot hien tai.
+- 03_KetQua_DauRa/: Noi duy nhat duoc tao va luu file moi.
+- 99_LuuTru_DaXong/: Ho so cu, khong doc mac dinh.
+- Quy tac: Ten file dang YYYY-MM-DD_Ten_File.docx; so tien co dau cham (8.500.000).
+- Thieu thong tin thi de trong dau ..., CAM TU BIA. Luon hoi truoc khi ghi de.</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 5: HỌC PHẦN 4 (PHẦN 2) - DỮ LIỆU & THỰC HÀNH ================= -->
+      <section class="slide-page" data-slide="5" id="slide-5">
+        <div class="slide-content">
+          <div class="section-badge gsap-fade">HỌC PHẦN 4 · CHUẨN HÓA DỮ LIỆU &amp; THỰC HÀNH</div>
+          <h2 class="slide-title gsap-fade">Làm Sạch Dữ Liệu &amp; Thực Hành Dọn Thư Mục</h2>
+
+          <div class="step-pager" data-step-pager>
+            <button type="button" class="step-side-btn step-prev" title="Trang trước"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="step-side-btn step-next" title="Trang tiếp"><i class="fa-solid fa-chevron-right"></i></button>
+
+            <!-- TRANG 1: CHUẨN HÓA DỮ LIỆU VĂN PHÒNG -->
+            <div class="step-pager-item active">
+              <div class="step-guide-head">
+                <div class="step-num-badge amber"><i class="fa-solid fa-table"></i></div>
+                <div>
+                  <h4>Chuẩn Hóa File Quy Tắc &amp; Bảng Excel Cho Agent Dễ Đọc</h4>
+                  <p>Dữ liệu sạch ngay từ đầu giúp giảm hơn 80% lỗi Agent đếm nhầm dòng hoặc vỡ công thức.</p>
+                </div>
+              </div>
+              <div class="pager-split">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="So sánh bảng Excel báo cáo gộp ô (Agent đọc lỗi) vs Bảng dữ liệu thô sạch (1 tiêu đề, không dòng trống)">
+                  <img src="assets/ai04_chuong2/05_excel_clean_vs_messy.jpg" alt="Chuẩn hóa bảng Excel cho AI Agent">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+                <div class="pager-side-col">
+                  <div class="rule-callout indigo">
+                    <i class="fa-solid fa-file-lines" style="margin-top:3px;"></i>
+                    <div><strong>Quy tắc viết bằng Notepad (.txt):</strong> Dùng file <code>.txt</code> thuần để viết quy định thay vì Word/PDF có nhiều định dạng ẩn dễ gây nhiễu.</div>
+                  </div>
+                  <div class="rule-callout ok">
+                    <i class="fa-solid fa-table-cells" style="margin-top:3px;"></i>
+                    <div><strong>Excel dữ liệu thô:</strong> Chỉ có <strong>1 dòng tiêu đề duy nhất</strong> ở dòng 1, dữ liệu liên tục nhau.</div>
+                  </div>
+                  <div class="rule-callout danger">
+                    <i class="fa-solid fa-ban" style="margin-top:3px;"></i>
+                    <div><strong>Tránh dùng cho đầu vào:</strong> Bảng báo cáo có <strong>gộp ô (Merge Cells)</strong>, tiêu đề trang trí nhiều tầng hoặc dòng trống xen giữa.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TRANG 2: BÀI THỰC HÀNH TẠI LỚP -->
+            <div class="step-pager-item">
+              <div class="step-guide-head">
+                <div class="step-num-badge emerald"><i class="fa-solid fa-hands-clapping"></i></div>
+                <div>
+                  <h4>Thực Hành Tại Lớp: Dọn Bộ 11 File Lộn Xộn</h4>
+                  <p>Tải bộ file lộn xộn về, tự phân loại vào 5 ngăn chuẩn và chạy lại chỉ bằng một câu lệnh ngắn.</p>
+                </div>
+              </div>
+
+              <div class="download-bar-ch2">
+                <div>
+                  <strong style="font-size:1.06rem;color:#3730a3;"><i class="fa-solid fa-file-zipper"></i> Bộ File Thực Hành: <code>Bai_Tap_Don_Thu_Muc_Chuong_2.zip</code></strong>
+                  <div style="font-size:0.94rem;color:#334155;margin-top:2px;">Gồm 11 file lộn xộn (quy định mới/cũ, file nháp, bảng chấm công gộp ô và dòng trống).</div>
+                </div>
+                <a href="assets/ai04_chuong2/Bai_Tap_Don_Thu_Muc_Chuong_2.zip" download="Bai_Tap_Don_Thu_Muc_Chuong_2.zip" class="btn-download-file">
+                  <i class="fa-solid fa-download"></i> Tải Bộ 11 File Thực Hành
+                </a>
+              </div>
+
+              <div class="pager-split equal">
+                <div class="pager-side-col" style="justify-content:flex-start;">
+                  <div class="rule-callout info" style="padding:10px 13px;">
+                    <i class="fa-solid fa-1" style="margin-top:3px;"></i>
+                    <div>Giải nén, tạo đủ 5 ngăn <code>00–01–02–03–99</code> và phân loại 11 file vào đúng ngăn (7 file cũ cho vào <code>99_LuuTru_DaXong/</code>).</div>
+                  </div>
+                  <div class="rule-callout warn" style="padding:10px 13px;">
+                    <i class="fa-solid fa-2" style="margin-top:3px;"></i>
+                    <div>Mở file Excel chấm công, bỏ dòng tiêu đề gộp ô &amp; dòng trống; đặt tên chuẩn <code>2026-12-11_Cham_cong_T12.xlsx</code> và lưu file <code>00_MO_TA.txt</code>.</div>
+                  </div>
+                </div>
+                <div class="prompt-box-pro">
+                  <div class="prompt-box-head">
+                    <span><i class="fa-solid fa-terminal"></i> Bước 3: Chạy đúng 1 câu lệnh ngắn</span>
+                    <button type="button" class="btn-copy-oneclick" data-copy-target="practicePromptCh2">
+                      <i class="fa-regular fa-copy"></i> <span>Sao chép</span>
+                    </button>
+                  </div>
+                  <pre class="prompt-box-code" id="practicePromptCh2">Hãy đọc 00_MO_TA.txt trước. Sau đó đối chiếu quy định trong 01_TaiLieu_Chuan/ với dữ liệu ở 02_DuLieu_CanXuLy/ để lập bảng tính phụ cấp tháng 12 và lưu vào 03_KetQua_DauRa/. Hỏi lại tôi nếu có điểm chưa rõ trước khi tạo file.</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 6: HỌC PHẦN 5 - 5 CHIÊU ĐIỀU KHIỂN & TỔNG KẾT ================= -->
+      <section class="slide-page" data-slide="6" id="slide-6">
+        <div class="slide-content">
+          <div class="section-badge gsap-fade">HỌC PHẦN 5 · KỸ THUẬT ĐIỀU KHIỂN AGENT</div>
+          <h2 class="slide-title gsap-fade">5 Kỹ Thuật Điều Khiển Agent Hiệu Quả</h2>
+
+          <div class="step-pager" data-step-pager>
+            <button type="button" class="step-side-btn step-prev" title="Trang trước"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="step-side-btn step-next" title="Trang tiếp"><i class="fa-solid fa-chevron-right"></i></button>
+
+            <!-- TRANG 1: TỔNG QUAN 5 KỸ THUẬT -->
+            <div class="step-pager-item active">
+              <div class="step-guide-head">
+                <div class="step-num-badge"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <div>
+                  <h4>5 Chiêu Giữ Agent Đi Đúng Hướng Từ Đầu Đến Cuối</h4>
+                  <p>Biến những kinh nghiệm từ cộng đồng thành thói quen kiểm soát trước, trong và sau khi Agent chạy.</p>
+                </div>
+              </div>
+              <div class="shot-frame step-wide zoomable-shot" data-caption="5 kỹ thuật điều khiển: Plan First, Handover.txt, Checkpoint, Bảng tự đối chiếu và Dừng sau 2 lần sai">
+                <img src="assets/ai04_chuong2/06_control_tricks_plan_handover.jpg" alt="5 kỹ thuật điều khiển AI Agent">
+                <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+              </div>
+              <div class="strip-5-cards">
+                <div class="strip-tag-card"><strong>1. Plan First</strong><span>Duyệt bước trước khi làm</span></div>
+                <div class="strip-tag-card"><strong>2. Handover.txt</strong><span>Bàn giao sang chat mới</span></div>
+                <div class="strip-tag-card"><strong>3. Checkpoints</strong><span>Backup &amp; hỏi trước khi xóa</span></div>
+                <div class="strip-tag-card"><strong>4. Tự đối chiếu</strong><span>Khớp tổng dòng vào / ra</span></div>
+                <div class="strip-tag-card"><strong>5. Dừng ở lần 2</strong><span>Hỏi 3 nguyên nhân gốc</span></div>
+              </div>
+            </div>
+
+            <!-- TRANG 2: BỘ CÂU LỆNH MẪU COPY 1-CHẠM -->
+            <div class="step-pager-item">
+              <div class="step-guide-head">
+                <div class="step-num-badge emerald"><i class="fa-solid fa-terminal"></i></div>
+                <div>
+                  <h4>Bộ Câu Lệnh Mẫu Áp Dụng Ngay (Bấm Sao Chép)</h4>
+                  <p>Lưu sẵn các câu này để điều hướng Agent khi làm việc nhiều bước hoặc khi bị kẹt vòng lặp.</p>
+                </div>
+              </div>
+              <div class="grid-2x2-pager">
+                <div class="prompt-box-pro">
+                  <div class="prompt-box-head">
+                    <span>1. Lập kế hoạch trước (Plan First)</span>
+                    <button type="button" class="btn-copy-oneclick" data-copy-target="trick1"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
+                  </div>
+                  <pre class="prompt-box-code" id="trick1">Chưa tạo file vội. Hãy liệt kê các bước dự kiến và các điểm còn mơ hồ để tôi duyệt trước khi chạy.</pre>
+                </div>
+
+                <div class="prompt-box-pro">
+                  <div class="prompt-box-head">
+                    <span>2. Bàn giao ngữ cảnh (Handover.txt)</span>
+                    <div style="display:flex;gap:6px;">
+                      <a href="assets/ai04_chuong2/Handover.txt" download="Handover.txt" class="btn-download-file" style="padding:4px 9px;font-size:0.8rem;">Mẫu</a>
+                      <button type="button" class="btn-copy-oneclick" data-copy-target="trick2"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
+                    </div>
+                  </div>
+                  <pre class="prompt-box-code" id="trick2">Hãy tóm tắt những việc đã xong, chưa xong và quy tắc cần giữ vào file Handover.txt để tôi mở chat mới làm tiếp.</pre>
+                </div>
+
+                <div class="prompt-box-pro">
+                  <div class="prompt-box-head">
+                    <span>3 &amp; 4. Điểm dừng + Tự đối chiếu tổng</span>
+                    <button type="button" class="btn-copy-oneclick" data-copy-target="trick3"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
+                  </div>
+                  <pre class="prompt-box-code" id="trick3">Dừng chờ tôi xác nhận trước khi ghi đè file. Khi xong hãy xuất kèm bảng đối chiếu tổng số dòng vào/ra và các mục thiếu.</pre>
+                </div>
+
+                <div class="prompt-box-pro">
+                  <div class="prompt-box-head">
+                    <span>5. Thoát vòng lặp sau 2 lần sai</span>
+                    <button type="button" class="btn-copy-oneclick" data-copy-target="trick4"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
+                  </div>
+                  <pre class="prompt-box-code" id="trick4">Dừng sửa ngay. Hãy liệt kê 3 nguyên nhân gốc rễ khiến cách làm vừa rồi bị lỗi trước khi thử cách mới.</pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- TRANG 3: CHECKLIST TỔNG KẾT CHƯƠNG 2 -->
+            <div class="step-pager-item">
+              <div class="step-guide-head">
+                <div class="step-num-badge amber"><i class="fa-solid fa-list-check"></i></div>
+                <div style="flex:1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                  <div>
+                    <h4>Checklist Hoàn Thành Chương 2</h4>
+                    <p>Rà lại 5 điểm chính trước khi bước sang Chương 3: Đóng gói quy trình thành Skill.</p>
+                  </div>
+                  <span id="checklistProgressBadge" class="badge-yes">0 / 5 đã xong</span>
+                </div>
+              </div>
+
+              <div class="checklist-interactive" id="ch2Checklist" style="flex:1;justify-content:center;">
+                <label class="check-row-item">
+                  <input type="checkbox">
+                  <span><strong>1.</strong> Hiểu Cửa sổ ngữ cảnh là chiếc bàn có hạn; tránh <em>Lost in the Middle</em> &amp; <em>Context Rot</em> bằng chat mới.</span>
+                </label>
+                <label class="check-row-item">
+                  <input type="checkbox">
+                  <span><strong>2.</strong> Nhận diện được 4 lỗi hay gặp: <em>Doom Loop</em>, <em>Goal Drift</em>, <em>Hoàn thành ảo</em> và <em>Tự ý sửa file gốc</em>.</span>
+                </label>
+                <label class="check-row-item">
+                  <input type="checkbox">
+                  <span><strong>3.</strong> Sắp xếp được thư mục 5 ngăn <code>00–01–02–03–99</code>, đặt tên <code>YYYY-MM-DD_Ten_File</code> và tạo <code>00_MO_TA.txt</code>.</span>
+                </label>
+                <label class="check-row-item">
+                  <input type="checkbox">
+                  <span><strong>4.</strong> Biết làm sạch bảng Excel đầu vào (1 dòng tiêu đề, không gộp ô, không dòng trống) và viết luật bằng <code>.txt</code>.</span>
+                </label>
+                <label class="check-row-item">
+                  <input type="checkbox">
+                  <span><strong>5.</strong> Áp dụng được 5 kỹ thuật: <em>Plan First</em>, <em>Handover.txt</em>, <em>Checkpoints</em>, <em>Bảng đối chiếu</em> và <em>Dừng sau 2 lần sai</em>.</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SPEAKER NOTES DRAWER -->
+    <aside class="speaker-drawer" id="speakerDrawer">
+      <div class="drawer-header">
+        <div class="drawer-title">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>KỊCH BẢN GIẢNG VIÊN (AI-04 CHƯƠNG 2)</span>
+        </div>
+        <div class="drawer-tools">
+          <span class="slide-indicator-tag" id="drawerSlideTag">Slide 1 / 6</span>
+          <button id="closeDrawerBtn" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="drawer-body" id="drawerContent"></div>
+    </aside>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="imageLightbox" class="image-lightbox">
+      <div class="lightbox-content">
+        <button class="lightbox-close-btn" id="lightboxCloseBtn" title="Đóng (Esc)"><i class="fa-solid fa-xmark"></i></button>
+        <img id="lightboxImg" src="" alt="Phóng to ảnh minh họa">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="ai04-chuong2.js?v=20261211_0915"></script>
+</body>
+</html>
