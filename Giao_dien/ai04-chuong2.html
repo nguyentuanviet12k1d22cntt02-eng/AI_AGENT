@@ -378,6 +378,47 @@
       line-height: 1.48;
     }
 
+    /* Single-page Top/Bottom Split Card (Slide 3) */
+    .single-card-split-tb {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 18px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .split-tb-top .shot-frame {
+      height: 270px;
+      padding: 6px;
+      background: #f8fafc;
+    }
+    .split-tb-top .shot-frame img {
+      max-height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    .split-tb-bottom {
+      border-top: 1px dashed #e2e8f0;
+      padding-top: 14px;
+    }
+    .grid-2x2-pager.compact-tb {
+      gap: 10px;
+    }
+    .grid-2x2-pager.compact-tb .mini-feature-card {
+      padding: 11px 15px;
+      gap: 4px;
+    }
+    .grid-2x2-pager.compact-tb .mini-feature-card h5 {
+      font-size: 1.02rem;
+    }
+    .grid-2x2-pager.compact-tb .mini-feature-card p {
+      font-size: 0.92rem;
+      line-height: 1.42;
+    }
+
     /* 5-strip footer tags */
     .strip-5-cards {
       display: grid;
@@ -868,35 +909,25 @@
           <div class="section-badge gsap-fade">HỌC PHẦN 3 · LỖI THƯỜNG MẮC</div>
           <h2 class="slide-title gsap-fade">4 Lỗi Hay Gặp Khi Dùng AI Agent</h2>
 
-          <div class="step-pager" data-step-pager>
-            <button type="button" class="step-side-btn step-prev" title="Trang trước"><i class="fa-solid fa-chevron-left"></i></button>
-            <button type="button" class="step-side-btn step-next" title="Trang tiếp"><i class="fa-solid fa-chevron-right"></i></button>
-
-            <!-- TRANG 1: ẢNH MINH HỌA 4 LỖI -->
-            <div class="step-pager-item active">
-              <div class="step-guide-head">
+          <div class="single-card-split-tb gsap-fade">
+            <!-- PHẦN TRÊN: ẢNH MINH HỌA 4 LỖI -->
+            <div class="split-tb-top">
+              <div class="step-guide-head" style="margin-bottom:10px;">
                 <div class="step-num-badge rose"><i class="fa-solid fa-bug"></i></div>
                 <div>
-                  <h4>Nhận Diện Nhanh 4 "Cái Bẫy" Khi Giao Việc</h4>
-                  <p>Biết trước 4 lỗi này giúp bạn dừng đúng lúc và giữ an toàn cho file dữ liệu gốc.</p>
+                  <h4>Nhận Diện Nhanh &amp; Biểu Hiện Thực Tế Của 4 "Cái Bẫy"</h4>
+                  <p>Biết trước 4 lỗi hay gặp khi giao việc để dừng đúng lúc và giữ an toàn cho file dữ liệu gốc.</p>
                 </div>
               </div>
-              <div class="shot-frame step-wide zoomable-shot" data-caption="4 lỗi phổ biến: Doom Loop, Goal Drift, False Done (Hoàn thành ảo) và Over-stepping (Tự ý sửa file)">
+              <div class="shot-frame zoomable-shot" data-caption="4 lỗi phổ biến: Doom Loop, Goal Drift, False Done (Hoàn thành ảo) và Over-stepping (Tự ý sửa file)">
                 <img src="assets/ai04_chuong2/03_agent_4_errors.jpg" alt="4 lỗi hay gặp khi dùng AI Agent">
                 <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
               </div>
             </div>
 
-            <!-- TRANG 2: CHI TIẾT 4 LỖI -->
-            <div class="step-pager-item">
-              <div class="step-guide-head">
-                <div class="step-num-badge rose"><i class="fa-solid fa-list"></i></div>
-                <div>
-                  <h4>Biểu Hiện Thực Tế Của Từng Lỗi</h4>
-                  <p>Các tình huống rất hay gặp khi để thư mục lộn xộn hoặc giao việc quá dài trong một lượt.</p>
-                </div>
-              </div>
-              <div class="grid-2x2-pager">
+            <!-- PHẦN DƯỚI: CHI TIẾT TỪNG LỖI -->
+            <div class="split-tb-bottom">
+              <div class="grid-2x2-pager compact-tb">
                 <div class="mini-feature-card" style="border-color:#fecdd3;">
                   <h5 style="color:#be123c;"><i class="fa-solid fa-rotate"></i> 1. Vòng lặp sửa lỗi (Doom Loop)</h5>
                   <p>Sửa lỗi font ở bảng A lại làm hỏng công thức bảng B, sửa B xong quay về hỏng lại A — chạy mãi tốn lượt dùng.</p>
