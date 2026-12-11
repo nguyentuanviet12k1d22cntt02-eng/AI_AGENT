@@ -265,86 +265,71 @@
       max-height: 410px;
     }
 
-    /* Step Pager (Chuyển trang từng bước thao tác rộng toàn khung) */
+    /* Step Pager (2 nút < > hai bên, không thanh trên) */
     .step-pager {
+      position: relative;
       background: #ffffff;
       border: 1px solid var(--border-card);
       border-radius: 16px;
-      padding: 16px;
+      padding: 20px 72px 16px;
       box-shadow: var(--shadow-sm);
     }
-    .step-pager-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid #e2e8f0;
+    @media (max-width: 768px) {
+      .step-pager { padding: 16px 52px 14px; }
     }
-    .step-pager-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .step-pager-tab {
-      border: 1px solid #e2e8f0;
-      background: #f8fafc;
-      color: #475569;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-family: var(--font-main);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .step-pager-tab:hover {
-      border-color: #93c5fd;
+    .step-side-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
       color: #0f172a;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      transition: all 0.18s ease;
+      z-index: 5;
     }
-    .step-pager-tab.active {
+    .step-side-btn.step-prev { left: 14px; }
+    .step-side-btn.step-next { right: 14px; }
+    .step-side-btn:hover:not(:disabled) {
       background: #059669;
       border-color: #059669;
       color: #ffffff;
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.22);
+      transform: translateY(-50%) scale(1.06);
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
     }
-    .step-pager-nav {
-      display: inline-flex;
+    .step-side-btn:disabled {
+      opacity: 0.28;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .step-pager-dots {
+      display: flex;
+      justify-content: center;
       align-items: center;
       gap: 8px;
+      margin-top: 12px;
     }
-    .step-nav-btn {
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #334155;
-      padding: 6px 12px;
-      border-radius: 9px;
-      font-family: var(--font-main);
-      font-size: 0.78rem;
-      font-weight: 700;
+    .step-pager-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: #cbd5e1;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s ease;
+      padding: 0;
+      transition: all 0.2s ease;
     }
-    .step-nav-btn:hover:not(:disabled) {
-      border-color: #059669;
-      color: #059669;
-      background: #ecfdf5;
-    }
-    .step-nav-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-    .step-pager-counter {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #475569;
-      min-width: 44px;
-      text-align: center;
+    .step-pager-dot.active {
+      width: 26px;
+      background: #059669;
     }
     .step-pager-item {
       display: none;
@@ -1056,20 +1041,8 @@
             </div>
 
             <div class="step-pager" data-step-pager>
-              <div class="step-pager-bar">
-                <div class="step-pager-tabs">
-                  <button type="button" class="step-pager-tab active">1A. Trang tải</button>
-                  <button type="button" class="step-pager-tab">1B. Chọn bản cài</button>
-                  <button type="button" class="step-pager-tab">2. Chạy cài đặt</button>
-                  <button type="button" class="step-pager-tab">3. Đăng nhập Google</button>
-                  <button type="button" class="step-pager-tab">4. Màn hình chính</button>
-                </div>
-                <div class="step-pager-nav">
-                  <button type="button" class="step-nav-btn step-prev"><i class="fa-solid fa-chevron-left"></i> Bước trước</button>
-                  <span class="step-pager-counter">1 / 5</span>
-                  <button type="button" class="step-nav-btn step-next">Bước tiếp <i class="fa-solid fa-chevron-right"></i></button>
-                </div>
-              </div>
+              <button type="button" class="step-side-btn step-prev" title="Bước trước"><i class="fa-solid fa-chevron-left"></i></button>
+              <button type="button" class="step-side-btn step-next" title="Bước tiếp"><i class="fa-solid fa-chevron-right"></i></button>
 
               <div class="step-pager-item active">
                 <div class="step-guide-head">
@@ -1153,19 +1126,8 @@
             </div>
 
             <div class="step-pager" data-step-pager>
-              <div class="step-pager-bar">
-                <div class="step-pager-tabs">
-                  <button type="button" class="step-pager-tab active">Bước 1: Tạo thư mục</button>
-                  <button type="button" class="step-pager-tab">Bước 2: Open Folder</button>
-                  <button type="button" class="step-pager-tab">Bước 3: Xác nhận tin cậy</button>
-                  <button type="button" class="step-pager-tab">Bước 4: 4 vùng giao diện</button>
-                </div>
-                <div class="step-pager-nav">
-                  <button type="button" class="step-nav-btn step-prev"><i class="fa-solid fa-chevron-left"></i> Bước trước</button>
-                  <span class="step-pager-counter">1 / 4</span>
-                  <button type="button" class="step-nav-btn step-next">Bước tiếp <i class="fa-solid fa-chevron-right"></i></button>
-                </div>
-              </div>
+              <button type="button" class="step-side-btn step-prev" title="Bước trước"><i class="fa-solid fa-chevron-left"></i></button>
+              <button type="button" class="step-side-btn step-next" title="Bước tiếp"><i class="fa-solid fa-chevron-right"></i></button>
 
               <div class="step-pager-item active">
                 <div class="step-guide-head">
@@ -1279,19 +1241,8 @@
           <!-- TAB 1: CHUYỂN FILE (CHUYỂN TRANG RỘNG TỪNG BƯỚC) -->
           <div class="lesson-tab-panel active" data-tab-group="slide3" data-panel="s3-prep">
             <div class="step-pager" data-step-pager>
-              <div class="step-pager-bar">
-                <div class="step-pager-tabs">
-                  <button type="button" class="step-pager-tab active">Bước 1: Tải file</button>
-                  <button type="button" class="step-pager-tab">Bước 2A: Mở Downloads</button>
-                  <button type="button" class="step-pager-tab">Bước 2B: Cut &amp; Paste</button>
-                  <button type="button" class="step-pager-tab">Bước 3: Kiểm tra Explorer</button>
-                </div>
-                <div class="step-pager-nav">
-                  <button type="button" class="step-nav-btn step-prev"><i class="fa-solid fa-chevron-left"></i> Bước trước</button>
-                  <span class="step-pager-counter">1 / 4</span>
-                  <button type="button" class="step-nav-btn step-next">Bước tiếp <i class="fa-solid fa-chevron-right"></i></button>
-                </div>
-              </div>
+              <button type="button" class="step-side-btn step-prev" title="Bước trước"><i class="fa-solid fa-chevron-left"></i></button>
+              <button type="button" class="step-side-btn step-next" title="Bước tiếp"><i class="fa-solid fa-chevron-right"></i></button>
 
               <div class="step-pager-item active">
                 <div class="step-guide-head">

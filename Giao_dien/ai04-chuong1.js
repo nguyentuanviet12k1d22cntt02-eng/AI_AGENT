@@ -216,27 +216,39 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================
-  // 3B. STEP PAGER (CHUYỂN TRANG TỪNG BƯỚC RỘNG)
+  // 3B. STEP PAGER (2 NÚT < > HAI BÊN + CHẤM CHỈ BÁO)
   // ==========================================
   document.querySelectorAll('[data-step-pager]').forEach((pager) => {
-    const tabs = pager.querySelectorAll('.step-pager-tab');
     const items = pager.querySelectorAll('.step-pager-item');
     const prevStepBtn = pager.querySelector('.step-prev');
     const nextStepBtn = pager.querySelector('.step-next');
-    const counterEl = pager.querySelector('.step-pager-counter');
     let idx = 0;
+
+    let dotsWrap = pager.querySelector('.step-pager-dots');
+    if (!dotsWrap && items.length > 1) {
+      dotsWrap = document.createElement('div');
+      dotsWrap.className = 'step-pager-dots';
+      items.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'step-pager-dot';
+        dot.title = `Bước ${i + 1}`;
+        dot.addEventListener('click', () => renderStep(i));
+        dotsWrap.appendChild(dot);
+      });
+      pager.appendChild(dotsWrap);
+    }
+    const dots = dotsWrap ? dotsWrap.querySelectorAll('.step-pager-dot') : [];
 
     const renderStep = (newIdx) => {
       if (newIdx < 0 || newIdx >= items.length) return;
       idx = newIdx;
-      tabs.forEach((t, i) => t.classList.toggle('active', i === idx));
       items.forEach((it, i) => it.classList.toggle('active', i === idx));
-      if (counterEl) counterEl.textContent = `${idx + 1} / ${items.length}`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
       if (prevStepBtn) prevStepBtn.disabled = idx === 0;
       if (nextStepBtn) nextStepBtn.disabled = idx === items.length - 1;
     };
 
-    tabs.forEach((tab, i) => tab.addEventListener('click', () => renderStep(i)));
     if (prevStepBtn) prevStepBtn.addEventListener('click', () => renderStep(idx - 1));
     if (nextStepBtn) nextStepBtn.addEventListener('click', () => renderStep(idx + 1));
     renderStep(0);
