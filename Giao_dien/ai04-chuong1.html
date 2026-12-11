@@ -324,10 +324,10 @@
       .quick-rule-strip { grid-template-columns: 1fr; }
     }
 
-    /* Slide 1: 6 compact clickable roadmap cards */
+    /* Slide 1: 5 compact clickable roadmap cards */
     .roadmap-jump-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 10px;
       margin-top: 1rem;
     }
@@ -845,15 +845,9 @@
             </button>
 
             <button type="button" class="roadmap-jump-card" data-go-slide="6">
-              <div class="roadmap-jump-icon" style="background:#fff1f2;color:#e11d48;"><i class="fa-solid fa-wrench"></i></div>
-              <div class="roadmap-jump-title">Khi làm sai</div>
-              <div class="roadmap-jump-sub">Slide 6</div>
-            </button>
-
-            <button type="button" class="roadmap-jump-card" data-go-slide="7">
               <div class="roadmap-jump-icon" style="background:#f5f3ff;color:#7c3aed;"><i class="fa-solid fa-list-check"></i></div>
               <div class="roadmap-jump-title">Làm thử</div>
-              <div class="roadmap-jump-sub">Slide 7</div>
+              <div class="roadmap-jump-sub">Slide 6</div>
             </button>
           </div>
         </div>
@@ -1435,112 +1429,30 @@ LƯU Ý: Cho tôi biết tổng số nhân viên, số nam và số nữ, và s�
         </div>
       </section>
 
-      <!-- ================= SLIDE 6: KHI AGENT LÀM CHƯA ĐÚNG (BÀI 06) ================= -->
+      <!-- ================= SLIDE 6: TÓM TẮT & BÀI TẬP THỰC HÀNH TẠI LỚP ================= -->
       <section class="slide-page" data-slide="6" id="slide-6">
-        <div class="slide-content">
-          <div class="section-badge gsap-fade">BÀI 06 · KHI AGENT LÀM SAI</div>
-          <h2 class="slide-title gsap-fade">Khi Agent Làm Chưa Đúng</h2>
-          <p class="slide-desc gsap-fade">
-            Kết quả bị lệch thì gõ tiếp câu sửa ở dưới, không cần xóa làm lại từ đầu.
-          </p>
-
-          <!-- Ảnh ví dụ sửa lỗi lưu file -->
-          <div class="glass-card gsap-fade" style="margin-bottom:1.1rem;">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-              <h3 style="margin:0;font-size:1.02rem;"><i class="fa-solid fa-wand-magic-sparkles text-success"></i> Ví dụ thực tế: Nhắc 1 câu để Agent lưu thành file Word</h3>
-              <span class="badge-yes">Không cần chạy lại từ đầu</span>
-            </div>
-            <div class="shot-frame zoomable-shot" data-caption="Gõ tiếp 1 câu nhắc lưu file -> Agent tự chạy script tạo thong-tin-nhan-su.docx hiện trong Explorer">
-              <img src="assets/ai04_chuong1/25_sua_loi_xuat_file_word.png" alt="Agent tạo file sau một câu nhắc">
-              <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
-            </div>
-          </div>
-
-          <!-- 4 tình huống sửa lỗi -->
-          <div class="troubleshoot-grid gsap-stagger">
-            <!-- Lỗi 1 -->
-            <div class="trouble-card">
-              <span class="trouble-tag err"><i class="fa-solid fa-comment-slash"></i> Tình huống 1: Chỉ trả lời trong chat, không tạo file</span>
-              <p style="font-size:0.83rem;color:#475569;margin:0;">Do quên ghi <code>KẾT QUẢ</code>. Gõ tiếp ngay câu này vào ô chat:</p>
-              <div class="prompt-box-pro">
-                <div class="prompt-box-head">
-                  <span>Câu lệnh sửa</span>
-                  <button class="btn-copy-oneclick" data-copy-target="fix1"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
-                </div>
-                <pre class="prompt-box-code" id="fix1">Hãy lưu kết quả vừa rồi thành file Word tên thong-tin-nhan-su.docx trong thư mục làm việc.</pre>
-              </div>
-            </div>
-
-            <!-- Lỗi 2 -->
-            <div class="trouble-card">
-              <span class="trouble-tag err"><i class="fa-solid fa-file-circle-question"></i> Tình huống 2: Agent báo không tìm thấy file</span>
-              <p style="font-size:0.83rem;color:#475569;margin:0;">File chưa nằm trong <code>AI-VAN-PHONG</code> hoặc bạn gõ nhầm tên/thiếu đuôi.</p>
-              <div class="rule-callout info">
-                <i class="fa-solid fa-hand-point-right" style="margin-top:2px;"></i>
-                <div><strong>Cách xử lý:</strong> Mở cột <strong>Explorer</strong> bên trái, chép <em>chính xác từng ký tự</em> tên file đang hiện (kể cả phần đuôi <code>.xlsx</code>) dán vào nhãn <code>NGUỒN</code>.</div>
-              </div>
-            </div>
-
-            <!-- Lỗi 3 -->
-            <div class="trouble-card">
-              <span class="trouble-tag err"><i class="fa-solid fa-calculator"></i> Tình huống 3: Con số không khớp với file gốc</span>
-              <p style="font-size:0.83rem;color:#475569;margin:0;">Bảng có dòng trống, dòng tiêu đề phụ hoặc sheet khác làm Agent đếm lẫn.</p>
-              <div class="prompt-box-pro">
-                <div class="prompt-box-head">
-                  <span>Câu lệnh khóa phạm vi đếm</span>
-                  <button class="btn-copy-oneclick" data-copy-target="fix3"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
-                </div>
-                <pre class="prompt-box-code" id="fix3">Kiểm tra lại. Chỉ đếm những dòng có mã nhân viên bắt đầu bằng NV, bỏ qua dòng trống và dòng tiêu đề.</pre>
-              </div>
-            </div>
-
-            <!-- Lỗi 4 -->
-            <div class="trouble-card">
-              <span class="trouble-tag err"><i class="fa-solid fa-scissors"></i> Tình huống 4: Agent làm thừa (vẽ thêm biểu đồ/bảng phụ)</span>
-              <p style="font-size:0.83rem;color:#475569;margin:0;">Bạn chỉ nhờ đếm mà Agent tự thêm phần phân tích dư thừa. Khóa ngay bằng:</p>
-              <div class="prompt-box-pro">
-                <div class="prompt-box-head">
-                  <span>Câu lệnh giới hạn LƯU Ý</span>
-                  <button class="btn-copy-oneclick" data-copy-target="fix4"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
-                </div>
-                <pre class="prompt-box-code" id="fix4">Chỉ trả lời đúng ba câu hỏi trên, không thêm phần nào khác.</pre>
-              </div>
-            </div>
-          </div>
-
-          <div class="rule-callout warn" style="margin-top:1rem;">
-            <i class="fa-solid fa-triangle-exclamation" style="margin-top:2px;"></i>
-            <div>
-              <strong>Nhớ kiểm tra lại file:</strong> Agent báo xong chưa chắc đã đúng hết — cứ mở file ra xem cho chắc.
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= SLIDE 7: TÓM TẮT & BÀI TẬP THỰC HÀNH TẠI LỚP ================= -->
-      <section class="slide-page" data-slide="7" id="slide-7">
         <div class="slide-content">
           <div class="section-badge gsap-fade">TỔNG KẾT CHƯƠNG 1</div>
           <h2 class="slide-title gsap-fade">Tóm Tắt &amp; Làm Thử Tại Lớp</h2>
           <p class="slide-desc gsap-fade">
-            Rà lại 6 bước đã học và chạy thử một yêu cầu mới trên file nhân sự.
+            Rà lại 5 bước đã học và chạy thử một yêu cầu mới trên file nhân sự.
           </p>
 
           <div class="grid-2-col" style="align-items:stretch;">
-            <!-- Cột trái: Checklist tương tác 6 ý tóm tắt chương -->
+            <!-- Cột trái: Checklist tương tác 5 ý tóm tắt chương -->
             <div class="glass-card gsap-stagger" style="display:flex;flex-direction:column;gap:12px;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <h3 style="margin:0;font-size:1.05rem;"><i class="fa-solid fa-list-check text-success"></i> Checklist Hoàn Thành Chương 1</h3>
-                <span id="checklistProgressBadge" class="badge-yes">0 / 6 đã xong</span>
+                <span id="checklistProgressBadge" class="badge-yes">0 / 5 đã xong</span>
               </div>
               <div class="checklist-interactive" id="ch1Checklist">
                 <label class="check-row-item">
                   <input type="checkbox">
-                  <span><strong>1.</strong> Hiểu bản chất AI Agent: tự mở file, xử lý nhiều bước và ghi kết quả ra file trên máy.</span>
+                  <span><strong>1.</strong> Phân biệt được AI Chatbot và AI Agent (tự đọc, lập kế hoạch và ghi file).</span>
                 </label>
                 <label class="check-row-item">
                   <input type="checkbox">
-                  <span><strong>2.</strong> Cài đúng <em>Antigravity IDE (Standalone)</em> và đăng nhập tài khoản Google thành công.</span>
+                  <span><strong>2.</strong> Cài đúng <em>Antigravity IDE (Standalone)</em> và đăng nhập tài khoản Google.</span>
                 </label>
                 <label class="check-row-item">
                   <input type="checkbox">
@@ -1548,15 +1460,11 @@ LƯU Ý: Cho tôi biết tổng số nhân viên, số nam và số nữ, và s�
                 </label>
                 <label class="check-row-item">
                   <input type="checkbox">
-                  <span><strong>4.</strong> Phân biệt thành thạo 4 vùng: <em>Explorer, Khung Agent, Ô nhập, Tên Model</em> &amp; nút <code>+</code> New Chat.</span>
+                  <span><strong>4.</strong> Giao việc theo 4 nhãn <code>VIỆC / NGUỒN / KẾT QUẢ / LƯU Ý</code> và kiểm tra file Word đầu ra.</span>
                 </label>
                 <label class="check-row-item">
                   <input type="checkbox">
-                  <span><strong>5.</strong> Giao việc thành công theo 4 nhãn <code>VIỆC / NGUỒN / KẾT QUẢ / LƯU Ý</code> (4–8 dòng) ra file Word.</span>
-                </label>
-                <label class="check-row-item">
-                  <input type="checkbox">
-                  <span><strong>6.</strong> Biết cách sửa lỗi ngay bằng 1 câu ngắn và luôn mở file kết quả ra kiểm tra chéo.</span>
+                  <span><strong>5.</strong> Biết quản lý Token / bàn làm việc (<code>+</code> New Chat) và chọn Model phù hợp.</span>
                 </label>
               </div>
             </div>
@@ -1594,7 +1502,7 @@ LƯU Ý: Chỉ đếm dòng có mã nhân viên bắt đầu bằng NV, trình b
               <div class="rule-callout info">
                 <i class="fa-solid fa-forward-step" style="margin-top:2px;"></i>
                 <div>
-                  <strong>Chuẩn bị Chương 2:</strong> Tiếp theo học viên sẽ dùng chính thư mục <code>AI-VAN-PHONG</code> này để sinh tự động <strong>50 bản Hợp đồng Lao động</strong> từ file Word mẫu và bảng Excel!
+                  <strong>Tiếp theo (Chương 2):</strong> Tìm hiểu Cửa sổ ngữ cảnh, các hạn chế hay gặp của Agent và cách thiết lập thư mục – nội quy làm việc hiệu quả.
                 </div>
               </div>
             </div>
@@ -1612,7 +1520,7 @@ LƯU Ý: Chỉ đếm dòng có mã nhân viên bắt đầu bằng NV, trình b
           <span>KỊCH BẢN SƯ PHẠM GIẢNG VIÊN (AI-04 CHƯƠNG 1)</span>
         </div>
         <div class="drawer-tools">
-          <span class="slide-indicator-tag" id="drawerSlideTag">Slide 1 / 7</span>
+          <span class="slide-indicator-tag" id="drawerSlideTag">Slide 1 / 6</span>
           <button id="closeDrawerBtn" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
         </div>
       </div>
@@ -1630,6 +1538,6 @@ LƯU Ý: Chỉ đếm dòng có mã nhân viên bắt đầu bằng NV, trình b
 
   </div>
 
-  <script src="ai04-chuong1.js?v=20261209_0935"></script>
+  <script src="ai04-chuong1.js?v=20261211_0842"></script>
 </body>
 </html>

@@ -1,15 +1,15 @@
 /**
  * GIÁO TRÌNH AI-04 · CHƯƠNG 1: LÀM QUEN VỚI AI AGENT
- * Điều hướng 7 slide thực hành, Sub-tabs, Lightbox phóng to ảnh, Copy 1-chạm, Checklist & Kịch bản Giảng viên
+ * Điều hướng 6 slide thực hành, Sub-tabs, Lightbox phóng to ảnh, Copy 1-chạm, Checklist & Kịch bản Giảng viên
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   const hasGSAP = typeof gsap !== 'undefined';
 
   // ==========================================
-  // 1. ĐIỀU HƯỚNG 7 SLIDES
+  // 1. ĐIỀU HƯỚNG 6 SLIDES
   // ==========================================
-  const totalSlides = 7;
+  const totalSlides = 6;
   let currentSlide = 1;
   let isAnimating = false;
 
@@ -127,15 +127,15 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================
-  // 2. KỊCH BẢN SƯ PHẠM GIẢNG VIÊN (7 SLIDES)
+  // 2. KỊCH BẢN SƯ PHẠM GIẢNG VIÊN (6 SLIDES)
   // ==========================================
   const speakerNotesData = {
     1: `
       <h4>Slide 1: Mở Đầu &amp; Lộ Trình Chương 1 (5 phút)</h4>
-      <p class="tele-lead"><strong>Mục tiêu:</strong> Giúp học viên nắm bức tranh tổng thể Chương 1 (6 bài nhỏ được gom lại thành 7 chặng thực chiến, ưu tiên thao tác).</p>
+      <p class="tele-lead"><strong>Mục tiêu:</strong> Giúp học viên nắm bức tranh tổng thể Chương 1 (gồm 6 slide thực hành, ưu tiên thao tác trực tiếp).</p>
       <div class="tele-checklist">
         <div><strong>1. Đặt kỳ vọng:</strong> Không học lý thuyết dài dòng — kết thúc Chương 1, mỗi học viên phải tự cài Antigravity, tạo thư mục chuẩn và chạy xong file báo cáo Word từ Excel.</div>
-        <div><strong>2. Dẫn nhập sang Slide 2:</strong> Nhấn nút chuyển ngay sang Slide 2 để học viên thấy rõ vì sao phải dùng AI Agent thay cho chat web thông thường.</div>
+        <div><strong>2. Dẫn nhập sang Slide 2:</strong> Chuyển sang Slide 2 để học viên thấy rõ sự khác biệt giữa AI Chatbot và AI Agent.</div>
       </div>
     `,
     2: `
@@ -175,21 +175,12 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `,
     6: `
-      <h4>Slide 6: [Bài 06] Khi Agent Làm Chưa Đúng (15 phút)</h4>
-      <p class="tele-lead"><strong>Mục tiêu:</strong> Xóa tâm lý sợ sai — học viên biết sửa trực tiếp bằng 1 câu ngắn mà không xóa làm lại từ đầu.</p>
+      <h4>Slide 6: Tổng Kết Chương 1 &amp; Làm Thử Tại Lớp (10 phút)</h4>
+      <p class="tele-lead"><strong>Mục tiêu:</strong> Rà soát checklist 5 bước và cho học viên tự chạy 1 lệnh độc lập trước khi kết thúc buổi.</p>
       <div class="tele-checklist">
-        <div><strong>1. Chiếu ảnh minh chứng:</strong> Cho xem ảnh <code>thong-tin-nhan-su.docx</code> được tạo chỉ sau 1 câu nhắc tiếp theo.</div>
-        <div><strong>2. Luyện 4 tình huống:</strong> Nhấn mạnh lỗi số 3 (đếm nhầm dòng trống/tiêu đề) và cách khóa bằng mã nhân viên bắt đầu bằng <code>NV</code>.</div>
-        <div><strong>3. Thói quen sống còn:</strong> "Không bao giờ tin lời Agent bảo đã xong nếu bạn chưa tự mở file kết quả ra xem!"</div>
-      </div>
-    `,
-    7: `
-      <h4>Slide 7: Tổng Kết Chương 1 &amp; Thử Thách Tại Lớp (10 phút)</h4>
-      <p class="tele-lead"><strong>Mục tiêu:</strong> Rà soát checklist 6 bước và cho học viên tự chạy 1 lệnh độc lập trước khi kết thúc buổi.</p>
-      <div class="tele-checklist">
-        <div><strong>1. Tự đánh giá:</strong> Mời cả lớp tick vào 6 ô checklist trên màn hình để kiểm tra còn bước nào bị hổng không.</div>
-        <div><strong>2. Thử thách 10 phút:</strong> Yêu cầu học viên bấm dấu <strong>+</strong> New Chat, tự viết lại lệnh 4 nhãn thống kê vị trí &amp; mức lương ra file <code>thong-ke-luong.docx</code> rồi mở Word kiểm tra tổng 50 người.</div>
-        <div><strong>3. Dặn dò sang Chương 2:</strong> Giữ nguyên thư mục <code>AI-VAN-PHONG</code> cho buổi sau (Sinh 50 Hợp đồng lao động hàng loạt).</div>
+        <div><strong>1. Tự đánh giá:</strong> Mời cả lớp tick vào 5 ô checklist trên màn hình để kiểm tra còn bước nào bị hổng không.</div>
+        <div><strong>2. Làm thử 10 phút:</strong> Yêu cầu học viên bấm dấu <strong>+</strong> New Chat, tự viết lại lệnh 4 nhãn thống kê vị trí &amp; mức lương ra file <code>thong-ke-luong.docx</code> rồi mở Word kiểm tra tổng 50 người.</div>
+        <div><strong>3. Dặn dò sang Chương 2:</strong> Giữ nguyên thư mục <code>AI-VAN-PHONG</code> để sang Chương 2 thiết lập môi trường và quy tắc dùng Agent hiệu quả.</div>
       </div>
     `
   };
