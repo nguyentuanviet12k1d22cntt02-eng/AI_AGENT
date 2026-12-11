@@ -374,6 +374,25 @@
     @media (max-width: 768px) {
       .step-2shots-grid { grid-template-columns: 1fr; }
     }
+    .slide5-split {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      grid-template-rows: minmax(0, 1fr);
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+    .slide5-side-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 0;
+    }
+    @media (max-width: 900px) {
+      .slide5-split { grid-template-columns: 1fr; grid-template-rows: auto; }
+    }
 
     /* Icon-first comparison strip on Slide 2 */
     .icon-compare-grid {
@@ -1432,117 +1451,110 @@ LƯU Ý: Cho tôi biết tổng số nhân viên, số nam và số nữ, và s�
       <!-- ================= SLIDE 5: TOKEN, CHỌN MODEL & CÔNG THỨC 4 NHÃN (BÀI 05) ================= -->
       <section class="slide-page" data-slide="5" id="slide-5">
         <div class="slide-content">
-          <div class="section-badge gsap-fade">CHẶNG 3 · BÀI 05 (TRANG 15–17)</div>
-          <h2 class="slide-title gsap-fade">Token Là Gì, Chọn Model Khác Nhau &amp; Công Thức 4 Nhãn</h2>
+          <div class="section-badge gsap-fade">BÀI 05 · TOKEN, MODEL &amp; CÂU LỆNH</div>
+          <h2 class="slide-title gsap-fade">Token, Chọn Model &amp; Công Thức 4 Nhãn</h2>
 
-          <!-- Sub-tabs điều hướng Slide 5 -->
-          <div class="lesson-tabs" role="tablist">
-            <button class="lesson-tab-btn active" data-tab-group="slide5" data-tab="s5-token-model">
-              <i class="fa-solid fa-cubes"></i> Phần A: Token, Bàn Làm Việc &amp; Chọn Model
-            </button>
-            <button class="lesson-tab-btn" data-tab-group="slide5" data-tab="s5-4labels">
-              <i class="fa-solid fa-tags"></i> Phần B: Công Thức 4 Nhãn &amp; 3 Lỗi Hay Gặp
-            </button>
-          </div>
+          <div class="step-pager" data-step-pager style="height:515px;">
+            <button type="button" class="step-side-btn step-prev" title="Phần trước"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="step-side-btn step-next" title="Phần tiếp"><i class="fa-solid fa-chevron-right"></i></button>
 
-          <!-- TAB A: TOKEN & CHỌN MODEL (TRÌNH BÀY TRỰC QUAN BẰNG ẢNH & ICON) -->
-          <div class="lesson-tab-panel active" data-tab-group="slide5" data-panel="s5-token-model">
-            <div class="grid-2-col" style="align-items:stretch;">
-              <!-- Cột trái: Token & Bàn Làm Việc -->
-              <div class="glass-card" style="display:flex;flex-direction:column;gap:12px;">
-                <div style="display:flex;align-items:center;justify-content:space-between;">
-                  <h3 style="margin:0;font-size:1.05rem;"><i class="fa-solid fa-cubes text-warning"></i> Token &amp; Bàn Làm Việc Có Hạn</h3>
-                  <span class="badge-yes" style="background:#fef3c7;color:#92400e;">Nhấn ảnh để phóng to</span>
-                </div>
-
-                <div class="shot-frame zoomable-shot" style="border:none;padding:0;background:#ffffff;" data-caption="Token là từng mẩu chữ/file được cắt nhỏ xếp lên Bàn Ngữ Cảnh — bàn đầy thì phần cũ bị rơi ra ngoài">
-                  <img src="assets/ai04_chuong1/02_token_ban_lam_viec.jpg" alt="Minh họa Token và Bàn làm việc có hạn" style="max-height:290px;">
-                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
-                </div>
-
-                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-                  <div class="icon-cmp-card" style="padding:10px;gap:6px;">
-                    <div class="icon-cmp-circle" style="width:36px;height:36px;font-size:1rem;"><i class="fa-solid fa-puzzle-piece"></i></div>
-                    <div style="font-size:0.8rem;font-weight:800;color:#0f172a;">Token = Mẩu chữ</div>
-                    <div style="font-size:0.73rem;color:#64748b;">Tiếng Việt tốn nhiều hơn</div>
-                  </div>
-                  <div class="icon-cmp-card" style="padding:10px;gap:6px;">
-                    <div class="icon-cmp-circle" style="width:36px;height:36px;font-size:1rem;background:#fff1f2;color:#e11d48;"><i class="fa-solid fa-chair"></i></div>
-                    <div style="font-size:0.8rem;font-weight:800;color:#0f172a;">Bàn đầy = Quên</div>
-                    <div style="font-size:0.73rem;color:#64748b;">Thư mục chỉ để file cần</div>
-                  </div>
-                  <div class="icon-cmp-card" style="padding:10px;gap:6px;">
-                    <div class="icon-cmp-circle" style="width:36px;height:36px;font-size:1rem;background:#ecfdf5;color:#059669;"><i class="fa-solid fa-plus"></i></div>
-                    <div style="font-size:0.8rem;font-weight:800;color:#0f172a;">Xong việc bấm +</div>
-                    <div style="font-size:0.73rem;color:#64748b;">Dọn sạch bàn cho việc mới</div>
-                  </div>
-                </div>
-
-                <div class="shot-frame strip zoomable-shot" data-caption="Thao tác: Bấm dấu cộng (+) góc trên khung Agent để mở cuộc trò chuyện mới">
-                  <img src="assets/ai04_chuong1/23_nut_cuoc_tro_chuyen_moi.png" alt="Nút mở cuộc trò chuyện mới">
-                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+            <!-- TRANG 1: TOKEN & BÀN LÀM VIỆC -->
+            <div class="step-pager-item active">
+              <div class="step-guide-head">
+                <div class="step-num-badge amber"><i class="fa-solid fa-cubes"></i></div>
+                <div>
+                  <h4>Token &amp; Bàn Làm Việc Có Hạn</h4>
+                  <p>Mọi chữ và file Agent đọc vào đều cắt thành mẩu <strong>Token</strong> đặt lên mặt bàn. Bàn đầy thì phần cũ rơi ra ngoài.</p>
                 </div>
               </div>
-
-              <!-- Cột phải: Tầm quan trọng khi chọn Model & Mức suy nghĩ -->
-              <div class="glass-card" style="display:flex;flex-direction:column;gap:12px;">
-                <div style="display:flex;align-items:center;justify-content:space-between;">
-                  <h3 style="margin:0;font-size:1.05rem;"><i class="fa-solid fa-sliders text-primary"></i> Chọn Model &amp; Mức Suy Nghĩ</h3>
-                  <span class="badge-yes">Khác nhau về tốc độ &amp; độ sâu</span>
-                </div>
-
-                <div class="shot-frame zoomable-shot" style="border:none;padding:0;background:#ffffff;" data-caption="So sánh Fast Model · Low (nhanh, tiết kiệm token) vs Pro Model · High (chính xác cao với việc khó)">
-                  <img src="assets/ai04_chuong1/03_chon_model_suy_nghi.jpg" alt="So sánh tầm quan trọng của việc chọn Model và mức suy nghĩ" style="max-height:290px;">
+              <div class="slide5-split">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="Token là từng mẩu chữ/file được cắt nhỏ xếp lên Bàn Ngữ Cảnh — đầy bàn thì phần cũ bị quên">
+                  <img src="assets/ai04_chuong1/02_token_ban_lam_viec.jpg" alt="Minh họa Token và Bàn làm việc có hạn">
                   <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
                 </div>
-
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                  <div class="rule-callout info" style="padding:10px;">
-                    <i class="fa-solid fa-bolt" style="margin-top:2px;"></i>
-                    <div><strong>Nhanh · Low:</strong> Việc rõ quy tắc, lặp nhiều &rarr; <em>tiết kiệm token</em>.</div>
+                <div class="slide5-side-col">
+                  <div class="rule-callout info" style="padding:10px 12px;">
+                    <i class="fa-solid fa-puzzle-piece" style="margin-top:2px;"></i>
+                    <div><strong>Token = Mẩu chữ:</strong> Tiếng Việt tốn nhiều token hơn tiếng Anh.</div>
                   </div>
-                  <div class="rule-callout ok" style="padding:10px;background:#f5f3ff;border-color:#ddd6fe;color:#5b21b6;">
-                    <i class="fa-solid fa-brain" style="margin-top:2px;"></i>
-                    <div><strong>Mạnh · High:</strong> Việc khó, nhiều ràng buộc &rarr; <em>chính xác hơn</em>.</div>
+                  <div class="rule-callout danger" style="padding:10px 12px;">
+                    <i class="fa-solid fa-chair" style="margin-top:2px;"></i>
+                    <div><strong>Bàn đầy = Quên:</strong> Thư mục chỉ nên để file cần cho việc đang làm.</div>
                   </div>
-                </div>
-
-                <div class="shot-frame strip zoomable-shot" style="min-height:110px;" data-caption="Thao tác: Bấm tên Model dưới ô nhập -> Chọn Model -> Chọn Low / Medium / High">
-                  <img src="assets/ai04_chuong1/24_chon_model_muc_suy_nghi.png" alt="Menu chọn Model và mức suy nghĩ" style="max-height:110px;">
-                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                  <div class="rule-callout ok" style="padding:10px 12px;">
+                    <i class="fa-solid fa-plus" style="margin-top:2px;"></i>
+                    <div><strong>Xong việc bấm +:</strong> Mở chat mới để việc cũ không nhiễu việc mới.</div>
+                  </div>
+                  <div class="shot-frame strip zoomable-shot" style="min-height:66px;flex:1;" data-caption="Bấm dấu cộng (+) góc trên khung Agent để mở cuộc trò chuyện mới">
+                    <img src="assets/ai04_chuong1/23_nut_cuoc_tro_chuyen_moi.png" alt="Nút mở cuộc trò chuyện mới" style="max-height:46px;">
+                    <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- TAB B: CÔNG THỨC 4 NHÃN & 3 LỖI HAY GẶP -->
-          <div class="lesson-tab-panel" data-tab-group="slide5" data-panel="s5-4labels">
-            <div class="grid-2-col" style="align-items:stretch;">
-              <div class="glass-card" style="display:flex;flex-direction:column;gap:12px;">
-                <h3 style="margin:0;font-size:1.05rem;"><i class="fa-solid fa-tags text-primary"></i> Công Thức 4 Nhãn (4–8 Dòng)</h3>
-                <div class="shot-frame zoomable-shot" data-caption="Bảng 4 phần của một yêu cầu rõ ràng: VIỆC - NGUỒN - KẾT QUẢ - LƯU Ý">
+            <!-- TRANG 2: CHỌN MODEL & MỨC SUY NGHĨ -->
+            <div class="step-pager-item">
+              <div class="step-guide-head">
+                <div class="step-num-badge blue"><i class="fa-solid fa-sliders"></i></div>
+                <div>
+                  <h4>Chọn Model &amp; Mức Suy Nghĩ (Low / Medium / High)</h4>
+                  <p>Khác nhau về tốc độ, độ chính xác và lượng token tiêu thụ — chọn đúng giúp vừa chuẩn vừa tiết kiệm.</p>
+                </div>
+              </div>
+              <div class="slide5-split">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="So sánh Fast Model · Low vs Pro Model · High">
+                  <img src="assets/ai04_chuong1/03_chon_model_suy_nghi.jpg" alt="So sánh chọn Model và mức suy nghĩ">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+                <div class="slide5-side-col">
+                  <div class="rule-callout info" style="padding:10px 12px;">
+                    <i class="fa-solid fa-bolt" style="margin-top:2px;"></i>
+                    <div><strong>Nhanh · Low:</strong> Việc rõ quy tắc, làm lặp lại &rarr; chạy nhanh, tốn ít token.</div>
+                  </div>
+                  <div class="rule-callout ok" style="padding:10px 12px;background:#f5f3ff;border-color:#ddd6fe;color:#5b21b6;">
+                    <i class="fa-solid fa-brain" style="margin-top:2px;"></i>
+                    <div><strong>Mạnh · High:</strong> Việc khó, nhiều ràng buộc &rarr; chính xác hơn, tốn token hơn.</div>
+                  </div>
+                  <div class="shot-frame step-wide zoomable-shot" style="padding:8px;" data-caption="Bấm tên Model dưới ô nhập -> Chọn Model -> Chọn Low / Medium / High">
+                    <img src="assets/ai04_chuong1/24_chon_model_muc_suy_nghi.png" alt="Menu chọn Model và mức suy nghĩ">
+                    <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TRANG 3: CÔNG THỨC 4 NHÃN & 3 LỖI HAY GẶP -->
+            <div class="step-pager-item">
+              <div class="step-guide-head">
+                <div class="step-num-badge"><i class="fa-solid fa-tags"></i></div>
+                <div>
+                  <h4>Công Thức 4 Nhãn (4–8 Dòng) &amp; 3 Lỗi Hay Gặp</h4>
+                  <p>Viết đủ 4 phần <code>VIỆC / NGUỒN / KẾT QUẢ / LƯU Ý</code> khi giao việc mới; khi sửa kết quả chỉ cần 1 câu ngắn.</p>
+                </div>
+              </div>
+              <div class="slide5-split" style="grid-template-columns:1.25fr 1fr;">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="Bảng 4 phần của một yêu cầu rõ ràng: VIỆC - NGUỒN - KẾT QUẢ - LƯU Ý">
                   <img src="assets/ai04_chuong1/21_bang_4_nhan_yeu_cau.png" alt="Bảng 4 nhãn yêu cầu">
                   <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
                 </div>
-                <div class="rule-callout ok">
-                  <i class="fa-solid fa-comment-dots" style="margin-top:2px;"></i>
-                  <div><strong>Khi sửa kết quả:</strong> Chỉ cần <strong>1 câu ngắn</strong> (Agent vẫn nhớ việc vừa làm).</div>
-                </div>
-              </div>
-
-              <div class="glass-card" style="display:flex;flex-direction:column;gap:10px;justify-content:center;">
-                <h3 style="margin:0;font-size:1.05rem;"><i class="fa-solid fa-triangle-exclamation text-danger"></i> 3 Lỗi Hay Gặp &amp; Cách Tránh</h3>
-                <div class="rule-callout danger">
-                  <i class="fa-solid fa-layer-group" style="margin-top:2px;"></i>
-                  <div><strong>Gộp nhiều việc (&gt; 10 dòng):</strong> Mỗi lượt chỉ giao 1 việc, kiểm xong mới giao tiếp.</div>
-                </div>
-                <div class="rule-callout warn">
-                  <i class="fa-solid fa-wand-magic-sparkles" style="margin-top:2px;"></i>
-                  <div><strong>Từ chung chung ("làm đẹp"):</strong> Nói cụ thể (<em>tiêu đề in đậm, số tiền có dấu chấm</em>).</div>
-                </div>
-                <div class="rule-callout info">
-                  <i class="fa-solid fa-file-export" style="margin-top:2px;"></i>
-                  <div><strong>Quên nhãn KẾT QUẢ:</strong> Luôn ghi rõ tên file + đuôi file + nơi lưu.</div>
+                <div class="slide5-side-col" style="justify-content:center;">
+                  <div class="rule-callout danger" style="padding:11px 13px;">
+                    <i class="fa-solid fa-layer-group" style="margin-top:2px;"></i>
+                    <div><strong>Gộp nhiều việc (&gt; 10 dòng):</strong> Mỗi lượt giao 1 việc, kiểm xong mới làm tiếp.</div>
+                  </div>
+                  <div class="rule-callout warn" style="padding:11px 13px;">
+                    <i class="fa-solid fa-wand-magic-sparkles" style="margin-top:2px;"></i>
+                    <div><strong>Từ chung chung ("làm đẹp"):</strong> Nói cụ thể (<em>tiêu đề in đậm, số tiền có dấu chấm</em>).</div>
+                  </div>
+                  <div class="rule-callout info" style="padding:11px 13px;">
+                    <i class="fa-solid fa-file-export" style="margin-top:2px;"></i>
+                    <div><strong>Quên nhãn KẾT QUẢ:</strong> Luôn ghi rõ tên file + đuôi file + nơi lưu.</div>
+                  </div>
+                  <div class="rule-callout ok" style="padding:11px 13px;">
+                    <i class="fa-solid fa-comment-dots" style="margin-top:2px;"></i>
+                    <div><strong>Mẹo khi sửa:</strong> Không cần viết lại 4 nhãn — gõ 1 câu ngắn sửa thẳng vào ý vừa làm.</div>
+                  </div>
                 </div>
               </div>
             </div>
