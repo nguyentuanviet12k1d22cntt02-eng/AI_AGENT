@@ -1114,48 +1114,29 @@
             <!-- TRANG 2: BÀI THỰC HÀNH TẠI LỚP -->
             <div class="step-pager-item">
               <div class="step-guide-head">
-                <div class="step-num-badge emerald"><i class="fa-solid fa-briefcase"></i></div>
+                <div class="step-num-badge emerald"><i class="fa-solid fa-folder-tree"></i></div>
                 <div>
-                  <h4>Thực Hành: Chốt Số Bán Hàng 5 Phòng Ban (15 File Thuần Excel)</h4>
-                  <p>Phân loại 15 file đa sheet (Kinh doanh, Nhân sự-Lương, Kho vận, Công nợ, Chính sách) vào 5 ngăn chuẩn rồi chạy lệnh.</p>
+                  <h4>Thực Hành Tại Lớp: Đang Thiết Kế Bộ Dữ Liệu Từng Bước</h4>
+                  <p>Phần bài tập thực hành phân loại thư mục <code>00–01–02–03–99</code> sẽ được cập nhật trực tiếp tại đây.</p>
                 </div>
-              </div>
-
-              <div class="download-bar-ch2" style="padding:10px 16px;">
-                <div>
-                  <strong style="font-size:1.02rem;color:#3730a3;"><i class="fa-solid fa-file-zipper"></i> Bộ Dữ Liệu Công Ty An Khang: <code>Bai_Tap_Nghiep_Vu_Ban_Hang_An_Khang.zip</code></strong>
-                  <div style="font-size:0.9rem;color:#334155;margin-top:2px;">215 đơn hàng + 12 phiếu trả, 45 SKU, 28 nhân sự + 46 log vân tay, 32 công nợ + sao kê, 85 phiếu xuất kho &amp; đề xuất KPI.</div>
-                </div>
-                <a href="assets/ai04_chuong2/Bai_Tap_Nghiep_Vu_Ban_Hang_An_Khang.zip" download="Bai_Tap_Nghiep_Vu_Ban_Hang_An_Khang.zip" class="btn-download-file" style="padding:9px 15px;font-size:0.9rem;">
-                  <i class="fa-solid fa-download"></i> Tải Bộ 15 File Excel
-                </a>
               </div>
 
               <div class="pager-split equal">
-                <div class="pager-side-col" style="justify-content:flex-start;gap:8px;">
-                  <div class="rule-callout info" style="padding:9px 12px;font-size:0.93rem;">
+                <div class="pager-side-col" style="justify-content:flex-start;gap:10px;">
+                  <div class="rule-callout info">
                     <i class="fa-solid fa-1" style="margin-top:3px;"></i>
-                    <div><strong>Phân loại 15 file vào 5 ngăn:</strong> 3 file quy chế/SKU/nhân sự &rarr; <code>01_TaiLieu_Chuan/</code>; 5 file phát sinh T11 &rarr; <code>02_DuLieu_CanXuLy/</code>; 7 file T09–T10/nháp &rarr; <code>99_LuuTru_DaXong/</code>.</div>
+                    <div><strong>Chuẩn bị khung 5 ngăn:</strong> <code>00_MO_TA.txt</code>, <code>01_TaiLieu_Chuan/</code>, <code>02_DuLieu_CanXuLy/</code>, <code>03_KetQua_DauRa/</code>, <code>99_LuuTru_DaXong/</code>.</div>
                   </div>
-                  <div class="rule-callout warn" style="padding:9px 12px;font-size:0.93rem;">
+                  <div class="rule-callout warn">
                     <i class="fa-solid fa-2" style="margin-top:3px;"></i>
-                    <div><strong>Dọn bảng Excel bẫy:</strong> Mở <code>Bao_cao_don_hang...final_cuoi_cung_2.xlsx</code>, bỏ 3 dòng gộp ô đầu, dòng trống &amp; dòng tạm tính giữa bảng; đổi tên <code>YYYY-MM-DD_...</code> và đặt <code>00_MO_TA.txt</code>.</div>
-                  </div>
-                  <div class="rule-callout ok" style="padding:9px 12px;font-size:0.93rem;">
-                    <i class="fa-solid fa-3" style="margin-top:3px;"></i>
-                    <div><strong>Kiểm chứng nhiều sheet:</strong> Đối chiếu đủ sheet trả hàng, log đi muộn, phiếu xuất kho cuối tuần &amp; đề xuất giảm KPI Miền Trung để xuất Excel chuẩn xác.</div>
+                    <div><strong>Phân loại &amp; làm sạch dữ liệu:</strong> Đưa đúng file nguồn vào ngăn tương ứng, xóa gộp ô / dòng trống ở Excel đầu vào.</div>
                   </div>
                 </div>
-                <div class="prompt-box-pro">
-                  <div class="prompt-box-head">
-                    <span><i class="fa-solid fa-terminal"></i> Câu lệnh giao việc sau khi dọn thư mục</span>
-                    <button type="button" class="btn-copy-oneclick" data-copy-target="practicePromptCh2">
-                      <i class="fa-regular fa-copy"></i> <span>Sao chép</span>
-                    </button>
+                <div class="pager-side-col" style="justify-content:flex-start;gap:10px;">
+                  <div class="rule-callout ok">
+                    <i class="fa-solid fa-hourglass-half" style="margin-top:3px;"></i>
+                    <div><strong>Đang chờ bộ file mới:</strong> Bộ dữ liệu mẫu &amp; câu lệnh thực hành sẽ được bổ sung sau khi hoàn thiện từng file theo kịch bản giảng dạy.</div>
                   </div>
-                  <pre class="prompt-box-code" id="practicePromptCh2">Hãy đọc 00_MO_TA.txt trước. Đối chiếu toàn bộ 3 file chuẩn ở 01_TaiLieu_Chuan/ với 5 file Excel T11 ở 02_DuLieu_CanXuLy/ (nhớ đọc đủ cả sheet Don_Tra_Hang, Chi_Tiet_Di_Muon, Nhat_Ky_Thu_Tien và De_xuat_dieu_chinh_KPI). Liệt kê kế hoạch &amp; điểm cần xác nhận trước. Sau khi tôi duyệt, xuất vào 03_KetQua_DauRa/:
-1) Bang_luong_hoa_hong_T11.xlsx (có sheet Tong_Hop_28_NV, Chi_Tiet_Hoa_Hong_Sale và Bang_Doi_Chieu_So_Don).
-2) Danh_sach_cong_no_qua_han_va_nhap_kho_T11.xlsx (lọc 5 đại lý quá hạn &gt; 30 ngày và các mã SKU dưới định mức tồn kho).</pre>
                 </div>
               </div>
             </div>
