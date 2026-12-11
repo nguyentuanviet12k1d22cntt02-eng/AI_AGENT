@@ -257,25 +257,40 @@
       object-fit: contain;
     }
     .shot-frame.step-wide {
-      min-height: 240px;
+      flex: 1;
+      min-height: 0;
+      height: 100%;
+      width: 100%;
       padding: 12px;
       background: #ffffff;
     }
     .shot-frame.step-wide img {
-      max-height: 410px;
+      max-height: 100%;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
     }
 
-    /* Step Pager (2 nút < > hai bên, không thanh trên) */
+    /* Step Pager (2 nút < > hai bên, chiều cao cố định không co giãn) */
     .step-pager {
       position: relative;
       background: #ffffff;
       border: 1px solid var(--border-card);
       border-radius: 16px;
-      padding: 20px 72px 16px;
+      padding: 20px 72px 14px;
+      height: 500px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       box-shadow: var(--shadow-sm);
     }
     @media (max-width: 768px) {
-      .step-pager { padding: 16px 52px 14px; }
+      .step-pager {
+        padding: 16px 52px 14px;
+        height: auto;
+        min-height: 440px;
+      }
     }
     .step-side-btn {
       position: absolute;
@@ -316,6 +331,7 @@
       align-items: center;
       gap: 8px;
       margin-top: 12px;
+      flex-shrink: 0;
     }
     .step-pager-dot {
       width: 9px;
@@ -335,15 +351,25 @@
       display: none;
       flex-direction: column;
       gap: 12px;
+      flex: 1;
+      min-height: 0;
     }
     .step-pager-item.active {
       display: flex;
       animation: fadeTabIn 0.22s ease;
     }
+    .step-pager-item .step-guide-head,
+    .step-pager-item .rule-callout,
+    .step-pager-item .regions-grid-4 {
+      flex-shrink: 0;
+    }
     .step-2shots-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
+      grid-template-rows: minmax(0, 1fr);
       gap: 12px;
+      flex: 1;
+      min-height: 0;
     }
     @media (max-width: 768px) {
       .step-2shots-grid { grid-template-columns: 1fr; }
