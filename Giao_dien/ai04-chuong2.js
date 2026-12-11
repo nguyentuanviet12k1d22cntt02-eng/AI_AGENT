@@ -160,10 +160,10 @@ document.addEventListener('DOMContentLoaded', () => {
     `,
     5: `
       <h4>Slide 5: Học Phần 4 (2) — Chuẩn Hóa Dữ Liệu &amp; Thực Hành Tại Lớp (30 phút)</h4>
-      <p class="tele-lead"><strong>Mục tiêu:</strong> Phân biệt bảng Excel dữ liệu thô vs báo cáo, và thực hành dọn bộ 11 file lộn xộn.</p>
+      <p class="tele-lead"><strong>Mục tiêu:</strong> Phân biệt bảng Excel dữ liệu thô vs báo cáo, và thực hành dọn bộ 16 file nghiệp vụ bán hàng thật (4 phòng ban · Excel + Word).</p>
       <div class="tele-checklist">
         <div><strong>Trang 1:</strong> Chỉ rõ vì sao nên dùng <code>.txt</code> viết luật và tại sao Excel đầu vào tuyệt đối không được Merge Cells hay để dòng trống xen giữa.</div>
-        <div><strong>Trang 2:</strong> Cho cả lớp tải <code>Bai_Tap_Don_Thu_Muc_Chuong_2.zip</code>, phân loại 11 file vào 5 ngăn, dọn file Excel chấm công, đặt <code>00_MO_TA.txt</code> rồi chạy 1 câu lệnh ngắn kiểm chứng.</div>
+        <div><strong>Trang 2:</strong> Cho cả lớp tải <code>Bai_Tap_Nghiep_Vu_Ban_Hang_An_Khang.zip</code>, phân loại 16 file vào 5 ngăn, dọn file Excel đơn hàng, đặt <code>00_MO_TA.txt</code> rồi chạy 1 câu lệnh để Agent vừa lập bảng lương/hoa hồng Excel vừa soạn công văn nhắc nợ Word <code>.docx</code>.</div>
       </div>
     `,
     6: `
@@ -369,7 +369,8 @@ document.addEventListener('DOMContentLoaded', () => {
   updateNavState();
   updateSpeakerNotes(1);
 
-  const urlSlide = parseInt(new URLSearchParams(window.location.search).get('slide'), 10);
+  const params = new URLSearchParams(window.location.search);
+  const urlSlide = parseInt(params.get('slide'), 10);
   if (urlSlide >= 2 && urlSlide <= totalSlides) {
     document.getElementById('slide-1')?.classList.remove('active');
     document.getElementById(`slide-${urlSlide}`)?.classList.add('active');
@@ -377,5 +378,11 @@ document.addEventListener('DOMContentLoaded', () => {
     initPills();
     updateNavState();
     updateSpeakerNotes(urlSlide);
+  }
+  const urlPage = parseInt(params.get('page'), 10);
+  if (urlPage >= 2) {
+    const activeSlideEl = document.querySelector('.slide-page.active');
+    const dot = activeSlideEl?.querySelectorAll('.step-pager-dot')?.[urlPage - 1];
+    if (dot) dot.click();
   }
 });

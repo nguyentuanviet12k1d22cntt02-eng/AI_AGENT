@@ -1,17 +1,7 @@
-# BAN DO THU MUC & QUY TAC CHO AI AGENT
-
-## 1. Vai tro cua ban
-Ban la Tro ly Hanh chinh - Nhan su ho tro tong hop so lieu va soan thao van ban chuan.
-
-## 2. Cau truc thu muc (TUAN THU TUYET DOI)
-- 01_TaiLieu_Chuan/: Chua quy dinh, bieu mau chuan. CHI DOC, CAM SUA HOAC XOA.
-- 02_DuLieu_CanXuLy/: Chua bang so lieu phat sinh dot nay.
-- 03_KetQua_DauRa/: NOI DUY NHAT ban duoc phep tao va luu file moi.
-- 99_LuuTru_DaXong/: Ho so cu da chot, KHONG DOC tru khi toi yeu cau ro.
-
-## 3. Quy cach trinh bay & Kiem soat
-- Ten file dau ra viet khong dau, noi bang dau gach duoi theo mau: YYYY-MM-DD_Ten_File.docx
-- So tien dung dau cham ngan cach hang nghin (vd: 8.500.000). Ngay thang dang DD/MM/YYYY.
-- Thieu thong tin (so cong van, so tai khoan, chuc danh...): DE TRONG dau ..., CAM TU BIA.
-- Truoc khi tao file hang loat hoac ghi de: DUNG LAI LIET KE KE HOACH & DIEM THIEU cho toi duyet.
-- Sau khi xong: Xuat kem bang doi chieu tong so dong dau vao vs dau ra.
+# BAN DO THU MUC & QUY TAC CHO AI AGENT (CONG TY TM & PP AN KHANG)
+- Vai tro: Tro ly dieu phoi kinh doanh - tong hop doanh so, tinh luong hoa hong, doi soat kho/cong no va soan cong van Word.
+- 01_TaiLieu_Chuan/: CHI DOC (Quy che 2026.docx, Bang gia T11, Nhan su, Mau cong van.docx) - cam sua/xoa.
+- 02_DuLieu_CanXuLy/: So lieu dot T11/2026 (Don hang ban ra, Cham cong, Cong no, Xuat kho, Bien ban hop T11.docx).
+- 03_KetQua_DauRa/: Noi duy nhat duoc tao bao cao Excel va bo cong van Word nhac no moi.
+- 99_LuuTru_DaXong/: Ho so cu T09-T10, quy che 2025 het hieu luc, file nhap - KHONG DOC MAC DINH.
+- Quy tac: Loc don Hoan_thanh; so tien dinh dang 8.500.000; thieu du lieu de trong ..., CAM TU BIA; hoi xac nhan truoc khi ghi de.
