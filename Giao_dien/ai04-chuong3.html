@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Giáo Trình AI-04 · Chương 3: Skill Là Gì? Công Cụ Riêng Cho AI Agent</title>
-  <meta name="description" content="Chương 3 (AI-04): Hiểu Skill là gì, cấu trúc thư mục Skill & SKILL.md, bộ 7 Skill văn phòng, cơ chế dừng lại hỏi và tự đóng gói quy trình thành Skill.">
+  <title>Giáo Trình AI-04 · Chương 3: Kiến Trúc &amp; Tư Duy Thiết Kế Agent Skill Chuẩn</title>
+  <meta name="description" content="Chương 3 (AI-04): Tư duy thiết kế Agent Skill chuẩn kiến trúc Meta-Tool, Progressive Disclosure, tách lớp SKILL.md / scripts / references / assets và quy trình 5 bước kiểm thử.">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261212_1733">
+  <link rel="stylesheet" href="style.css?v=20261212_1920">
 
   <style>
     /* Critical CSS for Session Switcher */
@@ -232,10 +232,10 @@
       margin: 0 0 3px 0;
     }
     .step-guide-head p {
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       color: var(--text-muted);
       margin: 0;
-      line-height: 1.48;
+      line-height: 1.46;
     }
 
     /* Zoomable Screenshot / Visual Frame */
@@ -301,12 +301,15 @@
     /* Split layout inside pager */
     .pager-split {
       display: grid;
-      grid-template-columns: 1.42fr 1fr;
+      grid-template-columns: 1.48fr 1fr;
       grid-template-rows: minmax(0, 1fr);
       gap: 16px;
       flex: 1;
       min-height: 0;
       align-items: stretch;
+    }
+    .pager-split.wide-img {
+      grid-template-columns: 1.75fr 1fr;
     }
     .pager-split.equal {
       grid-template-columns: 1fr 1fr;
@@ -319,7 +322,7 @@
       min-height: 0;
     }
     @media (max-width: 920px) {
-      .pager-split, .pager-split.equal {
+      .pager-split, .pager-split.wide-img, .pager-split.equal {
         grid-template-columns: 1fr;
         grid-template-rows: auto;
       }
@@ -328,9 +331,9 @@
     /* Callouts & Cards */
     .rule-callout {
       border-radius: 11px;
-      padding: 12px 15px;
-      font-size: 0.98rem;
-      line-height: 1.5;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      line-height: 1.48;
       display: flex;
       gap: 10px;
       align-items: flex-start;
@@ -364,14 +367,14 @@
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 13px 16px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 6px;
     }
     .mini-feature-card h5 {
-      font-size: 1.06rem;
+      font-size: 1.04rem;
       font-weight: 800;
       color: #0f172a;
       margin: 0;
@@ -380,10 +383,19 @@
       gap: 8px;
     }
     .mini-feature-card p {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       color: #475569;
       margin: 0;
-      line-height: 1.48;
+      line-height: 1.46;
+    }
+    .mini-feature-card code {
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
     }
 
     /* Clean Tables inside Pager */
@@ -398,7 +410,7 @@
     .skill-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
     .skill-table th {
       background: #f1f5f9;
@@ -414,7 +426,7 @@
       padding: 10px 14px;
       border-bottom: 1px solid #e2e8f0;
       color: #1e293b;
-      line-height: 1.45;
+      line-height: 1.44;
       vertical-align: top;
     }
     .skill-table tr:last-child td { border-bottom: none; }
@@ -424,7 +436,7 @@
       padding: 2px 7px;
       border-radius: 6px;
       font-family: var(--font-mono);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
     }
 
@@ -521,7 +533,7 @@
     .prompt-box-code {
       padding: 12px 14px;
       font-family: var(--font-mono);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       line-height: 1.5;
       white-space: pre-wrap;
       margin: 0;
@@ -590,11 +602,6 @@
     .badge-yes {
       display: inline-flex; align-items: center; gap: 5px;
       background: #dcfce7; color: #166534; font-weight: 800;
-      padding: 4px 12px; border-radius: 999px; font-size: 0.88rem;
-    }
-    .badge-no {
-      display: inline-flex; align-items: center; gap: 5px;
-      background: #ffe4e6; color: #be123c; font-weight: 800;
       padding: 4px 12px; border-radius: 999px; font-size: 0.88rem;
     }
 
@@ -699,14 +706,14 @@
           <a href="ai04-chuong2.html" class="session-btn" title="Giáo trình AI-04 · Chương 2: Thiết Lập & Điều Khiển Agent">
             <span class="dot-indicator"></span> 📙 AI-04 Ch.2
           </a>
-          <a href="ai04-chuong3.html" class="session-btn active" title="Đang ở Giáo trình AI-04 · Chương 3: Skill Là Gì?">
+          <a href="ai04-chuong3.html" class="session-btn active" title="Đang ở Giáo trình AI-04 · Chương 3: Kiến Trúc & Tư Duy Thiết Kế Skill">
             <span class="dot-indicator"></span> 🧩 AI-04 Ch.3
           </a>
         </div>
 
         <div class="session-info">
           <span class="session-tag" style="background:#eef2ff;color:#4f46e5;border-color:#c7d2fe;">AI-04 · CHƯƠNG 3</span>
-          <span class="session-title">Skill Là Gì? Đóng Gói Quy Trình Thành Công Cụ Riêng Cho Agent</span>
+          <span class="session-title">Kiến Trúc &amp; Tư Duy Thiết Kế Agent Skill Chuẩn</span>
         </div>
       </div>
 
@@ -737,51 +744,51 @@
         <div class="slide-content hero-slide">
           <div class="hero-header gsap-fade" style="margin-bottom:0.85rem;">
             <div class="ai04-pill">
-              <i class="fa-solid fa-puzzle-piece"></i> CHƯƠNG 3 · SKILL — CÔNG CỤ RIÊNG CHO AI AGENT
+              <i class="fa-solid fa-compass-drafting"></i> CHƯƠNG 3 · KIẾN TRÚC &amp; TƯ DUY THIẾT KẾ AGENT SKILL CHUẨN
             </div>
             <h1 class="hero-title" style="margin-bottom:8px;">
-              Skill Là Gì? <span class="text-gradient">Đóng Gói Để Dùng Mãi Mãi</span>
+              Thiết Kế Skill Chuẩn <span class="text-gradient">Kiến Trúc Meta-Tool</span>
             </h1>
             <p class="hero-subtitle" style="margin-bottom:0;">
-              Chấm dứt cảnh mỗi lần mở chat mới lại phải gõ lại quy tắc — biến kinh nghiệm làm việc thành cẩm nang riêng cho Agent.
+              Hiểu đúng cơ chế bơm ngữ cảnh (Instruction Injection), tách lớp tiết kiệm Token và thiết kế Skill chạy ổn định như phần mềm thật.
             </p>
           </div>
 
           <div class="glass-card gsap-fade" style="padding:10px;">
-            <div class="shot-frame hero-wide zoomable-shot" data-caption="Lộ trình Chương 3: Hiểu Skill là gì -> Giải phẫu SKILL.md -> Bộ 7 Skill văn phòng -> Tự đóng gói Skill">
-              <img src="assets/ai04_chuong3/01_ch3_roadmap.jpg" alt="Lộ trình 4 phần Chương 3">
+            <div class="shot-frame hero-wide zoomable-shot" data-caption="Kiến trúc tổng thể Agent Skill: Meta-Tool, Vòng đời 3 Phase và cấu trúc gói SKILL.md">
+              <img src="assets/ai04_chuong3/03_meta_tool_architecture.jpg" alt="Kiến trúc Agent Skill Meta-Tool">
               <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
             </div>
           </div>
 
           <div class="roadmap-jump-grid gsap-stagger">
             <button type="button" class="roadmap-jump-card" data-go-slide="2">
-              <div class="roadmap-jump-icon"><i class="fa-solid fa-book-open"></i></div>
+              <div class="roadmap-jump-icon"><i class="fa-solid fa-brain"></i></div>
               <div class="roadmap-jump-title">Skill là gì?</div>
               <div class="roadmap-jump-sub">Slide 2</div>
             </button>
 
             <button type="button" class="roadmap-jump-card" data-go-slide="3">
-              <div class="roadmap-jump-icon" style="background:#eff6ff;color:#2563eb;"><i class="fa-solid fa-folder-open"></i></div>
-              <div class="roadmap-jump-title">Bên trong Skill</div>
+              <div class="roadmap-jump-icon" style="background:#eff6ff;color:#2563eb;"><i class="fa-solid fa-diagram-project"></i></div>
+              <div class="roadmap-jump-title">Kiến trúc Meta-Tool</div>
               <div class="roadmap-jump-sub">Slide 3</div>
             </button>
 
             <button type="button" class="roadmap-jump-card" data-go-slide="4">
-              <div class="roadmap-jump-icon" style="background:#ecfdf5;color:#059669;"><i class="fa-solid fa-compass-drafting"></i></div>
-              <div class="roadmap-jump-title">Tư duy thiết kế Skill</div>
+              <div class="roadmap-jump-icon" style="background:#ecfdf5;color:#059669;"><i class="fa-solid fa-layer-group"></i></div>
+              <div class="roadmap-jump-title">Tách lớp 4 ngăn</div>
               <div class="roadmap-jump-sub">Slide 4</div>
             </button>
 
             <button type="button" class="roadmap-jump-card" data-go-slide="5">
-              <div class="roadmap-jump-icon" style="background:#fef3c7;color:#d97706;"><i class="fa-solid fa-circle-question"></i></div>
-              <div class="roadmap-jump-title">Thiếu là dừng hỏi</div>
+              <div class="roadmap-jump-icon" style="background:#fef3c7;color:#d97706;"><i class="fa-solid fa-pen-ruler"></i></div>
+              <div class="roadmap-jump-title">Viết Trigger &amp; Luật</div>
               <div class="roadmap-jump-sub">Slide 5</div>
             </button>
 
             <button type="button" class="roadmap-jump-card" data-go-slide="6">
-              <div class="roadmap-jump-icon" style="background:#fff1f2;color:#e11d48;"><i class="fa-solid fa-box-archive"></i></div>
-              <div class="roadmap-jump-title">Tự đóng gói Skill</div>
+              <div class="roadmap-jump-icon" style="background:#fff1f2;color:#e11d48;"><i class="fa-solid fa-arrows-spin"></i></div>
+              <div class="roadmap-jump-title">Quy trình 5 bước</div>
               <div class="roadmap-jump-sub">Slide 6</div>
             </button>
           </div>
@@ -791,20 +798,20 @@
       <!-- ================= SLIDE 2: SKILL LÀ GÌ? ================= -->
       <section class="slide-page" data-slide="2" id="slide-2">
         <div class="slide-content">
-          <div class="section-badge gsap-fade">BÀI 12 · KHÁI NIỆM CỐT LÕI</div>
-          <h2 class="slide-title gsap-fade">Skill Là Gì? Cẩm Nang Quy Trình Cho Agent</h2>
+          <div class="section-badge gsap-fade">NỀN TẢNG · BẢN CHẤT CỦA SKILL</div>
+          <h2 class="slide-title gsap-fade">Skill Là Gì? Từ "Trò Chuyện" Sang "Hành Động"</h2>
 
           <div class="step-pager" data-step-pager>
             <button type="button" class="step-side-btn step-prev" title="Trang trước"><i class="fa-solid fa-chevron-left"></i></button>
             <button type="button" class="step-side-btn step-next" title="Trang tiếp"><i class="fa-solid fa-chevron-right"></i></button>
 
-            <!-- TRANG 1: ĐỊNH NGHĨA & HÌNH MINH HỌA -->
+            <!-- TRANG 1: BRAIN + SKILLS = ACTION -->
             <div class="step-pager-item active">
               <div class="step-guide-head">
                 <div class="step-num-badge">1</div>
                 <div>
                   <h4>Não Bộ (Brain) + Kỹ Năng (Skills) = Hành Động Thực Tế (Action)</h4>
-                  <p>AI thông thường chỉ có <strong>Não bộ</strong> nên chỉ trò chuyện được. Khi gắn thêm <strong>Kỹ năng (Skill)</strong>, Agent mới trực tiếp làm việc và tạo kết quả.</p>
+                  <p>AI thông thường chỉ có <strong>Não bộ</strong> nên chỉ trả lời được trong khung chat. Khi gắn thêm <strong>Kỹ năng (Skill)</strong>, Agent mới trực tiếp hành động.</p>
                 </div>
               </div>
 
@@ -817,27 +824,27 @@
                 <div class="pager-side-col">
                   <div class="rule-callout info">
                     <i class="fa-solid fa-brain"></i>
-                    <div><strong>1. Não bộ (Brain):</strong> Tiếp nhận yêu cầu, suy nghĩ và lên kế hoạch — nhưng nếu thiếu công cụ thì chỉ trả lời bằng chữ trong khung chat.</div>
+                    <div><strong>1. Não bộ (Brain):</strong> Tiếp nhận yêu cầu, suy luận và lên kế hoạch — nhưng thiếu kỹ năng thì chỉ dừng ở lời khuyên.</div>
                   </div>
                   <div class="rule-callout indigo">
                     <i class="fa-solid fa-toolbox"></i>
-                    <div><strong>2. Kỹ năng (Skills / Tools):</strong> Hộp công cụ "Plug &amp; Play" (tìm kiếm, tính toán, đọc/ghi file, gửi email, API) kèm cẩm nang <code>SKILL.md</code> do bạn thiết kế.</div>
+                    <div><strong>2. Kỹ năng (Skills / Tools):</strong> Hộp công cụ "Plug &amp; Play" (tìm kiếm, tính toán, đọc/ghi file, API) kèm bản chỉ dẫn <code>SKILL.md</code>.</div>
                   </div>
                   <div class="rule-callout ok">
                     <i class="fa-solid fa-bolt"></i>
-                    <div><strong>3. Hành động (Action):</strong> Biến kế hoạch thành kết quả thật trên máy: xuất báo cáo, tính bảng lương, gửi email và hoàn thành công việc lặp lại.</div>
+                    <div><strong>3. Hành động (Action):</strong> Biến tư duy thành kết quả thật trên máy: xuất báo cáo, tính bảng lương, gửi email tự động.</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- TRANG 2: BẢNG SO SÁNH -->
+            <!-- TRANG 2: TRADITIONAL TOOLS VS AGENT SKILLS -->
             <div class="step-pager-item">
               <div class="step-guide-head">
                 <div class="step-num-badge emerald">2</div>
                 <div>
-                  <h4>Cùng Một Việc Lặp Lại 3 Tháng: Gõ Trực Tiếp vs Dùng Skill</h4>
-                  <p>Sự khác biệt rõ rệt về tốc độ, độ an toàn và tính nhất quán khi bạn đóng gói quy tắc vào Skill.</p>
+                  <h4>Phân Biệt: Công Cụ Truyền Thống (Tools) vs Agent Skills</h4>
+                  <p>Hiểu đúng sự khác nhau này giúp bạn không nhầm lẫn giữa việc <em>viết 1 hàm chạy đơn lẻ</em> với <em>thiết kế 1 Skill điều phối quy trình</em>.</p>
                 </div>
               </div>
 
@@ -845,31 +852,31 @@
                 <table class="skill-table">
                   <thead>
                     <tr>
-                      <th style="width:24%;">Tiêu chí</th>
-                      <th style="width:38%;">Gõ yêu cầu trực tiếp mỗi lần</th>
-                      <th style="width:38%;">Dùng Skill (<code>SKILL.md</code>)</th>
+                      <th style="width:22%;">Đặc điểm</th>
+                      <th style="width:39%;">Traditional Tools (VD: Read, Bash, Search)</th>
+                      <th style="width:39%;">Agent Skills (VD: Gói <code>SKILL.md</code>)</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td><strong>Lần sau làm lại</strong></td>
-                      <td>Phải gõ lại 6–10 dòng quy tắc và câu trả lời từ đầu.</td>
-                      <td>Chỉ cần gõ <strong>1 câu ngắn</strong> gọi tên Skill hoặc mô tả việc.</td>
+                      <td><strong>Cơ chế chạy</strong></td>
+                      <td>Đồng bộ, thực thi trực tiếp 1 thao tác đơn lẻ.</td>
+                      <td><strong>Mở rộng Prompt &amp; Biến đổi Ngữ cảnh</strong> (Prompt Expansion).</td>
                     </tr>
                     <tr>
-                      <td><strong>Khi thiếu thông tin</strong></td>
-                      <td>Agent hay tự đoán, tự điền bừa số công văn hoặc STK.</td>
-                      <td>Agent <strong>dừng lại hỏi</strong> đúng danh sách thông tin còn thiếu.</td>
+                      <td><strong>Mục đích</strong></td>
+                      <td>Làm 1 việc cụ thể (đọc 1 file, chạy 1 lệnh).</td>
+                      <td><strong>Dẫn dắt quy trình phức tạp</strong> nhiều bước nối tiếp nhau.</td>
                     </tr>
                     <tr>
-                      <td><strong>Kết quả giữa các lần</strong></td>
-                      <td>Mỗi lần trình bày một kiểu, dễ sót quy tắc nhỏ.</td>
-                      <td>Theo <strong>cùng 1 bộ quy chuẩn</strong>, đúng thể thức mọi lần.</td>
+                      <td><strong>Giá trị trả về</strong></td>
+                      <td>Trả về kết quả ngay lập tức (nội dung file / log).</td>
+                      <td>Thay đổi cả <strong>ngữ cảnh hội thoại</strong> &amp; <strong>quyền hạn thực thi</strong>.</td>
                     </tr>
                     <tr>
-                      <td><strong>Đồng nghiệp dùng chung</strong></td>
-                      <td>Phải copy-paste tin nhắn dài gửi qua Zalo/email.</td>
-                      <td>Chép cùng 1 thư mục Skill cài vào máy là chạy giống nhau.</td>
+                      <td><strong>Độ phức tạp</strong></td>
+                      <td>Đơn giản (3–4 lượt trao đổi).</td>
+                      <td>Chuyên sâu (5–10+ bước, phối hợp nhiều Tool &amp; Script).</td>
                     </tr>
                   </tbody>
                 </table>
@@ -877,125 +884,82 @@
 
               <div class="rule-callout info">
                 <i class="fa-solid fa-lightbulb"></i>
-                <div><strong>Ghi nhớ nhanh:</strong> Yêu cầu trực tiếp (Prompt) dùng cho việc làm 1 lần. <strong>Skill</strong> dùng cho những quy trình bạn làm đi làm lại hằng tuần, hằng tháng.</div>
+                <div><strong>Chốt tư duy:</strong> <em>Tool</em> là cái búa, cái cưa. <strong>Skill</strong> là bản vẽ thi công + quy trình hướng dẫn người thợ biết khi nào cầm búa, khi nào cầm cưa.</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ================= SLIDE 3: BÊN TRONG MỘT SKILL CÓ GÌ? ================= -->
+      <!-- ================= SLIDE 3: KIẾN TRÚC META-TOOL & VÒNG ĐỜI 3 PHASE ================= -->
       <section class="slide-page" data-slide="3" id="slide-3">
         <div class="slide-content">
-          <div class="section-badge gsap-fade">BÀI 16 · CẤU TRÚC BÊN TRONG</div>
-          <h2 class="slide-title gsap-fade">Giải Phẫu Thư Mục Skill &amp; File <code>SKILL.md</code></h2>
+          <div class="section-badge gsap-fade">KIẾN TRÚC LÕI · META-TOOL ARCHITECTURE</div>
+          <h2 class="slide-title gsap-fade">Bản Chất Skill: Không Phải Code Chạy Ngầm, Mà Là Bơm Ngữ Cảnh</h2>
 
           <div class="step-pager" data-step-pager>
             <button type="button" class="step-side-btn step-prev" title="Trang trước"><i class="fa-solid fa-chevron-left"></i></button>
             <button type="button" class="step-side-btn step-next" title="Trang tiếp"><i class="fa-solid fa-chevron-right"></i></button>
 
-            <!-- TRANG 1: CẤU TRÚC THƯ MỤC -->
+            <!-- TRANG 1: HÌNH KIẾN TRÚC META-TOOL CỦA USER -->
             <div class="step-pager-item active">
               <div class="step-guide-head">
                 <div class="step-num-badge">1</div>
                 <div>
-                  <h4>Skill Không Phải Code Phức Tạp — Chỉ Là Thư Mục File Văn Bản</h4>
-                  <p>Ai trong phòng cũng có thể mở file <code>SKILL.md</code> lên đọc bằng tiếng Việt và góp ý chỉnh sửa quy trình.</p>
+                  <h4>Sơ Đồ Chuẩn: Vòng Đời 3 Phase Của Một Agent Skill (Instruction Injection)</h4>
+                  <p>Bấm vào hình để phóng to. Mọi Skill đều vận hành qua 3 giai đoạn: <strong>Nhận diện &rarr; Bơm ngữ cảnh &amp; quyền hạn &rarr; Thực thi</strong>.</p>
                 </div>
               </div>
 
-              <div class="pager-split">
-                <div class="shot-frame step-wide zoomable-shot" data-caption="Cấu trúc thư mục Skill và 2 phần chính bên trong file SKILL.md">
-                  <img src="assets/ai04_chuong3/03_skill_anatomy.jpg" alt="Cấu trúc thư mục Skill và SKILL.md">
-                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+              <div class="pager-split wide-img">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="Claude's Agent Skills: A Prompt-Based Meta-Tool Architecture (Vòng đời 3 Phase & Cấu trúc gói SKILL.md)">
+                  <img src="assets/ai04_chuong3/03_meta_tool_architecture.jpg" alt="Kiến trúc Agent Skill Meta-Tool">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to xem chi tiết</span>
                 </div>
 
                 <div class="pager-side-col">
-                  <div class="rule-callout ok">
-                    <i class="fa-solid fa-file-lines"></i>
-                    <div><strong><code>SKILL.md</code> (Bắt buộc):</strong> Chứa toàn bộ luật chơi, quy tắc dừng khi thiếu dữ liệu và các bước thực hiện.</div>
+                  <div class="rule-callout indigo">
+                    <i class="fa-solid fa-syringe"></i>
+                    <div><strong>Core Concept (Meta-Tool):</strong> Skill không phải file code tự chạy — nó là cơ chế <strong>Instruction Injection</strong> (bơm chỉ dẫn chuyên sâu vào ngữ cảnh LLM).</div>
                   </div>
                   <div class="rule-callout info">
-                    <i class="fa-solid fa-folder"></i>
-                    <div><strong><code>templates/</code> &amp; <code>examples/</code>:</strong> Chứa file Word/Excel mẫu của công ty và file kết quả chuẩn để Agent đối chiếu.</div>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <div><strong>Phase 1 (Discovery):</strong> LLM đọc danh sách <code>description</code> để chọn đúng Skill bằng <em>so khớp ngữ nghĩa (Semantic Matching)</em>.</div>
                   </div>
-                  <div class="rule-callout indigo">
-                    <i class="fa-solid fa-scale-balanced"></i>
-                    <div><strong><code>reference/</code>:</strong> Tài liệu tra cứu đi kèm (ví dụ: tóm tắt Nghị định 30/2020/NĐ-CP, biểu thuế TNCN).</div>
+                  <div class="rule-callout ok">
+                    <i class="fa-solid fa-sliders"></i>
+                    <div><strong>Phase 2 &amp; 3 (Inject &amp; Execute):</strong> Bơm nội dung <code>SKILL.md</code> + cấp quyền <code>allowed-tools</code>, rồi LLM dùng công cụ hoàn tất việc.</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- TRANG 2: 2 PHẦN CỦA SKILL.MD -->
+            <!-- TRANG 2: HỆ QUẢ THIẾT KẾ TỪ 3 PHASE -->
             <div class="step-pager-item">
               <div class="step-guide-head">
                 <div class="step-num-badge emerald">2</div>
                 <div>
-                  <h4>Hai Phần Quan Trọng Bên Trong File <code>SKILL.md</code></h4>
-                  <p>Hiểu rõ dòng <code>description</code> để biết vì sao Agent chọn đúng (hoặc nhầm) Skill khi bạn giao việc.</p>
+                  <h4>3 Hệ Quả Sống Còn Cho Người Thiết Kế Skill</h4>
+                  <p>Hiểu kiến trúc ở Trang 1, bạn sẽ thấy ngay vì sao phải thiết kế Skill theo đúng nguyên tắc kỹ thuật dưới đây:</p>
                 </div>
               </div>
 
               <div class="grid-2x2-pager">
                 <div class="mini-feature-card">
-                  <h5><i class="fa-solid fa-tag" style="color:#4f46e5;"></i> 1. Phần đầu: <code>name</code> &amp; <code>description</code></h5>
-                  <p>Agent đọc <code>description</code> của mọi Skill trước khi làm. Việc bạn giao khớp mô tả nào thì Agent mới mở Skill đó ra đọc tiếp.</p>
+                  <h5><i class="fa-solid fa-1" style="color:#4f46e5;"></i> Phase 1 chỉ nhìn thấy <code>description</code></h5>
+                  <p>Khi chưa kích hoạt, Agent <strong>không đọc thân file <code>SKILL.md</code></strong>. Nếu <code>description</code> viết mơ hồ, Skill sẽ không bao giờ được gọi hoặc bị gọi nhầm.</p>
                 </div>
                 <div class="mini-feature-card">
-                  <h5><i class="fa-solid fa-filter" style="color:#e11d48;"></i> 2. Hai vế của <code>description</code></h5>
-                  <p>Luôn ghi rõ: <strong>"Dùng skill này khi..."</strong> (nhận đúng việc) và <strong>"Không dùng cho..."</strong> (ngăn lấy nhầm Skill công văn đi làm báo giá).</p>
+                  <h5><i class="fa-solid fa-2" style="color:#e11d48;"></i> Phase 2 bơm thẳng vào Context Window</h5>
+                  <p>Toàn bộ thân <code>SKILL.md</code> sẽ chiếm chỗ trên "bàn làm việc" (Token). Viết dài lê thê 1.000 dòng là tự gây <strong>Context Rot</strong> (loãng trí nhớ).</p>
                 </div>
                 <div class="mini-feature-card">
-                  <h5><i class="fa-solid fa-hand" style="color:#d97706;"></i> 3. Phần thân: Luật dừng &amp; Input</h5>
-                  <p>Quy định rõ danh sách thông tin bắt buộc. Thiếu mục nào thì <strong>chỉ hỏi, tuyệt đối chưa tạo file</strong>.</p>
+                  <h5><i class="fa-solid fa-3" style="color:#059669;"></i> Phase 2 cấp quyền <code>allowed-tools</code></h5>
+                  <p>Nguyên tắc an toàn: Skill chỉ cần đọc báo cáo thì chỉ cấp <code>Read</code>; cần tính toán/xuất file mới cấp <code>Write, Bash</code> (tránh sửa bậy).</p>
                 </div>
                 <div class="mini-feature-card">
-                  <h5><i class="fa-solid fa-list-check" style="color:#059669;"></i> 4. Workflow chuẩn &amp; Checklist</h5>
-                  <p>Các bước làm theo thứ tự (Hỏi trước &rarr; Tạo file &rarr; Tự rà lỗi định dạng, phông chữ, số liệu trước khi báo xong).</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- TRANG 3: GLOBAL VS PROJECT SKILL & TẢI MẪU -->
-            <div class="step-pager-item">
-              <div class="step-guide-head">
-                <div class="step-num-badge amber">3</div>
-                <div>
-                  <h4>Cài Ở Đâu? Phân Biệt Global Skill vs Project Skill + Mẫu Thực Tế</h4>
-                  <p>Nên cài các Skill dùng chung vào <strong>Global Skills</strong> để mở bất kỳ thư mục nào sau này cũng gọi được ngay.</p>
-                </div>
-              </div>
-
-              <div class="pager-split equal">
-                <div class="pager-side-col">
-                  <div class="rule-callout indigo">
-                    <i class="fa-solid fa-globe"></i>
-                    <div><strong>Global Skill:</strong> Cài 1 lần ở thư mục chung của máy (<code>.gemini/config/skills/</code>). Mở dự án nào cũng dùng được (công văn, báo giá, báo cáo...).</div>
-                  </div>
-                  <div class="rule-callout info">
-                    <i class="fa-solid fa-folder-closed"></i>
-                    <div><strong>Project Skill:</strong> Đặt ngay trong thư mục dự án hiện tại. Chỉ áp dụng cho đúng bộ dữ liệu đặc thù của thư mục đó.</div>
-                  </div>
-                </div>
-
-                <div class="pager-side-col">
-                  <div class="prompt-box-pro">
-                    <div class="prompt-box-head">
-                      <span>Mở đọc nhanh 1 Skill trong máy</span>
-                      <button type="button" class="btn-copy-oneclick" data-copy-target="promptReadSkill"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
-                    </div>
-                    <pre class="prompt-box-code" id="promptReadSkill">Mở file SKILL.md của skill van-ban-hanh-chinh trong global skills để tôi đọc.</pre>
-                  </div>
-                  <div class="download-bar-ch3">
-                    <div>
-                      <strong style="color:#0f172a;font-size:0.95rem;">File mẫu <code>SKILL_mau_van_ban.md</code></strong>
-                      <div style="font-size:0.86rem;color:#475569;">Xem cấu trúc chuẩn 1 file Skill viết bằng tiếng Việt.</div>
-                    </div>
-                    <a href="assets/ai04_chuong3/SKILL_mau_van_ban.md" download="SKILL_mau_van_ban.md" class="btn-download-file">
-                      <i class="fa-solid fa-download"></i> Tải mẫu
-                    </a>
-                  </div>
+                  <h5><i class="fa-solid fa-4" style="color:#d97706;"></i> Phase 3 tách phần tất định ra <code>scripts/</code></h5>
+                  <p>LLM giỏi suy luận ngôn ngữ nhưng tính toán dễ sai số. Mọi phép tính, lọc bảng, xuất file hãy đóng gói thành script để chạy <strong>chính xác 100%</strong>.</p>
                 </div>
               </div>
             </div>
@@ -1003,288 +967,238 @@
         </div>
       </section>
 
-      <!-- ================= SLIDE 4: TƯ DUY THIẾT KẾ MỘT SKILL CHUẨN ================= -->
+      <!-- ================= SLIDE 4: TÁCH LỚP 4 NGĂN & PROGRESSIVE DISCLOSURE ================= -->
       <section class="slide-page" data-slide="4" id="slide-4">
         <div class="slide-content">
-          <div class="section-badge gsap-fade">TƯ DUY THIẾT KẾ SKILL</div>
-          <h2 class="slide-title gsap-fade">Cách Tư Duy Để Thiết Kế Một Skill Chuẩn</h2>
+          <div class="section-badge gsap-fade">KIẾN TRÚC GÓI SKILL · PROGRESSIVE DISCLOSURE</div>
+          <h2 class="slide-title gsap-fade">Tư Duy Tách Lớp 4 Ngăn: Gọn Token, Chạy Chính Xác</h2>
 
           <div class="step-pager" data-step-pager>
             <button type="button" class="step-side-btn step-prev" title="Trang trước"><i class="fa-solid fa-chevron-left"></i></button>
             <button type="button" class="step-side-btn step-next" title="Trang tiếp"><i class="fa-solid fa-chevron-right"></i></button>
 
-            <!-- TRANG 1: 4 CÂU HỎI VÀNG THIẾT KẾ SKILL -->
+            <!-- TRANG 1: 4 NGĂN CỦA GÓI SKILL -->
             <div class="step-pager-item active">
               <div class="step-guide-head">
                 <div class="step-num-badge">1</div>
                 <div>
-                  <h4>4 Câu Hỏi Vàng Trước Khi Nhờ Agent Viết Skill</h4>
-                  <p>Thiết kế Skill không phải là viết code — mà là <strong>chuyển kinh nghiệm trong đầu bạn thành 4 mảnh ghép rõ ràng</strong> như đang chỉ việc cho nhân viên mới.</p>
+                  <h4>Nguyên Tắc "Mở Dần Ngữ Cảnh" (Progressive Disclosure) Trong <code>my-skill/</code></h4>
+                  <p>Đừng nhồi tất cả vào <code>SKILL.md</code>. Hãy chia gói Skill thành 4 ngăn đúng chức năng như cột bên phải của sơ đồ kiến trúc:</p>
                 </div>
               </div>
 
               <div class="grid-2x2-pager">
                 <div class="mini-feature-card">
-                  <h5><i class="fa-solid fa-crosshairs" style="color:#4f46e5;"></i> 1. Khi nào DÙNG &amp; KHÔNG dùng?</h5>
-                  <p>Xác định ranh giới rõ ràng: Skill này sinh ra để giải quyết đúng việc gì, và <strong>cấm dùng</strong> cho loại việc nào để Agent không gọi nhầm.</p>
+                  <h5><i class="fa-solid fa-file-code" style="color:#4f46e5;"></i> 1. <code>SKILL.md</code> (Core Prompt — Gọn nhẹ)</h5>
+                  <p>Chứa Frontmatter (<code>name</code>, <code>description</code>, <code>allowed-tools</code>) + khung Workflow &amp; luật dừng. Giữ gọn <strong>dưới ~150–200 dòng</strong> để không ngốn Token.</p>
                 </div>
                 <div class="mini-feature-card">
-                  <h5><i class="fa-solid fa-hand" style="color:#e11d48;"></i> 2. Cần đầu vào gì &amp; Thiếu thì HỎI gì?</h5>
-                  <p>Liệt kê file/cột dữ liệu bắt buộc phải có. Quy định rõ: <strong>thiếu thông tin nào thì dừng lại hỏi ngay</strong>, tuyệt đối không tự đoán.</p>
+                  <h5><i class="fa-solid fa-gears" style="color:#059669;"></i> 2. <code>scripts/</code> (Automation — Tất định 100%)</h5>
+                  <p>Chứa <code>python.py</code>, <code>bash.sh</code> cho các thao tác cần chính xác tuyệt đối: tính công thức, đọc/ghi Excel, xuất PDF — <strong>không để LLM tính nhẩm</strong>.</p>
                 </div>
                 <div class="mini-feature-card">
-                  <h5><i class="fa-solid fa-list-ol" style="color:#2563eb;"></i> 3. Làm theo trình tự từng bước nào?</h5>
-                  <p>Bẻ nhỏ công việc thành Bước 1 &rarr; Bước 2 &rarr; Bước 3. Ghi rõ công thức tính, cách đặt tên file, phông chữ và quy tắc riêng của công ty.</p>
+                  <h5><i class="fa-solid fa-book-bookmark" style="color:#2563eb;"></i> 3. <code>references/</code> (Docs — Đọc khi cần)</h5>
+                  <p>Chứa tài liệu quy định dài, <code>schema.json</code>, bảng mã lỗi. Chỉ khi gặp tình huống liên quan, Agent mới dùng <code>Read</code> mở ra đọc &rarr; <strong>tiết kiệm Token</strong>.</p>
                 </div>
                 <div class="mini-feature-card">
-                  <h5><i class="fa-solid fa-clipboard-check" style="color:#059669;"></i> 4. Đầu ra &amp; Tự kiểm tra thế nào?</h5>
-                  <p>Chốt định dạng file kết quả (Word/Excel/PDF), lưu ở đâu, và bắt Agent <strong>tự đối chiếu lại số tổng / chính tả</strong> trước khi báo xong.</p>
+                  <h5><i class="fa-solid fa-folder-open" style="color:#d97706;"></i> 4. <code>assets/</code> (Static — Chỉ truyền đường dẫn)</h5>
+                  <p>Chứa file mẫu <code>template.docx</code>, <code>logo.png</code>, <code>template.html</code>. <strong>Không bao giờ load vào ngữ cảnh</strong>, chỉ truyền đường dẫn cho script xử lý.</p>
                 </div>
-              </div>
-
-              <div class="rule-callout info">
-                <i class="fa-solid fa-lightbulb"></i>
-                <div><strong>Mẹo tư duy nhanh:</strong> Bạn giải thích được quy trình đó cho một <strong>nhân viên mới vào nghề trong 3 phút</strong> như thế nào, thì hãy thiết kế Skill đúng như vậy.</div>
               </div>
             </div>
 
-            <!-- TRANG 2: VÍ DỤ PHÁC THẢO TƯ DUY & PROMPT NHỜ AGENT THIẾT KẾ -->
+            <!-- TRANG 2: BẢNG PHÂN ĐỊNH LLM VS SCRIPT VS ASSETS -->
             <div class="step-pager-item">
               <div class="step-guide-head">
                 <div class="step-num-badge emerald">2</div>
                 <div>
-                  <h4>Từ Tư Duy Nghiệp Vụ Ra Bản Thiết Kế <code>SKILL.md</code></h4>
-                  <p>Bạn chỉ cần phác thảo 4 ý nghiệp vụ bằng lời thường — phần định dạng thành file <code>SKILL.md</code> chuẩn hãy giao cho Agent viết.</p>
+                  <h4>Tư Duy Phân Định: Việc Gì Giao LLM, Việc Gì Đẩy Xuống <code>scripts/</code>?</h4>
+                  <p>Sai lầm phổ biến nhất của người mới là bắt LLM làm những việc đáng ra nên là một đoạn script 20 dòng.</p>
                 </div>
               </div>
 
-              <div class="pager-split equal">
-                <div class="pager-side-col">
-                  <div class="rule-callout indigo">
-                    <i class="fa-solid fa-pen-ruler"></i>
-                    <div><strong>Ví dụ phác thảo (Báo cáo bán hàng tháng):</strong><br>
-                      • <em>Kích hoạt:</em> Khi tổng hợp doanh thu tháng từ file đơn hàng.<br>
-                      • <em>Luật dừng:</em> Thiếu file giá vốn hoặc chưa rõ kỳ báo cáo thì hỏi lại.<br>
-                      • <em>Các bước:</em> Lọc đơn hủy &rarr; Tính doanh thu theo chi nhánh &rarr; Xuất Excel có công thức.<br>
-                      • <em>Tự kiểm:</em> Đối chiếu tổng tiền trước và sau khi lọc.
-                    </div>
-                  </div>
-                  <div class="rule-callout warn">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                    <div><strong>Lỗi tư duy hay gặp:</strong> Viết chung chung kiểu <em>"làm báo cáo thật đẹp, chuyên nghiệp"</em> &rarr; Agent sẽ tự suy diễn mỗi lần một kiểu.</div>
-                  </div>
-                </div>
-
-                <div class="pager-side-col">
-                  <div class="prompt-box-pro">
-                    <div class="prompt-box-head">
-                      <span>Prompt nhờ Agent thiết kế Skill từ tư duy của bạn</span>
-                      <button type="button" class="btn-copy-oneclick" data-copy-target="promptDesignSkill"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
-                    </div>
-                    <pre class="prompt-box-code" id="promptDesignSkill">VIỆC: Thiết kế giúp tôi một Skill mới tên [ten-skill] từ quy trình 4 phần dưới đây
-NGUỒN: Không có file mẫu (hoặc đính kèm file mẫu trong thư mục này)
-KẾT QUẢ: Tạo thư mục skill có file SKILL.md viết bằng tiếng Việt, cài vào global skills
-LƯU Ý:
-1. Dùng khi nào &amp; Không dùng khi nào: [Ghi rõ ranh giới]
-2. Thiếu thông tin nào thì dừng lại hỏi: [Liệt kê các mục bắt buộc]
-3. Các bước thực hiện chuẩn: [Bước 1 -&gt; Bước 2 -&gt; Bước 3]
-4. Checklist tự kiểm trước khi giao kết quả cho tôi</pre>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= SLIDE 5: CƠ CHẾ DỪNG LẠI HỎI ================= -->
-      <section class="slide-page" data-slide="5" id="slide-5">
-        <div class="slide-content">
-          <div class="section-badge gsap-fade">BÀI 14 &amp; 15 · THỰC HÀNH VẬN HÀNH</div>
-          <h2 class="slide-title gsap-fade">Khi Có Skill: Cơ Chế "Thiếu Thì Dừng Lại Hỏi"</h2>
-
-          <div class="step-pager" data-step-pager>
-            <button type="button" class="step-side-btn step-prev" title="Trang trước"><i class="fa-solid fa-chevron-left"></i></button>
-            <button type="button" class="step-side-btn step-next" title="Trang tiếp"><i class="fa-solid fa-chevron-right"></i></button>
-
-            <!-- TRANG 1: SO SÁNH LUỒNG HỎI -->
-            <div class="step-pager-item active">
-              <div class="step-guide-head">
-                <div class="step-num-badge">1</div>
-                <div>
-                  <h4>Skill Ngăn Agent "Tự Bịa" Số Văn Bản, Ngày Ký &amp; Số Tài Khoản</h4>
-                  <p>Cùng 1 câu lệnh ngắn: không có Skill thì Agent tự đoán cho xong; có Skill thì Agent dừng lại bật hộp hỏi để bạn xác nhận.</p>
-                </div>
-              </div>
-
-              <div class="pager-split">
-                <div class="shot-frame step-wide zoomable-shot" data-caption="So sánh: Không có Skill (tự bịa thông tin) vs Có Skill (dừng lại hỏi bằng hộp chọn)">
-                  <img src="assets/ai04_chuong3/04_skill_ask_stop.jpg" alt="So sánh cơ chế dừng lại hỏi của Skill">
-                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
-                </div>
-
-                <div class="pager-side-col">
-                  <div class="rule-callout indigo">
-                    <i class="fa-solid fa-list-ol"></i>
-                    <div><strong>Cách trả lời hộp hỏi:</strong> Đọc kỹ phương án <em>Recommended</em> (đề xuất). Nếu chưa đúng thực tế công ty, bấm <strong>Other</strong> để tự gõ.</div>
-                  </div>
-                  <div class="rule-callout warn">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                    <div><strong>Mẹo khi chưa có số liệu ngay:</strong> Gõ rõ <strong><code>"để trống, tôi điền sau"</code></strong> &rarr; Agent sẽ chừa dấu chấm <code>......</code> đúng vị trí đó.</div>
-                  </div>
-                  <div class="rule-callout danger">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <div><strong>Skill lo thể thức, bạn lo nội dung:</strong> Vẫn phải kiểm lại toàn văn (số tiền, người ký, phần ghi chú phụ) trước khi gửi.</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- TRANG 2: PROMPT MẪU THỰC HÀNH -->
-            <div class="step-pager-item">
-              <div class="step-guide-head">
-                <div class="step-num-badge emerald">2</div>
-                <div>
-                  <h4>Thực Hành Mẫu Với <code>van-ban-hanh-chinh</code> &amp; <code>tao-bao-gia</code></h4>
-                  <p>Dùng cấu trúc 4 nhãn chuẩn (<code>VIỆC – NGUỒN – KẾT QUẢ – LƯU Ý</code>) kèm tên Skill để chạy ra văn bản chuẩn ngay.</p>
-                </div>
-              </div>
-
-              <div class="pager-split equal">
-                <div class="prompt-box-pro">
-                  <div class="prompt-box-head">
-                    <span>Mẫu 1: Soạn thông báo (<code>van-ban-hanh-chinh</code>)</span>
-                    <button type="button" class="btn-copy-oneclick" data-copy-target="promptSkillNotice"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
-                  </div>
-                  <pre class="prompt-box-code" id="promptSkillNotice">VIỆC: Soạn thông báo đổi giờ làm việc, dùng skill van-ban-hanh-chinh
-NGUỒN: Không có file. Công ty Cổ phần Điện Quang, người ký là Giám đốc Ngô Quang Đại
-KẾT QUẢ: File thong-bao-doi-gio.docx trong thư mục con VAN-BAN
-LƯU Ý: Gửi toàn thể nhân viên. Giờ làm buổi chiều đổi từ 13h00-17h00 thành 13h30-17h30, áp dụng từ 01/09/2026. Thông tin nào chưa có thì hỏi tôi, không tự điền</pre>
-                </div>
-
-                <div class="prompt-box-pro">
-                  <div class="prompt-box-head">
-                    <span>Mẫu 2: Tạo báo giá (<code>tao-bao-gia</code>)</span>
-                    <button type="button" class="btn-copy-oneclick" data-copy-target="promptSkillQuote"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
-                  </div>
-                  <pre class="prompt-box-code" id="promptSkillQuote">VIỆC: Soạn báo giá gửi Công ty TNHH Minh Phát, dùng skill tao-bao-gia
-NGUỒN: Không có file. Bên bán là Công ty Cổ phần Điện Quang. Gồm: Đèn LED âm trần 9W (200 bộ, 185.000đ); Công lắp đặt (1 gói, 5.000.000đ)
-KẾT QUẢ: File Word và Excel tên bao-gia-minh-phat trong thư mục VAN-BAN
-LƯU Ý: Thuế GTGT 10%, hiệu lực 30 ngày, tạm ứng 50%. Thông tin nào chưa có thì hỏi tôi, không tự điền</pre>
-                </div>
+              <div class="skill-table-wrap">
+                <table class="skill-table">
+                  <thead>
+                    <tr>
+                      <th style="width:32%;">Loại tác vụ trong quy trình</th>
+                      <th style="width:26%;">Đặt ở đâu?</th>
+                      <th style="width:42%;">Lý do kiến trúc</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Hiểu ý định người dùng, hỏi lại khi thiếu dữ liệu</td>
+                      <td><code>SKILL.md</code> (LLM)</td>
+                      <td>LLM mạnh về suy luận ngôn ngữ tự nhiên &amp; xử lý tình huống linh hoạt.</td>
+                    </tr>
+                    <tr>
+                      <td>Đếm dòng, cộng trừ nhân chia, gom bảng Excel, xuất PDF</td>
+                      <td><code>scripts/</code> (Python/Bash)</td>
+                      <td>Tất định (Deterministic): chạy 1.000 lần ra cùng 1 đáp số chính xác tuyệt đối.</td>
+                    </tr>
+                    <tr>
+                      <td>Bảng quy định dài, danh mục 500 mã hàng, schema cột</td>
+                      <td><code>references/</code></td>
+                      <td>Progressive Disclosure: chỉ <code>Read</code> khi cần, giữ Context Window sạch sẽ.</td>
+                    </tr>
+                    <tr>
+                      <td>File Word/Excel/HTML mẫu có sẵn định dạng, logo</td>
+                      <td><code>assets/</code></td>
+                      <td>Truyền đường dẫn (Path) cho script điền dữ liệu, tốn <strong>0 Token</strong> đọc mẫu.</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
 
               <div class="rule-callout ok">
                 <i class="fa-solid fa-circle-check"></i>
-                <div><strong>Kết quả thực tế:</strong> Với Mẫu 2, Agent sẽ tự dừng lại hỏi Số tài khoản ngân hàng, Thời hạn bảo hành và Địa chỉ công ty thay vì tự bịa như khi chưa có Skill.</div>
+                <div><strong>Nguyên tắc vàng:</strong> Cái gì có quy tắc toán học/logic cứng &rarr; đưa vào <code>scripts/</code>. Cái gì cần phán đoán &amp; giao tiếp &rarr; giữ trong <code>SKILL.md</code>.</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ================= SLIDE 6: TỰ ĐÓNG GÓI SKILL & TỔNG KẾT ================= -->
-      <section class="slide-page" data-slide="6" id="slide-6">
+      <!-- ================= SLIDE 5: NGHỆ THUẬT VIẾT SKILL.MD CHUẨN ================= -->
+      <section class="slide-page" data-slide="5" id="slide-5">
         <div class="slide-content">
-          <div class="section-badge gsap-fade">BÀI 17 · ĐÓNG GÓI &amp; NÂNG CẤP</div>
-          <h2 class="slide-title gsap-fade">Tự Đóng Gói Quy Trình Riêng Thành Skill</h2>
+          <div class="section-badge gsap-fade">THIẾT KẾ NỘI DUNG · SKILL.MD</div>
+          <h2 class="slide-title gsap-fade">4 Thành Phần Bắt Buộc Trong <code>SKILL.md</code> &amp; Lỗi Hay Gặp</h2>
 
           <div class="step-pager" data-step-pager>
             <button type="button" class="step-side-btn step-prev" title="Trang trước"><i class="fa-solid fa-chevron-left"></i></button>
             <button type="button" class="step-side-btn step-next" title="Trang tiếp"><i class="fa-solid fa-chevron-right"></i></button>
 
-            <!-- TRANG 1: KHI NÀO NÊN / CHƯA NÊN -->
+            <!-- TRANG 1: 4 THÀNH PHẦN BẮT BUỘC -->
             <div class="step-pager-item active">
               <div class="step-guide-head">
                 <div class="step-num-badge">1</div>
                 <div>
-                  <h4>Khi Nào NÊN Đóng Gói Skill — Khi Nào CHƯA Nên?</h4>
-                  <p>Chỉ đóng gói quy trình lặp lại, có quy tắc rõ và <strong>đã chạy ra kết quả đúng ít nhất 1 lần</strong>. Đóng gói cái sai thì lỗi sẽ lặp lại mãi.</p>
+                  <h4>Viết <code>SKILL.md</code> Như Một Bản Hợp Đồng Kỹ Thuật Rõ Ràng</h4>
+                  <p>Mỗi file <code>SKILL.md</code> chuẩn đều phải trả lời dứt khoát 4 khối sau — thiếu 1 khối là Agent dễ "tự chế" hoặc chạy sai.</p>
                 </div>
               </div>
 
-              <div class="pager-split">
-                <div class="shot-frame step-wide zoomable-shot" data-caption="Vòng lặp 3 bước: Chạy chuẩn 1 lần -> Đóng gói thành SKILL.md -> Bổ sung luật mới khi thấy thiếu">
-                  <img src="assets/ai04_chuong3/05_package_skill_loop.jpg" alt="Quy trình 3 bước đóng gói và nâng cấp Skill">
-                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+              <div class="grid-2x2-pager">
+                <div class="mini-feature-card">
+                  <h5><i class="fa-solid fa-crosshairs" style="color:#4f46e5;"></i> 1. Trigger &amp; Anti-Trigger (<code>description</code>)</h5>
+                  <p>Công thức: <strong>[Làm gì] + [Dùng khi nào] + [KHÔNG dùng cho việc gì]</strong>. Giúp Phase 1 bắt đúng ý định và tránh gọi nhầm Skill.</p>
                 </div>
+                <div class="mini-feature-card">
+                  <h5><i class="fa-solid fa-hand" style="color:#e11d48;"></i> 2. Stop Rules (Luật dừng khi thiếu dữ liệu)</h5>
+                  <p>Liệt kê đầu vào bắt buộc. Nếu thiếu hoặc sai cấu trúc &rarr; <strong>dừng lại hỏi người dùng</strong>, cấm đoán mò hay tự bịa số.</p>
+                </div>
+                <div class="mini-feature-card">
+                  <h5><i class="fa-solid fa-list-ol" style="color:#2563eb;"></i> 3. Workflow &amp; Checkpoints</h5>
+                  <p>Chia bước tuyến tính (Bước 1 &rarr; 2 &rarr; 3), chỉ rõ bước nào gọi <code>scripts/</code>, bước nào đọc <code>references/</code> và chỗ nào dừng chờ duyệt.</p>
+                </div>
+                <div class="mini-feature-card">
+                  <h5><i class="fa-solid fa-clipboard-check" style="color:#059669;"></i> 4. Definition of Done (Checklist tự kiểm)</h5>
+                  <p>Quy định định dạng đầu ra, nơi lưu file mới (không ghi đè file gốc) và bảng tiêu chí Agent phải tự rà trước khi báo xong.</p>
+                </div>
+              </div>
 
-                <div class="skill-table-wrap">
-                  <table class="skill-table">
-                    <thead>
-                      <tr>
-                        <th>Tình huống công việc</th>
-                        <th style="width:118px;">Làm Skill?</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Tính lương, xuất hợp đồng, báo cáo bán hàng hằng tháng</td>
-                        <td><span class="badge-yes">Nên</span></td>
-                      </tr>
-                      <tr>
-                        <td>Nhiều người trong phòng cùng làm 1 quy trình</td>
-                        <td><span class="badge-yes">Nên</span></td>
-                      </tr>
-                      <tr>
-                        <td>Việc có nhiều quy tắc nhỏ dễ quên, sai tốn công sửa</td>
-                        <td><span class="badge-yes">Nên</span></td>
-                      </tr>
-                      <tr>
-                        <td>Việc chỉ làm 1 lần duy nhất rồi thôi</td>
-                        <td><span class="badge-no">Chưa cần</span></td>
-                      </tr>
-                      <tr>
-                        <td>Chưa giao được cho Agent chạy đúng lần nào</td>
-                        <td><span class="badge-no">Chưa nên</span></td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+              <div class="rule-callout danger">
+                <i class="fa-solid fa-ban"></i>
+                <div><strong>4 Anti-Patterns cần tránh:</strong> (1) Viết <code>description</code> chung chung; (2) Nhồi 50 trang tài liệu vào <code>SKILL.md</code>; (3) Không có Stop Rule; (4) Tính toán phức tạp bằng LLM thay vì <code>scripts/</code>.</div>
               </div>
             </div>
 
-            <!-- TRANG 2: PROMPT ĐÓNG GÓI & QUYỀN GHI FILE -->
+            <!-- TRANG 2: PROMPT THIẾT KẾ SKILL & TẢI MẪU -->
             <div class="step-pager-item">
               <div class="step-guide-head">
                 <div class="step-num-badge emerald">2</div>
                 <div>
-                  <h4>Prompt Đóng Gói Quy Trình &amp; Cách Cập Nhật Khi Phát Hiện Thiếu Sót</h4>
-                  <p>Mỗi lần thấy kết quả thiếu một cột hay một quy tắc, <strong>đừng sửa tay file kết quả</strong> — hãy nhờ Agent bổ sung thẳng vào Skill.</p>
+                  <h4>Prompt Mẫu Để Agent Thiết Kế Đúng Kiến Trúc Cho Bạn</h4>
+                  <p>Khi đã rõ 4 ý trên, bạn dùng khuôn Prompt này để Agent tự tạo trọn bộ thư mục Skill chuẩn (có cả <code>SKILL.md</code>, <code>scripts/</code>, <code>references/</code>).</p>
                 </div>
               </div>
 
               <div class="prompt-box-pro">
                 <div class="prompt-box-head">
-                  <span>Mẫu đặc tả đóng gói quy trình thành Skill riêng</span>
-                  <button type="button" class="btn-copy-oneclick" data-copy-target="promptPackageSkill"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
+                  <span>Prompt thiết kế Skill chuẩn kiến trúc Meta-Tool</span>
+                  <button type="button" class="btn-copy-oneclick" data-copy-target="promptMetaSkill"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
                 </div>
-                <pre class="prompt-box-code" id="promptPackageSkill">VIỆC: Đóng gói quy trình tạo hợp đồng lao động đã làm ở thư mục HOP-DONG thành một skill tên tao-hop-dong-lao-dong, cài vào global skills
-NGUỒN: Mẫu Hợp đồng lao động.docx, file dữ liệu nhân sự và các file kết quả đúng trong HOP-DONG/KET-QUA
-KẾT QUẢ: Thư mục skill có file SKILL.md viết bằng tiếng Việt. Phần description nêu rõ dùng khi nào và không dùng khi nào
-LƯU Ý: Ghi đủ quy tắc đặt tên file, cách xử lý thời hạn bằng 0, trường hợp để trống dấu chấm, và quy tắc dừng lại hỏi nếu cấu trúc dữ liệu khác mô tả</pre>
+                <pre class="prompt-box-code" id="promptMetaSkill">VIỆC: Thiết kế gói Skill tên [ten-skill] theo kiến trúc chuẩn (SKILL.md + scripts/ + references/ + assets/)
+NGUỒN: [Mô tả file mẫu hoặc quy trình đã chạy đúng 1 lần]
+KẾT QUẢ: Thư mục skill cài vào global skills, file SKILL.md ngắn gọn dưới 150 dòng viết bằng tiếng Việt
+LƯU Ý:
+- Frontmatter có đủ name, description (gồm cả "Dùng khi" và "Không dùng cho") và allowed-tools tối thiểu
+- Có mục Stop Rules: thiếu thông tin nào thì dừng lại hỏi, không tự bịa
+- Phần tính toán/xử lý file lặp lại tách thành Python script trong scripts/, tài liệu dài đưa vào references/
+- Có Checklist tự kiểm (Definition of Done) ở cuối SKILL.md</pre>
               </div>
 
-              <div class="pager-split equal">
-                <div class="rule-callout warn">
-                  <i class="fa-solid fa-key"></i>
-                  <div><strong>Khi Agent xin quyền ghi file:</strong> Vì Global Skills nằm ngoài thư mục đang mở, Agent sẽ hiện hộp hỏi. Kiểm tra đúng đường dẫn có chữ <code>skills</code> &rarr; Chọn <strong>Yes, allow this time</strong> &rarr; <strong>Submit</strong>.</div>
+              <div class="download-bar-ch3">
+                <div>
+                  <strong style="color:#0f172a;font-size:0.96rem;">File mẫu chuẩn kiến trúc: <code>SKILL_mau_chuan.md</code></strong>
+                  <div style="font-size:0.86rem;color:#475569;">Khung <code>SKILL.md</code> chuẩn Frontmatter, Stop Rules, gọi <code>scripts/</code> &amp; <code>references/</code>.</div>
                 </div>
-                <div class="rule-callout ok">
-                  <i class="fa-solid fa-arrows-rotate"></i>
-                  <div><strong>Bổ sung luật mới:</strong> Gõ <em>"Bổ sung vào skill [tên] quy tắc: [luật mới], rồi chạy lại cho thư mục này"</em>. Sau vài lần, Skill sẽ chứa trọn kinh nghiệm của phòng bạn.</div>
+                <a href="assets/ai04_chuong3/SKILL_mau_chuan.md" download="SKILL_mau_chuan.md" class="btn-download-file">
+                  <i class="fa-solid fa-download"></i> Tải khung mẫu
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 6: QUY TRÌNH 5 BƯỚC & CHECKLIST ================= -->
+      <section class="slide-page" data-slide="6" id="slide-6">
+        <div class="slide-content">
+          <div class="section-badge gsap-fade">THỰC HÀNH · QUY TRÌNH 5 BƯỚC</div>
+          <h2 class="slide-title gsap-fade">Quy Trình 5 Bước Thiết Kế, Kiểm Thử &amp; Nâng Cấp Skill</h2>
+
+          <div class="step-pager" data-step-pager>
+            <button type="button" class="step-side-btn step-prev" title="Trang trước"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="step-side-btn step-next" title="Trang tiếp"><i class="fa-solid fa-chevron-right"></i></button>
+
+            <!-- TRANG 1: 5 BƯỚC THIẾT KẾ -->
+            <div class="step-pager-item active">
+              <div class="step-guide-head">
+                <div class="step-num-badge">1</div>
+                <div>
+                  <h4>Đừng Đóng Gói Cái Sai — Hãy Đi Đúng 5 Bước Chuẩn Kỹ Sư AI</h4>
+                  <p>Skill đáng tin cậy không sinh ra sau 1 lần viết, mà qua chu trình thử nghiệm và tinh chỉnh trên dữ liệu thật.</p>
+                </div>
+              </div>
+
+              <div class="pager-split">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="Vòng lặp cải tiến liên tục: Chạy chuẩn -> Đóng gói -> Bổ sung luật mới vào Skill">
+                  <img src="assets/ai04_chuong3/05_package_skill_loop.jpg" alt="Vòng lặp 3 bước đóng gói và nâng cấp Skill">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+
+                <div class="pager-side-col">
+                  <div class="rule-callout info">
+                    <i class="fa-solid fa-1"></i>
+                    <div><strong>Bước 1 — Chạy thủ công 1 lần:</strong> Làm trực tiếp với Agent để tìm hết các lỗi ngầm và ngoại lệ.</div>
+                  </div>
+                  <div class="rule-callout indigo">
+                    <i class="fa-solid fa-2"></i>
+                    <div><strong>Bước 2 — Tách 4 ngăn:</strong> Gom quy trình vào <code>SKILL.md</code>, đẩy tính toán xuống <code>scripts/</code>, mẫu vào <code>assets/</code>.</div>
+                  </div>
+                  <div class="rule-callout warn">
+                    <i class="fa-solid fa-3"></i>
+                    <div><strong>Bước 3 &amp; 4 — Test Trigger &amp; 3 kịch bản:</strong> Thử dữ liệu chuẩn, dữ liệu thiếu (xem có dừng hỏi không) và dữ liệu lỗi.</div>
+                  </div>
+                  <div class="rule-callout ok">
+                    <i class="fa-solid fa-4"></i>
+                    <div><strong>Bước 5 — Vòng lặp nâng cấp:</strong> Thấy lỗi thì sửa thẳng vào Skill, tuyệt đối không sửa tay file kết quả.</div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- TRANG 3: CHECKLIST TỔNG KẾT CHƯƠNG 3 -->
+            <!-- TRANG 2: CHECKLIST TỔNG KẾT -->
             <div class="step-pager-item">
               <div class="step-guide-head">
                 <div class="step-num-badge amber"><i class="fa-solid fa-list-check"></i></div>
                 <div style="flex:1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
                   <div>
-                    <h4>Checklist Hoàn Thành Chương 3</h4>
-                    <p>Rà lại 5 kỹ năng cốt lõi về Skill trước khi bước sang Chương 4: Chuỗi xử lý dữ liệu &amp; báo cáo tự động.</p>
+                    <h4>Checklist Đánh Giá Một Skill Đạt Chuẩn Kiến Trúc</h4>
+                    <p>Tự rà 5 tiêu chí kỹ thuật này mỗi khi bạn thiết kế xong một Agent Skill mới.</p>
                   </div>
                   <span id="checklistProgressBadge" class="badge-yes">0 / 5 đã xong</span>
                 </div>
@@ -1293,23 +1207,23 @@ LƯU Ý: Ghi đủ quy tắc đặt tên file, cách xử lý thời hạn bằn
               <div class="checklist-interactive" id="ch3Checklist" style="flex:1;justify-content:center;">
                 <label class="check-row-item">
                   <input type="checkbox">
-                  <span><strong>1.</strong> Hiểu <strong>Skill</strong> là thư mục chứa cẩm nang quy trình <code>SKILL.md</code> viết bằng tiếng Việt giúp lặp lại kết quả chuẩn.</span>
+                  <span><strong>1.</strong> Hiểu Skill là cơ chế <strong>Instruction Injection (Meta-Tool)</strong> qua 3 Phase: <em>Discovery &rarr; Context Modification &rarr; Execution</em>.</span>
                 </label>
                 <label class="check-row-item">
                   <input type="checkbox">
-                  <span><strong>2.</strong> Biết vai trò của dòng <code>description</code> (2 vế <em>Dùng khi nào / Không dùng cho</em>) và phân biệt Global vs Project Skill.</span>
+                  <span><strong>2.</strong> Viết được <code>description</code> sắc nét cho Phase 1 (Semantic Matching), có cả vế <em>Dùng khi nào</em> và <em>Không dùng cho</em>.</span>
                 </label>
                 <label class="check-row-item">
                   <input type="checkbox">
-                  <span><strong>3.</strong> Nắm vững 4 câu hỏi tư duy thiết kế Skill: <em>Kích hoạt – Luật dừng – Quy trình – Tự kiểm</em>.</span>
+                  <span><strong>3.</strong> Áp dụng đúng <strong>Progressive Disclosure</strong>: <code>SKILL.md</code> gọn nhẹ, tài liệu dài đưa vào <code>references/</code>, mẫu đặt ở <code>assets/</code>.</span>
                 </label>
                 <label class="check-row-item">
                   <input type="checkbox">
-                  <span><strong>4.</strong> Thực hành được cơ chế <em>"Thiếu thì dừng lại hỏi"</em> với <code>van-ban-hanh-chinh</code> / <code>tao-bao-gia</code> và mẹo <code>"để trống, tôi điền sau"</code>.</span>
+                  <span><strong>4.</strong> Tách bạch phần suy luận (LLM) và phần tất định (<code>scripts/</code>) để đảm bảo tính toán chính xác 100%.</span>
                 </label>
                 <label class="check-row-item">
                   <input type="checkbox">
-                  <span><strong>5.</strong> Nắm 3 bước đóng gói quy trình đã chạy đúng thành Skill riêng và biết bổ sung luật mới vào <code>SKILL.md</code>.</span>
+                  <span><strong>5.</strong> Có đủ <strong>Stop Rules</strong> (thiếu thì dừng hỏi), giới hạn <code>allowed-tools</code> và kiểm thử đủ 3 kịch bản trước khi dùng chính thức.</span>
                 </label>
               </div>
             </div>
@@ -1344,6 +1258,6 @@ LƯU Ý: Ghi đủ quy tắc đặt tên file, cách xử lý thời hạn bằn
     </div>
   </div>
 
-  <script src="ai04-chuong3.js?v=20261212_1733"></script>
+  <script src="ai04-chuong3.js?v=20261212_1920"></script>
 </body>
 </html>

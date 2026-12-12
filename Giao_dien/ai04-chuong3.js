@@ -1,5 +1,5 @@
 /**
- * GIÁO TRÌNH AI-04 · CHƯƠNG 3: SKILL LÀ GÌ? — CÔNG CỤ RIÊNG CHO AI AGENT
+ * GIÁO TRÌNH AI-04 · CHƯƠNG 3: KIẾN TRÚC & TƯ DUY THIẾT KẾ AGENT SKILL CHUẨN
  * Điều hướng 6 slide, Carousel < > cố định chiều cao, Lightbox, Copy 1-chạm, Checklist & Kịch bản Giảng viên
  */
 
@@ -125,52 +125,51 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   const speakerNotesData = {
     1: `
-      <h4>Slide 1: Mở Đầu Chương 3 (5 phút)</h4>
-      <p class="tele-lead"><strong>Mục tiêu:</strong> Chốt bài toán nối tiếp từ Chương 2: quy chuẩn đã có, nhưng làm sao không phải gõ lại mỗi lần mở chat mới?</p>
+      <h4>Slide 1: Mở Đầu — Kiến Trúc Meta-Tool (5 phút)</h4>
+      <p class="tele-lead"><strong>Mục tiêu:</strong> Định vị lại tư duy: Skill không phải mẹo vặt hay code chạy ngầm, mà là kiến trúc bơm ngữ cảnh (Meta-Tool).</p>
       <div class="tele-checklist">
-        <div><strong>1. Dẫn nhập:</strong> Nhắc lại cảm giác tháng sau làm lại báo cáo/hợp đồng phải gõ lại 6–8 dòng quy tắc.</div>
-        <div><strong>2. Lộ trình 4 bước:</strong> Hiểu Skill là gì &rarr; Giải phẫu <code>SKILL.md</code> &rarr; Tư duy thiết kế Skill &rarr; Thực hành &amp; Đóng gói quy trình riêng.</div>
+        <div><strong>1. Phóng to sơ đồ tổng thể:</strong> Cho học viên nhìn bức tranh lớn của Agent Skill trước khi đi vào chi tiết.</div>
+        <div><strong>2. Lộ trình 5 phần:</strong> Bản chất Skill &rarr; Kiến trúc 3 Phase &rarr; Tách lớp 4 ngăn &rarr; Viết Trigger/Luật &rarr; Quy trình 5 bước kiểm thử.</div>
       </div>
     `,
     2: `
-      <h4>Slide 2: Skill Là Gì? (15 phút)</h4>
-      <p class="tele-lead"><strong>Mục tiêu:</strong> Học viên nắm công thức cốt lõi: <em>Não bộ (Brain) + Kỹ năng (Skills) = Hành động thực tế (Action)</em>.</p>
+      <h4>Slide 2: Bản Chất Skill &amp; Phân Biệt Với Tools (15 phút)</h4>
+      <p class="tele-lead"><strong>Mục tiêu:</strong> Nắm công thức <em>Não bộ + Kỹ năng = Hành động</em> và phân biệt Tool đơn lẻ với Skill.</p>
       <div class="tele-checklist">
-        <div><strong>Trang 1:</strong> Dùng hình minh họa trực quan: AI chat thông thường chỉ có Não bộ nên chỉ nói chuyện; gắn thêm hộp Kỹ năng (Skills/Tools + <code>SKILL.md</code>) thì Agent mới hành động thật trên máy.</div>
-        <div><strong>Trang 2:</strong> So sánh 4 tiêu chí giữa <em>Gõ trực tiếp</em> vs <em>Dùng Skill</em> (gọi 1 câu ngắn, thiếu thì dừng lại hỏi, đồng nhất cho cả phòng).</div>
+        <div><strong>Trang 1:</strong> Giải thích hình ảnh: ChatGPT/LLM chỉ có Não bộ; gắn thêm hộp Kỹ năng mới thành Agent biết hành động.</div>
+        <div><strong>Trang 2:</strong> So sánh Traditional Tools (cái búa, cái cưa) vs Agent Skills (bản vẽ + quy trình phối hợp).</div>
       </div>
     `,
     3: `
-      <h4>Slide 3: Bên Trong Một Skill Có Gì? (15 phút)</h4>
-      <p class="tele-lead"><strong>Mục tiêu:</strong> Hiểu cấu trúc thư mục Skill và vai trò quyết định của <code>description</code>.</p>
+      <h4>Slide 3: Kiến Trúc &amp; Vòng Đời 3 Phase (20 phút)</h4>
+      <p class="tele-lead"><strong>Mục tiêu:</strong> Giải mã sơ đồ <em>Claude's Agent Skills: A Prompt-Based Meta-Tool Architecture</em>.</p>
       <div class="tele-checklist">
-        <div><strong>Trang 1:</strong> Giải thích cây thư mục: <code>SKILL.md</code> (bắt buộc) + <code>templates/</code>, <code>examples/</code>, <code>reference/</code>.</div>
-        <div><strong>Trang 2:</strong> Nhấn mạnh 2 vế của <code>description</code>: <em>"Dùng khi nào"</em> và <em>"Không dùng cho"</em> để tránh Agent chọn nhầm Skill.</div>
-        <div><strong>Trang 3:</strong> Phân biệt Global Skill (cài 1 lần dùng mọi nơi) vs Project Skill (riêng 1 thư mục). Cho học viên tải/copy mẫu <code>SKILL_mau_van_ban.md</code>.</div>
+        <div><strong>Trang 1:</strong> Phóng to sơ đồ và đi lần lượt 3 Phase: <em>Phase 1 Discovery</em> (chỉ đọc description) &rarr; <em>Phase 2 Context Modification</em> (bơm SKILL.md + cấp quyền) &rarr; <em>Phase 3 Execution</em>.</div>
+        <div><strong>Trang 2:</strong> Rút ra 4 hệ quả thiết kế: tại sao <code>description</code> quan trọng nhất, tại sao <code>SKILL.md</code> phải ngắn, và tại sao phải tách <code>scripts/</code>.</div>
       </div>
     `,
     4: `
-      <h4>Slide 4: Tư Duy Thiết Kế Một Skill Chuẩn (15 phút)</h4>
-      <p class="tele-lead"><strong>Mục tiêu:</strong> Học viên tự biết cách phân rã công việc hằng ngày thành 4 mảnh ghép để nhờ Agent viết thành Skill.</p>
+      <h4>Slide 4: Tách Lớp 4 Ngăn &amp; Progressive Disclosure (20 phút)</h4>
+      <p class="tele-lead"><strong>Mục tiêu:</strong> Dạy nguyên tắc tiết kiệm Token và tách biệt Xác suất (LLM) vs Tất định (Script).</p>
       <div class="tele-checklist">
-        <div><strong>Trang 1:</strong> Hướng dẫn 4 câu hỏi vàng: <em>1. Khi nào dùng/không dùng? &rarr; 2. Thiếu gì thì dừng hỏi? &rarr; 3. Trình tự từng bước? &rarr; 4. Đầu ra &amp; tự kiểm?</em></div>
-        <div><strong>Trang 2:</strong> Cho xem ví dụ phác thảo báo cáo bán hàng tháng và copy Prompt mẫu để biến tư duy thành file <code>SKILL.md</code>.</div>
+        <div><strong>Trang 1:</strong> Giải thích 4 ngăn: <code>SKILL.md</code> (gọn &lt; 200 dòng), <code>scripts/</code> (tính toán chính xác), <code>references/</code> (đọc khi cần), <code>assets/</code> (truyền path, tốn 0 Token).</div>
+        <div><strong>Trang 2:</strong> Bảng phân định việc gì giao LLM, việc gì đẩy xuống <code>scripts/</code>.</div>
       </div>
     `,
     5: `
-      <h4>Slide 5: Thực Hành Cơ Chế "Dừng Lại Hỏi" (20 phút)</h4>
-      <p class="tele-lead"><strong>Mục tiêu:</strong> Trải nghiệm sự khác biệt khi có Skill: Agent không tự bịa số liệu/thể thức mà dừng lại hỏi.</p>
+      <h4>Slide 5: Nghệ Thuật Viết <code>SKILL.md</code> Chuẩn (20 phút)</h4>
+      <p class="tele-lead"><strong>Mục tiêu:</strong> Nắm 4 thành phần bắt buộc, tránh 4 Anti-Patterns và dùng Prompt mẫu thiết kế Skill.</p>
       <div class="tele-checklist">
-        <div><strong>Trang 1:</strong> Chiếu ảnh so sánh: Không Skill (tự bịa số công văn, STK) vs Có Skill (bật hộp hỏi tương tác).</div>
-        <div><strong>Trang 2:</strong> Cho học viên copy Prompt mẫu thực hành <code>van-ban-hanh-chinh</code> và lưu ý mẹo trả lời <code>"để trống, tôi điền sau"</code>.</div>
+        <div><strong>Trang 1:</strong> Nhấn mạnh công thức viết <code>description</code> (Trigger + Anti-Trigger) và Stop Rules.</div>
+        <div><strong>Trang 2:</strong> Cho học viên copy Prompt thiết kế chuẩn kiến trúc và tải file <code>SKILL_mau_chuan.md</code>.</div>
       </div>
     `,
     6: `
-      <h4>Slide 6: Tự Đóng Gói Quy Trình Thành Skill (20 phút)</h4>
-      <p class="tele-lead"><strong>Mục tiêu:</strong> Biết khi nào nên/chưa nên làm Skill và nắm quy trình 3 bước đóng gói + nâng cấp.</p>
+      <h4>Slide 6: Quy Trình 5 Bước &amp; Checklist Kiến Trúc (15 phút)</h4>
+      <p class="tele-lead"><strong>Mục tiêu:</strong> Biết cách chạy thử, test 3 kịch bản và cải tiến Skill liên tục.</p>
       <div class="tele-checklist">
-        <div><strong>Trang 1:</strong> Cảnh báo quan trọng: <em>Đừng đóng gói cái sai</em> — phải chạy đúng ít nhất 1 lần rồi mới đóng gói.</div>
-        <div><strong>Trang 2:</strong> Hướng dẫn quy trình 3 bước, Prompt đóng gói mẫu, cách duyệt quyền ghi vào Global Skills và rà Checklist tổng kết Chương 3.</div>
+        <div><strong>Trang 1:</strong> Nhắc nguyên tắc: chạy tay đúng 1 lần trước khi đóng gói, test đủ 3 kịch bản (chuẩn / thiếu / bẩn).</div>
+        <div><strong>Trang 2:</strong> Rà lại Checklist 5 tiêu chí kiến trúc Skill chuẩn.</div>
       </div>
     `
   };
