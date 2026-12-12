@@ -101,10 +101,10 @@ body.light-theme {
    TOP NAVIGATION BAR
    ========================================================================== */
 .top-nav {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 100;
-  height: 70px;
+  min-height: 68px;
+  height: auto;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -113,13 +113,23 @@ body.light-theme {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 2rem;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 10px 1.75rem;
 }
 
 .nav-left {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nav-center,
+.nav-right {
+  flex-shrink: 0;
 }
 
 .brand-badge {
@@ -130,6 +140,8 @@ body.light-theme {
   border: 1px solid #bfdbfe;
   padding: 5px 12px;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .pulsing-dot {
@@ -196,7 +208,8 @@ body.light-theme {
 .session-info {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .session-tag {
@@ -208,6 +221,7 @@ body.light-theme {
   font-weight: 800;
   color: var(--accent-indigo);
   font-family: var(--font-mono);
+  white-space: nowrap;
 }
 
 .session-title {
@@ -3005,7 +3019,7 @@ body.light-theme {
     padding: 1.2rem;
   }
   .top-nav {
-    padding: 0 1rem;
+    padding: 10px 1rem;
   }
   .session-title {
     display: none;

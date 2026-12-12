@@ -21,16 +21,38 @@
   <link rel="stylesheet" href="style.css?v=20261212_1920">
 
   <style>
-    /* Critical CSS for Session Switcher */
+    /* Relative Top Nav & Responsive Session Switcher */
+    .top-nav {
+      position: relative !important;
+      height: auto !important;
+      min-height: 68px !important;
+      padding: 10px 1.75rem !important;
+      flex-wrap: wrap !important;
+      gap: 10px 16px !important;
+    }
+    .nav-left {
+      display: flex !important;
+      align-items: center !important;
+      flex-wrap: wrap !important;
+      gap: 10px 14px !important;
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+    }
+    .nav-center, .nav-right {
+      flex-shrink: 0 !important;
+    }
+    .brand-badge, .session-tag, .action-btn {
+      white-space: nowrap !important;
+    }
     .session-switcher {
       display: inline-flex !important;
       align-items: center !important;
       gap: 4px !important;
       background: #f1f5f9 !important;
       border: 1px solid #e2e8f0 !important;
-      padding: 3px !important;
-      border-radius: 999px !important;
-      margin-left: 12px !important;
+      padding: 4px !important;
+      border-radius: 14px !important;
+      margin-left: 0 !important;
       vertical-align: middle !important;
       flex-wrap: wrap;
     }
