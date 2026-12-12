@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giáo Trình AI-04 · Chương 3: Skill Là Gì? Công Cụ Riêng Cho AI Agent</title>
+  <meta name="description" content="Chương 3 (AI-04): Hiểu Skill là gì, cấu trúc thư mục Skill & SKILL.md, bộ 7 Skill văn phòng, cơ chế dừng lại hỏi và tự đóng gói quy trình thành Skill.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- GSAP 3 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=20261212_1733">
+
+  <style>
+    /* Critical CSS for Session Switcher */
+    .session-switcher {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 4px !important;
+      background: #f1f5f9 !important;
+      border: 1px solid #e2e8f0 !important;
+      padding: 3px !important;
+      border-radius: 999px !important;
+      margin-left: 12px !important;
+      vertical-align: middle !important;
+      flex-wrap: wrap;
+    }
+    .session-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      padding: 5px 11px !important;
+      border-radius: 999px !important;
+      font-size: 0.76rem !important;
+      font-weight: 700 !important;
+      color: #64748b !important;
+      text-decoration: none !important;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      line-height: 1.2 !important;
+      white-space: nowrap !important;
+    }
+    .session-btn:hover {
+      color: #4f46e5 !important;
+      background: rgba(255, 255, 255, 0.75) !important;
+    }
+    .session-btn.active {
+      background: #ffffff !important;
+      color: #4f46e5 !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    }
+    .session-btn .dot-indicator {
+      width: 6px !important;
+      height: 6px !important;
+      border-radius: 50% !important;
+      background: #94a3b8 !important;
+      display: inline-block !important;
+    }
+    .session-btn.active .dot-indicator {
+      background: #4f46e5 !important;
+    }
+
+    /* =======================================================
+       TYPOGRAPHY & LAYOUT (CLASSROOM READABLE)
+       ======================================================= */
+    .section-badge {
+      font-size: 0.86rem !important;
+      padding: 5px 14px !important;
+    }
+    .slide-title { font-size: 2.35rem !important; }
+    .slide-desc { font-size: 1.18rem !important; }
+    .hero-title { font-size: 3.05rem !important; }
+    .hero-subtitle { font-size: 1.28rem !important; }
+    .drawer-body {
+      font-size: 1rem !important;
+      line-height: 1.65 !important;
+    }
+    .ai04-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #eef2ff 0%, #ecfdf5 100%);
+      border: 1px solid #c7d2fe;
+      color: #3730a3;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    /* Fixed-height Step Pager with Side < > Arrows */
+    .step-pager {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 22px 74px 16px;
+      height: 555px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    @media (max-width: 900px) {
+      .step-pager {
+        padding: 16px 52px 14px;
+        height: auto;
+        min-height: 480px;
+      }
+    }
+    .step-side-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      transition: all 0.18s ease;
+      z-index: 5;
+    }
+    .step-side-btn.step-prev { left: 14px; }
+    .step-side-btn.step-next { right: 14px; }
+    .step-side-btn:hover:not(:disabled) {
+      background: #4f46e5;
+      border-color: #4f46e5;
+      color: #ffffff;
+      transform: translateY(-50%) scale(1.06);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+    }
+    .step-side-btn:disabled {
+      opacity: 0.28;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .step-pager-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-shrink: 0;
+    }
+    .step-pager-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: #cbd5e1;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+    .step-pager-dot.active {
+      width: 28px;
+      background: #4f46e5;
+    }
+    .step-pager-item {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      min-height: 0;
+    }
+    .step-pager-item.active {
+      display: flex;
+      animation: fadeTabIn 0.22s ease;
+    }
+    @keyframes fadeTabIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .step-pager-item .step-guide-head,
+    .step-pager-item .rule-callout {
+      flex-shrink: 0;
+    }
+
+    /* Step Guide Head */
+    .step-guide-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .step-num-badge {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25);
+    }
+    .step-num-badge.emerald {
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 3px 8px rgba(5, 150, 105, 0.25);
+    }
+    .step-num-badge.amber {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      box-shadow: 0 3px 8px rgba(217, 119, 6, 0.25);
+    }
+    .step-num-badge.rose {
+      background: linear-gradient(135deg, #e11d48, #f43f5e);
+      box-shadow: 0 3px 8px rgba(225, 29, 72, 0.25);
+    }
+    .step-guide-head h4 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0 0 3px 0;
+    }
+    .step-guide-head p {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.48;
+    }
+
+    /* Zoomable Screenshot / Visual Frame */
+    .shot-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .shot-frame.hero-wide {
+      min-height: 240px;
+      border: none;
+      padding: 4px;
+    }
+    .shot-frame.hero-wide img {
+      max-height: 365px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    .shot-frame.step-wide {
+      flex: 1;
+      min-height: 0;
+      height: 100%;
+      width: 100%;
+      padding: 8px;
+    }
+    .shot-frame.step-wide img {
+      max-height: 100%;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      transition: transform 0.25s ease;
+    }
+    .shot-frame:hover img { transform: scale(1.015); }
+    .shot-zoom-pill {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+    .shot-frame:hover .shot-zoom-pill { opacity: 1; }
+
+    /* Split layout inside pager */
+    .pager-split {
+      display: grid;
+      grid-template-columns: 1.42fr 1fr;
+      grid-template-rows: minmax(0, 1fr);
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+    .pager-split.equal {
+      grid-template-columns: 1fr 1fr;
+    }
+    .pager-side-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      min-height: 0;
+    }
+    @media (max-width: 920px) {
+      .pager-split, .pager-split.equal {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+    }
+
+    /* Callouts & Cards */
+    .rule-callout {
+      border-radius: 11px;
+      padding: 12px 15px;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #1e293b;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .rule-callout strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .rule-callout.warn > i { color: #d97706; }
+    .rule-callout.info > i { color: #2563eb; }
+    .rule-callout.ok > i { color: #059669; }
+    .rule-callout.danger > i { color: #e11d48; }
+    .rule-callout.indigo > i { color: #4f46e5; }
+
+    /* Grid Cards inside Pager */
+    .grid-2x2-pager {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      flex: 1;
+      min-height: 0;
+    }
+    @media (max-width: 820px) {
+      .grid-2x2-pager { grid-template-columns: 1fr; }
+    }
+    .mini-feature-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .mini-feature-card h5 {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-feature-card p {
+      font-size: 0.96rem;
+      color: #475569;
+      margin: 0;
+      line-height: 1.48;
+    }
+
+    /* Clean Tables inside Pager */
+    .skill-table-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #ffffff;
+    }
+    .skill-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .skill-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 800;
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid #cbd5e1;
+      position: sticky;
+      top: 0;
+    }
+    .skill-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #1e293b;
+      line-height: 1.45;
+      vertical-align: top;
+    }
+    .skill-table tr:last-child td { border-bottom: none; }
+    .skill-table code {
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* Slide 1: 5 clickable roadmap cards */
+    .roadmap-jump-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 1rem;
+    }
+    @media (max-width: 1024px) { .roadmap-jump-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 600px) { .roadmap-jump-grid { grid-template-columns: repeat(2, 1fr); } }
+    .roadmap-jump-card {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 13px 10px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .roadmap-jump-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #6366f1;
+    }
+    .roadmap-jump-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: #eef2ff;
+      color: #4f46e5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+    .roadmap-jump-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+    .roadmap-jump-sub {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    /* Prompt Copy Box & Download Bar */
+    .prompt-box-pro {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      border: 1px solid #1e293b;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .prompt-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: #1e293b;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+    .btn-copy-oneclick {
+      background: #4f46e5;
+      color: #ffffff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-family: var(--font-main);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-copy-oneclick:hover {
+      background: #4338ca;
+      transform: translateY(-1px);
+    }
+    .prompt-box-code {
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      margin: 0;
+      color: #f8fafc;
+      overflow-y: auto;
+    }
+    .download-bar-ch3 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #eef2ff 0%, #ecfdf5 100%);
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 12px 16px;
+      flex-shrink: 0;
+    }
+    .btn-download-file {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #059669;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.94rem;
+      padding: 9px 16px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+      transition: all 0.2s ease;
+    }
+    .btn-download-file:hover {
+      background: #047857;
+      transform: translateY(-1px);
+    }
+
+    /* Checklist */
+    .checklist-interactive {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .check-row-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.98rem;
+      color: #1e293b;
+    }
+    .check-row-item:hover { border-color: #6366f1; background: #eef2ff; }
+    .check-row-item.checked { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .check-row-item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: #059669;
+      cursor: pointer;
+    }
+    .badge-yes {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #dcfce7; color: #166534; font-weight: 800;
+      padding: 4px 12px; border-radius: 999px; font-size: 0.88rem;
+    }
+    .badge-no {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #ffe4e6; color: #be123c; font-weight: 800;
+      padding: 4px 12px; border-radius: 999px; font-size: 0.88rem;
+    }
+
+    /* Lightbox Modal */
+    .image-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .image-lightbox.active { display: flex; opacity: 1; }
+    .lightbox-content {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .lightbox-caption {
+      margin-top: 12px;
+      color: #f8fafc;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      text-align: center;
+    }
+    .lightbox-close-btn {
+      position: absolute;
+      top: -44px;
+      right: 0;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: background 0.2s ease;
+    }
+    .lightbox-close-btn:hover { background: rgba(239, 68, 68, 0.9); }
+  </style>
+</head>
+<body class="light-theme">
+  <div class="mesh-bg-container" aria-hidden="true">
+    <div class="mesh-orb orb-1"></div>
+    <div class="mesh-orb orb-2"></div>
+    <div class="mesh-orb orb-3"></div>
+    <div class="mesh-grid-pattern"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- TOP NAVIGATION BAR -->
+    <header class="top-nav">
+      <div class="nav-left">
+        <div class="brand-badge">
+          <span class="pulsing-dot"></span>
+          <span class="brand-text">AI &amp; AGENT WORKSHOP</span>
+        </div>
+
+        <div class="session-switcher">
+          <a href="index.html" class="session-btn" title="Buổi 1: Giải Mã Mô Hình Hoạt Động Của AI">
+            <span class="dot-indicator"></span> Buổi 1
+          </a>
+          <a href="buoi2.html" class="session-btn" title="Buổi 2: Tư Duy Quản Lý & Khởi Tạo Văn Bản">
+            <span class="dot-indicator"></span> Buổi 2
+          </a>
+          <a href="buoi3.html" class="session-btn" title="Buổi 3: Google NotebookLM & Xử Lý Đa Phương Tiện">
+            <span class="dot-indicator"></span> Buổi 3
+          </a>
+          <a href="buoi4.html" class="session-btn" title="Buổi 4: Tự Động Hóa Google Sheets Với Google Cloud API & Biểu Đồ 3D">
+            <span class="dot-indicator"></span> Buổi 4
+          </a>
+          <a href="dashboard.html" class="session-btn" title="Dashboard Thu Chi Doanh Nghiệp (FinTech)">
+            <span class="dot-indicator"></span> ⚡ Dashboard
+          </a>
+          <a href="ai04-chuong1.html" class="session-btn" title="Giáo trình AI-04 · Chương 1: Làm Quen Với AI Agent">
+            <span class="dot-indicator"></span> 📘 AI-04 Ch.1
+          </a>
+          <a href="ai04-chuong2.html" class="session-btn" title="Giáo trình AI-04 · Chương 2: Thiết Lập & Điều Khiển Agent">
+            <span class="dot-indicator"></span> 📙 AI-04 Ch.2
+          </a>
+          <a href="ai04-chuong3.html" class="session-btn active" title="Đang ở Giáo trình AI-04 · Chương 3: Skill Là Gì?">
+            <span class="dot-indicator"></span> 🧩 AI-04 Ch.3
+          </a>
+        </div>
+
+        <div class="session-info">
+          <span class="session-tag" style="background:#eef2ff;color:#4f46e5;border-color:#c7d2fe;">AI-04 · CHƯƠNG 3</span>
+          <span class="session-title">Skill Là Gì? Đóng Gói Quy Trình Thành Công Cụ Riêng Cho Agent</span>
+        </div>
+      </div>
+
+      <div class="nav-center">
+        <div class="slide-indicator">
+          <button id="prevBtn" class="nav-btn" title="Slide trước (Phím ←)"><i class="fa-solid fa-chevron-left"></i></button>
+          <div class="slide-pills" id="slidePillsContainer"></div>
+          <button id="nextBtn" class="nav-btn" title="Slide tiếp (Phím →)"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <button id="speakerNotesToggle" class="action-btn" title="Bật/Tắt Kịch bản Giảng viên (Phím S)">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>Kịch bản Giảng viên</span>
+        </button>
+        <button id="fullscreenToggle" class="action-btn icon-only" title="Toàn màn hình (Phím F)">
+          <i class="fa-solid fa-expand"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN SLIDE STAGE -->
+    <main class="presentation-stage" id="presentationStage">
+
+      <!-- ================= SLIDE 1: MỞ ĐẦU CHƯƠNG 3 ================= -->
+      <section class="slide-page active" data-slide="1" id="slide-1">
+        <div class="slide-content hero-slide">
+          <div class="hero-header gsap-fade" style="margin-bottom:0.85rem;">
+            <div class="ai04-pill">
+              <i class="fa-solid fa-puzzle-piece"></i> CHƯƠNG 3 · SKILL — CÔNG CỤ RIÊNG CHO AI AGENT
+            </div>
+            <h1 class="hero-title" style="margin-bottom:8px;">
+              Skill Là Gì? <span class="text-gradient">Đóng Gói Để Dùng Mãi Mãi</span>
+            </h1>
+            <p class="hero-subtitle" style="margin-bottom:0;">
+              Chấm dứt cảnh mỗi lần mở chat mới lại phải gõ lại quy tắc — biến kinh nghiệm làm việc thành cẩm nang riêng cho Agent.
+            </p>
+          </div>
+
+          <div class="glass-card gsap-fade" style="padding:10px;">
+            <div class="shot-frame hero-wide zoomable-shot" data-caption="Lộ trình Chương 3: Hiểu Skill là gì -> Giải phẫu SKILL.md -> Bộ 7 Skill văn phòng -> Tự đóng gói Skill">
+              <img src="assets/ai04_chuong3/01_ch3_roadmap.jpg" alt="Lộ trình 4 phần Chương 3">
+              <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+            </div>
+          </div>
+
+          <div class="roadmap-jump-grid gsap-stagger">
+            <button type="button" class="roadmap-jump-card" data-go-slide="2">
+              <div class="roadmap-jump-icon"><i class="fa-solid fa-book-open"></i></div>
+              <div class="roadmap-jump-title">Skill là gì?</div>
+              <div class="roadmap-jump-sub">Slide 2</div>
+            </button>
+
+            <button type="button" class="roadmap-jump-card" data-go-slide="3">
+              <div class="roadmap-jump-icon" style="background:#eff6ff;color:#2563eb;"><i class="fa-solid fa-folder-open"></i></div>
+              <div class="roadmap-jump-title">Bên trong Skill</div>
+              <div class="roadmap-jump-sub">Slide 3</div>
+            </button>
+
+            <button type="button" class="roadmap-jump-card" data-go-slide="4">
+              <div class="roadmap-jump-icon" style="background:#ecfdf5;color:#059669;"><i class="fa-solid fa-toolbox"></i></div>
+              <div class="roadmap-jump-title">Bộ 7 Skill văn phòng</div>
+              <div class="roadmap-jump-sub">Slide 4</div>
+            </button>
+
+            <button type="button" class="roadmap-jump-card" data-go-slide="5">
+              <div class="roadmap-jump-icon" style="background:#fef3c7;color:#d97706;"><i class="fa-solid fa-circle-question"></i></div>
+              <div class="roadmap-jump-title">Thiếu là dừng hỏi</div>
+              <div class="roadmap-jump-sub">Slide 5</div>
+            </button>
+
+            <button type="button" class="roadmap-jump-card" data-go-slide="6">
+              <div class="roadmap-jump-icon" style="background:#fff1f2;color:#e11d48;"><i class="fa-solid fa-box-archive"></i></div>
+              <div class="roadmap-jump-title">Tự đóng gói Skill</div>
+              <div class="roadmap-jump-sub">Slide 6</div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 2: SKILL LÀ GÌ? ================= -->
+      <section class="slide-page" data-slide="2" id="slide-2">
+        <div class="slide-content">
+          <div class="section-badge gsap-fade">BÀI 12 · KHÁI NIỆM CỐT LÕI</div>
+          <h2 class="slide-title gsap-fade">Skill Là Gì? Cẩm Nang Quy Trình Cho Agent</h2>
+
+          <div class="step-pager" data-step-pager>
+            <button type="button" class="step-side-btn step-prev" title="Trang trước"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="step-side-btn step-next" title="Trang tiếp"><i class="fa-solid fa-chevron-right"></i></button>
+
+            <!-- TRANG 1: ĐỊNH NGHĨA & HÌNH MINH HỌA -->
+            <div class="step-pager-item active">
+              <div class="step-guide-head">
+                <div class="step-num-badge">1</div>
+                <div>
+                  <h4>Skill = Cuốn "Cẩm Nang Quy Trình (SOP)" Viết Bằng Tiếng Việt</h4>
+                  <p>Mỗi Skill chỉ là <strong>một thư mục</strong>, bên trong có file hướng dẫn tên <code>SKILL.md</code> để Agent đọc lại mỗi khi làm việc lặp lại.</p>
+                </div>
+              </div>
+
+              <div class="pager-split">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="So sánh: Chưa có Skill (gõ lại mỗi tháng) vs Có Skill (viết 1 lần, dùng mãi mãi)">
+                  <img src="assets/ai04_chuong3/02_what_is_skill.jpg" alt="So sánh chưa có Skill và có Skill">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+
+                <div class="pager-side-col">
+                  <div class="rule-callout danger">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <div><strong>Nỗi đau ở Chương 2:</strong> Cách làm đúng mới nằm trong đầu bạn và 1 cuộc trò chuyện cũ. Sang tháng sau mở chat mới <code>+</code> là lại phải gõ lại từ đầu.</div>
+                  </div>
+                  <div class="rule-callout ok">
+                    <i class="fa-solid fa-book"></i>
+                    <div><strong>Giống nhân viên mới đọc cẩm nang:</strong> File <code>SKILL.md</code> ghi sẵn việc này làm khi nào, thiếu gì thì hỏi gì, làm theo bước nào và kiểm gì trước khi giao.</div>
+                  </div>
+                  <div class="rule-callout indigo">
+                    <i class="fa-solid fa-users"></i>
+                    <div><strong>Đồng bộ cả phòng ban:</strong> Cài chung 1 bộ Skill thì mọi người trong phòng làm ra kết quả giống hệt nhau.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TRANG 2: BẢNG SO SÁNH -->
+            <div class="step-pager-item">
+              <div class="step-guide-head">
+                <div class="step-num-badge emerald">2</div>
+                <div>
+                  <h4>Cùng Một Việc Lặp Lại 3 Tháng: Gõ Trực Tiếp vs Dùng Skill</h4>
+                  <p>Sự khác biệt rõ rệt về tốc độ, độ an toàn và tính nhất quán khi bạn đóng gói quy tắc vào Skill.</p>
+                </div>
+              </div>
+
+              <div class="skill-table-wrap">
+                <table class="skill-table">
+                  <thead>
+                    <tr>
+                      <th style="width:24%;">Tiêu chí</th>
+                      <th style="width:38%;">Gõ yêu cầu trực tiếp mỗi lần</th>
+                      <th style="width:38%;">Dùng Skill (<code>SKILL.md</code>)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Lần sau làm lại</strong></td>
+                      <td>Phải gõ lại 6–10 dòng quy tắc và câu trả lời từ đầu.</td>
+                      <td>Chỉ cần gõ <strong>1 câu ngắn</strong> gọi tên Skill hoặc mô tả việc.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Khi thiếu thông tin</strong></td>
+                      <td>Agent hay tự đoán, tự điền bừa số công văn hoặc STK.</td>
+                      <td>Agent <strong>dừng lại hỏi</strong> đúng danh sách thông tin còn thiếu.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Kết quả giữa các lần</strong></td>
+                      <td>Mỗi lần trình bày một kiểu, dễ sót quy tắc nhỏ.</td>
+                      <td>Theo <strong>cùng 1 bộ quy chuẩn</strong>, đúng thể thức mọi lần.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Đồng nghiệp dùng chung</strong></td>
+                      <td>Phải copy-paste tin nhắn dài gửi qua Zalo/email.</td>
+                      <td>Chép cùng 1 thư mục Skill cài vào máy là chạy giống nhau.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="rule-callout info">
+                <i class="fa-solid fa-lightbulb"></i>
+                <div><strong>Ghi nhớ nhanh:</strong> Yêu cầu trực tiếp (Prompt) dùng cho việc làm 1 lần. <strong>Skill</strong> dùng cho những quy trình bạn làm đi làm lại hằng tuần, hằng tháng.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 3: BÊN TRONG MỘT SKILL CÓ GÌ? ================= -->
+      <section class="slide-page" data-slide="3" id="slide-3">
+        <div class="slide-content">
+          <div class="section-badge gsap-fade">BÀI 16 · CẤU TRÚC BÊN TRONG</div>
+          <h2 class="slide-title gsap-fade">Giải Phẫu Thư Mục Skill &amp; File <code>SKILL.md</code></h2>
+
+          <div class="step-pager" data-step-pager>
+            <button type="button" class="step-side-btn step-prev" title="Trang trước"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="step-side-btn step-next" title="Trang tiếp"><i class="fa-solid fa-chevron-right"></i></button>
+
+            <!-- TRANG 1: CẤU TRÚC THƯ MỤC -->
+            <div class="step-pager-item active">
+              <div class="step-guide-head">
+                <div class="step-num-badge">1</div>
+                <div>
+                  <h4>Skill Không Phải Code Phức Tạp — Chỉ Là Thư Mục File Văn Bản</h4>
+                  <p>Ai trong phòng cũng có thể mở file <code>SKILL.md</code> lên đọc bằng tiếng Việt và góp ý chỉnh sửa quy trình.</p>
+                </div>
+              </div>
+
+              <div class="pager-split">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="Cấu trúc thư mục Skill và 2 phần chính bên trong file SKILL.md">
+                  <img src="assets/ai04_chuong3/03_skill_anatomy.jpg" alt="Cấu trúc thư mục Skill và SKILL.md">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+
+                <div class="pager-side-col">
+                  <div class="rule-callout ok">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <div><strong><code>SKILL.md</code> (Bắt buộc):</strong> Chứa toàn bộ luật chơi, quy tắc dừng khi thiếu dữ liệu và các bước thực hiện.</div>
+                  </div>
+                  <div class="rule-callout info">
+                    <i class="fa-solid fa-folder"></i>
+                    <div><strong><code>templates/</code> &amp; <code>examples/</code>:</strong> Chứa file Word/Excel mẫu của công ty và file kết quả chuẩn để Agent đối chiếu.</div>
+                  </div>
+                  <div class="rule-callout indigo">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <div><strong><code>reference/</code>:</strong> Tài liệu tra cứu đi kèm (ví dụ: tóm tắt Nghị định 30/2020/NĐ-CP, biểu thuế TNCN).</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TRANG 2: 2 PHẦN CỦA SKILL.MD -->
+            <div class="step-pager-item">
+              <div class="step-guide-head">
+                <div class="step-num-badge emerald">2</div>
+                <div>
+                  <h4>Hai Phần Quan Trọng Bên Trong File <code>SKILL.md</code></h4>
+                  <p>Hiểu rõ dòng <code>description</code> để biết vì sao Agent chọn đúng (hoặc nhầm) Skill khi bạn giao việc.</p>
+                </div>
+              </div>
+
+              <div class="grid-2x2-pager">
+                <div class="mini-feature-card">
+                  <h5><i class="fa-solid fa-tag" style="color:#4f46e5;"></i> 1. Phần đầu: <code>name</code> &amp; <code>description</code></h5>
+                  <p>Agent đọc <code>description</code> của mọi Skill trước khi làm. Việc bạn giao khớp mô tả nào thì Agent mới mở Skill đó ra đọc tiếp.</p>
+                </div>
+                <div class="mini-feature-card">
+                  <h5><i class="fa-solid fa-filter" style="color:#e11d48;"></i> 2. Hai vế của <code>description</code></h5>
+                  <p>Luôn ghi rõ: <strong>"Dùng skill này khi..."</strong> (nhận đúng việc) và <strong>"Không dùng cho..."</strong> (ngăn lấy nhầm Skill công văn đi làm báo giá).</p>
+                </div>
+                <div class="mini-feature-card">
+                  <h5><i class="fa-solid fa-hand" style="color:#d97706;"></i> 3. Phần thân: Luật dừng &amp; Input</h5>
+                  <p>Quy định rõ danh sách thông tin bắt buộc. Thiếu mục nào thì <strong>chỉ hỏi, tuyệt đối chưa tạo file</strong>.</p>
+                </div>
+                <div class="mini-feature-card">
+                  <h5><i class="fa-solid fa-list-check" style="color:#059669;"></i> 4. Workflow chuẩn &amp; Checklist</h5>
+                  <p>Các bước làm theo thứ tự (Hỏi trước &rarr; Tạo file &rarr; Tự rà lỗi định dạng, phông chữ, số liệu trước khi báo xong).</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- TRANG 3: GLOBAL VS PROJECT SKILL & TẢI MẪU -->
+            <div class="step-pager-item">
+              <div class="step-guide-head">
+                <div class="step-num-badge amber">3</div>
+                <div>
+                  <h4>Cài Ở Đâu? Phân Biệt Global Skill vs Project Skill + Mẫu Thực Tế</h4>
+                  <p>Nên cài các Skill dùng chung vào <strong>Global Skills</strong> để mở bất kỳ thư mục nào sau này cũng gọi được ngay.</p>
+                </div>
+              </div>
+
+              <div class="pager-split equal">
+                <div class="pager-side-col">
+                  <div class="rule-callout indigo">
+                    <i class="fa-solid fa-globe"></i>
+                    <div><strong>Global Skill:</strong> Cài 1 lần ở thư mục chung của máy (<code>.gemini/config/skills/</code>). Mở dự án nào cũng dùng được (công văn, báo giá, báo cáo...).</div>
+                  </div>
+                  <div class="rule-callout info">
+                    <i class="fa-solid fa-folder-closed"></i>
+                    <div><strong>Project Skill:</strong> Đặt ngay trong thư mục dự án hiện tại. Chỉ áp dụng cho đúng bộ dữ liệu đặc thù của thư mục đó.</div>
+                  </div>
+                </div>
+
+                <div class="pager-side-col">
+                  <div class="prompt-box-pro">
+                    <div class="prompt-box-head">
+                      <span>Mở đọc nhanh 1 Skill trong máy</span>
+                      <button type="button" class="btn-copy-oneclick" data-copy-target="promptReadSkill"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
+                    </div>
+                    <pre class="prompt-box-code" id="promptReadSkill">Mở file SKILL.md của skill van-ban-hanh-chinh trong global skills để tôi đọc.</pre>
+                  </div>
+                  <div class="download-bar-ch3">
+                    <div>
+                      <strong style="color:#0f172a;font-size:0.95rem;">File mẫu <code>SKILL_mau_van_ban.md</code></strong>
+                      <div style="font-size:0.86rem;color:#475569;">Xem cấu trúc chuẩn 1 file Skill viết bằng tiếng Việt.</div>
+                    </div>
+                    <a href="assets/ai04_chuong3/SKILL_mau_van_ban.md" download="SKILL_mau_van_ban.md" class="btn-download-file">
+                      <i class="fa-solid fa-download"></i> Tải mẫu
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 4: BỘ 7 SKILL VĂN PHÒNG & CÁCH GỌI ================= -->
+      <section class="slide-page" data-slide="4" id="slide-4">
+        <div class="slide-content">
+          <div class="section-badge gsap-fade">BÀI 13 · BỘ CÔNG CỤ SẴN CÓ</div>
+          <h2 class="slide-title gsap-fade">Bộ 7 Skill Văn Phòng &amp; Cách Cài / Cách Gọi</h2>
+
+          <div class="step-pager" data-step-pager>
+            <button type="button" class="step-side-btn step-prev" title="Trang trước"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="step-side-btn step-next" title="Trang tiếp"><i class="fa-solid fa-chevron-right"></i></button>
+
+            <!-- TRANG 1: BẢNG 7 SKILL -->
+            <div class="step-pager-item active">
+              <div class="step-guide-head">
+                <div class="step-num-badge">1</div>
+                <div>
+                  <h4>7 Skill Thực Chiến Dành Cho Nhân Sự, Kế Toán, Hành Chính &amp; Kinh Doanh</h4>
+                  <p>Mỗi Skill phụ trách gọn một nhóm nghiệp vụ văn phòng và tự động kiểm tra định dạng trước khi giao file.</p>
+                </div>
+              </div>
+
+              <div class="skill-table-wrap">
+                <table class="skill-table">
+                  <thead>
+                    <tr>
+                      <th style="width:34%;">Bạn cần làm gì?</th>
+                      <th style="width:28%;">Tên Skill</th>
+                      <th style="width:38%;">Kết quả đầu ra</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Công văn, quyết định, thông báo, tờ trình</td>
+                      <td><code>van-ban-hanh-chinh</code></td>
+                      <td>File Word chuẩn thể thức Nghị định 30/2020/NĐ-CP</td>
+                    </tr>
+                    <tr>
+                      <td>Báo giá, bảng giá gửi khách hàng</td>
+                      <td><code>tao-bao-gia</code></td>
+                      <td>File Word &amp; File Excel có sẵn công thức tự tính</td>
+                    </tr>
+                    <tr>
+                      <td>Báo cáo tổng hợp từ bảng số liệu</td>
+                      <td><code>bao-cao-du-lieu</code></td>
+                      <td>File Word/Excel kèm bảng, biểu đồ &amp; nhận xét</td>
+                    </tr>
+                    <tr>
+                      <td>Slide thuyết trình họp giao ban</td>
+                      <td><code>tao-slide</code></td>
+                      <td>File PowerPoint tinh gọn, đúng trọng tâm</td>
+                    </tr>
+                    <tr>
+                      <td>Tính toán Excel nhiều trang tính</td>
+                      <td><code>ho-tro-excel-ke-toan</code></td>
+                      <td>File Excel ghi <strong>công thức sống</strong>, không điền số cứng</td>
+                    </tr>
+                    <tr>
+                      <td>Đổi PDF sang Word hoặc Word sang PDF</td>
+                      <td><code>chuyen-doi-tai-lieu</code></td>
+                      <td>File đã chuyển đổi, xử lý trực tiếp trên máy</td>
+                    </tr>
+                    <tr>
+                      <td>Kiểm tra định dạng Word/Excel trước khi giao</td>
+                      <td><code>format-docs-excel</code></td>
+                      <td>Các Skill khác tự động gọi, bạn không cần gọi tay</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- TRANG 2: CÁCH CÀI & CÁCH GỌI -->
+            <div class="step-pager-item">
+              <div class="step-guide-head">
+                <div class="step-num-badge emerald">2</div>
+                <div>
+                  <h4>Nhờ Agent Cài Bộ Skill &amp; 2 Cách Gọi Skill Chuẩn Xác</h4>
+                  <p>Không cần tự tìm thư mục ẩn trên máy — chỉ cần chép file <code>.zip</code> vào thư mục làm việc và giao Agent cài hộ.</p>
+                </div>
+              </div>
+
+              <div class="pager-split equal">
+                <div class="pager-side-col">
+                  <div class="prompt-box-pro">
+                    <div class="prompt-box-head">
+                      <span>Bước 1: Nhờ Agent giải nén &amp; cài vào Global Skills</span>
+                      <button type="button" class="btn-copy-oneclick" data-copy-target="promptInstallSkill"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
+                    </div>
+                    <pre class="prompt-box-code" id="promptInstallSkill">VIỆC: Cài bộ skill văn phòng vào global skills của Antigravity
+NGUỒN: File zip bộ skill trong thư mục làm việc hiện tại
+KẾT QUẢ: Tất cả skill nằm trong global skills để dự án nào cũng gọi được
+LƯU Ý: Giải nén, tóm tắt mỗi skill làm gì rồi mới cài</pre>
+                  </div>
+
+                  <div class="prompt-box-pro">
+                    <div class="prompt-box-head">
+                      <span>Bước 2: Kiểm tra danh sách Skill đã cài</span>
+                      <button type="button" class="btn-copy-oneclick" data-copy-target="promptListSkill"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
+                    </div>
+                    <pre class="prompt-box-code" id="promptListSkill">Liệt kê các skill đang có trong global skills của Antigravity, mỗi skill một dòng.</pre>
+                  </div>
+                </div>
+
+                <div class="pager-side-col">
+                  <div class="rule-callout ok">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <div><strong>Cách gọi 1 (Chắc chắn nhất):</strong> Ghi thẳng tên Skill vào dòng <code>VIỆC:</code> — ví dụ: <em>"Soạn báo giá..., dùng skill tao-bao-gia"</em>.</div>
+                  </div>
+                  <div class="rule-callout info">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <div><strong>Cách gọi 2 (Để Agent tự chọn):</strong> Không ghi tên Skill, nhưng phải nêu rõ loại văn bản để Agent đối chiếu đúng <code>description</code>.</div>
+                  </div>
+                  <div class="rule-callout warn">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <div><strong>Điểm chung bộ Skill:</strong> Thiếu thông tin là dừng lại hỏi, và luôn tự kiểm định dạng qua <code>format-docs-excel</code> trước khi giao.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 5: CƠ CHẾ DỪNG LẠI HỎI ================= -->
+      <section class="slide-page" data-slide="5" id="slide-5">
+        <div class="slide-content">
+          <div class="section-badge gsap-fade">BÀI 14 &amp; 15 · THỰC HÀNH VẬN HÀNH</div>
+          <h2 class="slide-title gsap-fade">Khi Có Skill: Cơ Chế "Thiếu Thì Dừng Lại Hỏi"</h2>
+
+          <div class="step-pager" data-step-pager>
+            <button type="button" class="step-side-btn step-prev" title="Trang trước"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="step-side-btn step-next" title="Trang tiếp"><i class="fa-solid fa-chevron-right"></i></button>
+
+            <!-- TRANG 1: SO SÁNH LUỒNG HỎI -->
+            <div class="step-pager-item active">
+              <div class="step-guide-head">
+                <div class="step-num-badge">1</div>
+                <div>
+                  <h4>Skill Ngăn Agent "Tự Bịa" Số Văn Bản, Ngày Ký &amp; Số Tài Khoản</h4>
+                  <p>Cùng 1 câu lệnh ngắn: không có Skill thì Agent tự đoán cho xong; có Skill thì Agent dừng lại bật hộp hỏi để bạn xác nhận.</p>
+                </div>
+              </div>
+
+              <div class="pager-split">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="So sánh: Không có Skill (tự bịa thông tin) vs Có Skill (dừng lại hỏi bằng hộp chọn)">
+                  <img src="assets/ai04_chuong3/04_skill_ask_stop.jpg" alt="So sánh cơ chế dừng lại hỏi của Skill">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+
+                <div class="pager-side-col">
+                  <div class="rule-callout indigo">
+                    <i class="fa-solid fa-list-ol"></i>
+                    <div><strong>Cách trả lời hộp hỏi:</strong> Đọc kỹ phương án <em>Recommended</em> (đề xuất). Nếu chưa đúng thực tế công ty, bấm <strong>Other</strong> để tự gõ.</div>
+                  </div>
+                  <div class="rule-callout warn">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <div><strong>Mẹo khi chưa có số liệu ngay:</strong> Gõ rõ <strong><code>"để trống, tôi điền sau"</code></strong> &rarr; Agent sẽ chừa dấu chấm <code>......</code> đúng vị trí đó.</div>
+                  </div>
+                  <div class="rule-callout danger">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <div><strong>Skill lo thể thức, bạn lo nội dung:</strong> Vẫn phải kiểm lại toàn văn (số tiền, người ký, phần ghi chú phụ) trước khi gửi.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TRANG 2: PROMPT MẪU THỰC HÀNH -->
+            <div class="step-pager-item">
+              <div class="step-guide-head">
+                <div class="step-num-badge emerald">2</div>
+                <div>
+                  <h4>Thực Hành Mẫu Với <code>van-ban-hanh-chinh</code> &amp; <code>tao-bao-gia</code></h4>
+                  <p>Dùng cấu trúc 4 nhãn chuẩn (<code>VIỆC – NGUỒN – KẾT QUẢ – LƯU Ý</code>) kèm tên Skill để chạy ra văn bản chuẩn ngay.</p>
+                </div>
+              </div>
+
+              <div class="pager-split equal">
+                <div class="prompt-box-pro">
+                  <div class="prompt-box-head">
+                    <span>Mẫu 1: Soạn thông báo (<code>van-ban-hanh-chinh</code>)</span>
+                    <button type="button" class="btn-copy-oneclick" data-copy-target="promptSkillNotice"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
+                  </div>
+                  <pre class="prompt-box-code" id="promptSkillNotice">VIỆC: Soạn thông báo đổi giờ làm việc, dùng skill van-ban-hanh-chinh
+NGUỒN: Không có file. Công ty Cổ phần Điện Quang, người ký là Giám đốc Ngô Quang Đại
+KẾT QUẢ: File thong-bao-doi-gio.docx trong thư mục con VAN-BAN
+LƯU Ý: Gửi toàn thể nhân viên. Giờ làm buổi chiều đổi từ 13h00-17h00 thành 13h30-17h30, áp dụng từ 01/09/2026. Thông tin nào chưa có thì hỏi tôi, không tự điền</pre>
+                </div>
+
+                <div class="prompt-box-pro">
+                  <div class="prompt-box-head">
+                    <span>Mẫu 2: Tạo báo giá (<code>tao-bao-gia</code>)</span>
+                    <button type="button" class="btn-copy-oneclick" data-copy-target="promptSkillQuote"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
+                  </div>
+                  <pre class="prompt-box-code" id="promptSkillQuote">VIỆC: Soạn báo giá gửi Công ty TNHH Minh Phát, dùng skill tao-bao-gia
+NGUỒN: Không có file. Bên bán là Công ty Cổ phần Điện Quang. Gồm: Đèn LED âm trần 9W (200 bộ, 185.000đ); Công lắp đặt (1 gói, 5.000.000đ)
+KẾT QUẢ: File Word và Excel tên bao-gia-minh-phat trong thư mục VAN-BAN
+LƯU Ý: Thuế GTGT 10%, hiệu lực 30 ngày, tạm ứng 50%. Thông tin nào chưa có thì hỏi tôi, không tự điền</pre>
+                </div>
+              </div>
+
+              <div class="rule-callout ok">
+                <i class="fa-solid fa-circle-check"></i>
+                <div><strong>Kết quả thực tế:</strong> Với Mẫu 2, Agent sẽ tự dừng lại hỏi Số tài khoản ngân hàng, Thời hạn bảo hành và Địa chỉ công ty thay vì tự bịa như khi chưa có Skill.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 6: TỰ ĐÓNG GÓI SKILL & TỔNG KẾT ================= -->
+      <section class="slide-page" data-slide="6" id="slide-6">
+        <div class="slide-content">
+          <div class="section-badge gsap-fade">BÀI 17 · ĐÓNG GÓI &amp; NÂNG CẤP</div>
+          <h2 class="slide-title gsap-fade">Tự Đóng Gói Quy Trình Riêng Thành Skill</h2>
+
+          <div class="step-pager" data-step-pager>
+            <button type="button" class="step-side-btn step-prev" title="Trang trước"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="step-side-btn step-next" title="Trang tiếp"><i class="fa-solid fa-chevron-right"></i></button>
+
+            <!-- TRANG 1: KHI NÀO NÊN / CHƯA NÊN -->
+            <div class="step-pager-item active">
+              <div class="step-guide-head">
+                <div class="step-num-badge">1</div>
+                <div>
+                  <h4>Khi Nào NÊN Đóng Gói Skill — Khi Nào CHƯA Nên?</h4>
+                  <p>Chỉ đóng gói quy trình lặp lại, có quy tắc rõ và <strong>đã chạy ra kết quả đúng ít nhất 1 lần</strong>. Đóng gói cái sai thì lỗi sẽ lặp lại mãi.</p>
+                </div>
+              </div>
+
+              <div class="pager-split">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="Vòng lặp 3 bước: Chạy chuẩn 1 lần -> Đóng gói thành SKILL.md -> Bổ sung luật mới khi thấy thiếu">
+                  <img src="assets/ai04_chuong3/05_package_skill_loop.jpg" alt="Quy trình 3 bước đóng gói và nâng cấp Skill">
+                  <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to</span>
+                </div>
+
+                <div class="skill-table-wrap">
+                  <table class="skill-table">
+                    <thead>
+                      <tr>
+                        <th>Tình huống công việc</th>
+                        <th style="width:118px;">Làm Skill?</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Tính lương, xuất hợp đồng, báo cáo bán hàng hằng tháng</td>
+                        <td><span class="badge-yes">Nên</span></td>
+                      </tr>
+                      <tr>
+                        <td>Nhiều người trong phòng cùng làm 1 quy trình</td>
+                        <td><span class="badge-yes">Nên</span></td>
+                      </tr>
+                      <tr>
+                        <td>Việc có nhiều quy tắc nhỏ dễ quên, sai tốn công sửa</td>
+                        <td><span class="badge-yes">Nên</span></td>
+                      </tr>
+                      <tr>
+                        <td>Việc chỉ làm 1 lần duy nhất rồi thôi</td>
+                        <td><span class="badge-no">Chưa cần</span></td>
+                      </tr>
+                      <tr>
+                        <td>Chưa giao được cho Agent chạy đúng lần nào</td>
+                        <td><span class="badge-no">Chưa nên</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- TRANG 2: PROMPT ĐÓNG GÓI & QUYỀN GHI FILE -->
+            <div class="step-pager-item">
+              <div class="step-guide-head">
+                <div class="step-num-badge emerald">2</div>
+                <div>
+                  <h4>Prompt Đóng Gói Quy Trình &amp; Cách Cập Nhật Khi Phát Hiện Thiếu Sót</h4>
+                  <p>Mỗi lần thấy kết quả thiếu một cột hay một quy tắc, <strong>đừng sửa tay file kết quả</strong> — hãy nhờ Agent bổ sung thẳng vào Skill.</p>
+                </div>
+              </div>
+
+              <div class="prompt-box-pro">
+                <div class="prompt-box-head">
+                  <span>Mẫu đặc tả đóng gói quy trình thành Skill riêng</span>
+                  <button type="button" class="btn-copy-oneclick" data-copy-target="promptPackageSkill"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
+                </div>
+                <pre class="prompt-box-code" id="promptPackageSkill">VIỆC: Đóng gói quy trình tạo hợp đồng lao động đã làm ở thư mục HOP-DONG thành một skill tên tao-hop-dong-lao-dong, cài vào global skills
+NGUỒN: Mẫu Hợp đồng lao động.docx, file dữ liệu nhân sự và các file kết quả đúng trong HOP-DONG/KET-QUA
+KẾT QUẢ: Thư mục skill có file SKILL.md viết bằng tiếng Việt. Phần description nêu rõ dùng khi nào và không dùng khi nào
+LƯU Ý: Ghi đủ quy tắc đặt tên file, cách xử lý thời hạn bằng 0, trường hợp để trống dấu chấm, và quy tắc dừng lại hỏi nếu cấu trúc dữ liệu khác mô tả</pre>
+              </div>
+
+              <div class="pager-split equal">
+                <div class="rule-callout warn">
+                  <i class="fa-solid fa-key"></i>
+                  <div><strong>Khi Agent xin quyền ghi file:</strong> Vì Global Skills nằm ngoài thư mục đang mở, Agent sẽ hiện hộp hỏi. Kiểm tra đúng đường dẫn có chữ <code>skills</code> &rarr; Chọn <strong>Yes, allow this time</strong> &rarr; <strong>Submit</strong>.</div>
+                </div>
+                <div class="rule-callout ok">
+                  <i class="fa-solid fa-arrows-rotate"></i>
+                  <div><strong>Bổ sung luật mới:</strong> Gõ <em>"Bổ sung vào skill [tên] quy tắc: [luật mới], rồi chạy lại cho thư mục này"</em>. Sau vài lần, Skill sẽ chứa trọn kinh nghiệm của phòng bạn.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TRANG 3: CHECKLIST TỔNG KẾT CHƯƠNG 3 -->
+            <div class="step-pager-item">
+              <div class="step-guide-head">
+                <div class="step-num-badge amber"><i class="fa-solid fa-list-check"></i></div>
+                <div style="flex:1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                  <div>
+                    <h4>Checklist Hoàn Thành Chương 3</h4>
+                    <p>Rà lại 5 kỹ năng cốt lõi về Skill trước khi bước sang Chương 4: Chuỗi xử lý dữ liệu &amp; báo cáo tự động.</p>
+                  </div>
+                  <span id="checklistProgressBadge" class="badge-yes">0 / 5 đã xong</span>
+                </div>
+              </div>
+
+              <div class="checklist-interactive" id="ch3Checklist" style="flex:1;justify-content:center;">
+                <label class="check-row-item">
+                  <input type="checkbox">
+                  <span><strong>1.</strong> Hiểu <strong>Skill</strong> là thư mục chứa cẩm nang quy trình <code>SKILL.md</code> viết bằng tiếng Việt giúp lặp lại kết quả chuẩn.</span>
+                </label>
+                <label class="check-row-item">
+                  <input type="checkbox">
+                  <span><strong>2.</strong> Biết vai trò của dòng <code>description</code> (2 vế <em>Dùng khi nào / Không dùng cho</em>) và phân biệt Global vs Project Skill.</span>
+                </label>
+                <label class="check-row-item">
+                  <input type="checkbox">
+                  <span><strong>3.</strong> Biết cài đặt &amp; liệt kê kiểm tra bộ 7 Skill văn phòng trong Global Skills.</span>
+                </label>
+                <label class="check-row-item">
+                  <input type="checkbox">
+                  <span><strong>4.</strong> Thực hành được cơ chế <em>"Thiếu thì dừng lại hỏi"</em> với <code>van-ban-hanh-chinh</code> / <code>tao-bao-gia</code> và mẹo <code>"để trống, tôi điền sau"</code>.</span>
+                </label>
+                <label class="check-row-item">
+                  <input type="checkbox">
+                  <span><strong>5.</strong> Nắm 3 bước đóng gói quy trình đã chạy đúng thành Skill riêng và biết bổ sung luật mới vào <code>SKILL.md</code>.</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SPEAKER NOTES DRAWER -->
+    <aside class="speaker-drawer" id="speakerDrawer">
+      <div class="drawer-header">
+        <div class="drawer-title">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>KỊCH BẢN GIẢNG VIÊN (AI-04 CHƯƠNG 3)</span>
+        </div>
+        <div class="drawer-tools">
+          <span class="slide-indicator-tag" id="drawerSlideTag">Slide 1 / 6</span>
+          <button id="closeDrawerBtn" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="drawer-body" id="drawerContent"></div>
+    </aside>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="imageLightbox" class="image-lightbox">
+      <div class="lightbox-content">
+        <button class="lightbox-close-btn" id="lightboxCloseBtn" title="Đóng (Esc)"><i class="fa-solid fa-xmark"></i></button>
+        <img id="lightboxImg" src="" alt="Phóng to ảnh minh họa">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="ai04-chuong3.js?v=20261212_1733"></script>
+</body>
+</html>
