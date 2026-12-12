@@ -912,23 +912,23 @@
               </div>
 
               <div class="pager-split wide-img">
-                <div class="shot-frame step-wide zoomable-shot" data-caption="Claude's Agent Skills: A Prompt-Based Meta-Tool Architecture (Vòng đời 3 Phase & Cấu trúc gói SKILL.md)">
-                  <img src="assets/ai04_chuong3/03_meta_tool_architecture.jpg" alt="Kiến trúc Agent Skill Meta-Tool">
+                <div class="shot-frame step-wide zoomable-shot" data-caption="Claude's Agent Skills: A Prompt-Based Meta-Tool Architecture (Vòng đời 3 Phase & Gói SKILL.md)">
+                  <img src="assets/ai04_chuong3/anh1.png" alt="Kiến trúc Agent Skill Meta-Tool">
                   <span class="shot-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Phóng to xem chi tiết</span>
                 </div>
 
                 <div class="pager-side-col">
                   <div class="rule-callout indigo">
                     <i class="fa-solid fa-syringe"></i>
-                    <div><strong>Core Concept (Meta-Tool):</strong> Skill không phải file code tự chạy — nó là cơ chế <strong>Instruction Injection</strong> (bơm chỉ dẫn chuyên sâu vào ngữ cảnh LLM).</div>
+                    <div><strong>Core Concept (Meta-Tool):</strong> Skill không phải code cứng mà là <strong>Instruction Injection</strong> — đọc file <code>.md</code> để biến đổi ngữ cảnh (<em>Internal context</em>) &amp; chọn Skill.</div>
                   </div>
                   <div class="rule-callout info">
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <div><strong>Phase 1 (Discovery):</strong> LLM đọc danh sách <code>description</code> để chọn đúng Skill bằng <em>so khớp ngữ nghĩa (Semantic Matching)</em>.</div>
+                    <div><strong>Phase 1 (Discovery &amp; Selection):</strong> LLM suy luận chọn Skill phù hợp nhất dựa trên <em>Skill Tool Descriptions</em> (mô tả, khi nào dùng, ví dụ &amp; best practices).</div>
                   </div>
                   <div class="rule-callout ok">
                     <i class="fa-solid fa-sliders"></i>
-                    <div><strong>Phase 2 &amp; 3 (Inject &amp; Execute):</strong> Bơm nội dung <code>SKILL.md</code> + cấp quyền <code>allowed-tools</code>, rồi LLM dùng công cụ hoàn tất việc.</div>
+                    <div><strong>Phase 2 &amp; 3 (Modify &amp; Execute):</strong> Bơm cấu hình workspace + chỉ dẫn + kiểm chứng (<em>Context Modification</em>), rồi Agent chạy với <em>Available Resources</em>.</div>
                   </div>
                 </div>
               </div>
@@ -946,20 +946,20 @@
 
               <div class="grid-2x2-pager">
                 <div class="mini-feature-card">
-                  <h5><i class="fa-solid fa-1" style="color:#4f46e5;"></i> Phase 1 chỉ nhìn thấy <code>description</code></h5>
-                  <p>Khi chưa kích hoạt, Agent <strong>không đọc thân file <code>SKILL.md</code></strong>. Nếu <code>description</code> viết mơ hồ, Skill sẽ không bao giờ được gọi hoặc bị gọi nhầm.</p>
+                  <h5><i class="fa-solid fa-1" style="color:#4f46e5;"></i> Phase 1: Chỉ đọc <code>Skill Tool Descriptions</code></h5>
+                  <p>Trước khi chạy, LLM chỉ xem mô tả (<em>what it does, when to use, examples</em>). Viết phần mô tả mơ hồ thì Skill sẽ <strong>không được chọn</strong>.</p>
                 </div>
                 <div class="mini-feature-card">
-                  <h5><i class="fa-solid fa-2" style="color:#e11d48;"></i> Phase 2 bơm thẳng vào Context Window</h5>
-                  <p>Toàn bộ thân <code>SKILL.md</code> sẽ chiếm chỗ trên "bàn làm việc" (Token). Viết dài lê thê 1.000 dòng là tự gây <strong>Context Rot</strong> (loãng trí nhớ).</p>
+                  <h5><i class="fa-solid fa-2" style="color:#e11d48;"></i> Phase 2a: Bơm cấu hình &amp; chỉ dẫn</h5>
+                  <p>Gồm 2 lớp: <em>Configuration Context Injection</em> (cấp đúng dữ liệu &amp; workspace) và <em>Prompt Injection</em> (bơm luồng xử lý của <code>SKILL.md</code> vào Context).</p>
                 </div>
                 <div class="mini-feature-card">
-                  <h5><i class="fa-solid fa-3" style="color:#059669;"></i> Phase 2 cấp quyền <code>allowed-tools</code></h5>
-                  <p>Nguyên tắc an toàn: Skill chỉ cần đọc báo cáo thì chỉ cấp <code>Read</code>; cần tính toán/xuất file mới cấp <code>Write, Bash</code> (tránh sửa bậy).</p>
+                  <h5><i class="fa-solid fa-3" style="color:#059669;"></i> Phase 2b: Execution &amp; Context Verification</h5>
+                  <p>Không chỉ chạy xong là thôi — ngay trong Phase 2 đã có lớp <strong>kiểm tra kết quả, xác thực đầu ra và xử lý lỗi</strong> trước khi trả lời.</p>
                 </div>
                 <div class="mini-feature-card">
-                  <h5><i class="fa-solid fa-4" style="color:#d97706;"></i> Phase 3 tách phần tất định ra <code>scripts/</code></h5>
-                  <p>LLM giỏi suy luận ngôn ngữ nhưng tính toán dễ sai số. Mọi phép tính, lọc bảng, xuất file hãy đóng gói thành script để chạy <strong>chính xác 100%</strong>.</p>
+                  <h5><i class="fa-solid fa-4" style="color:#d97706;"></i> Phase 3: Thực thi với <code>Available Resources</code></h5>
+                  <p>Agent chạy trong môi trường đã được làm giàu (<em>Enriched Environment</em>), kết hợp <em>Web &amp; Tools</em>, <em>Data / Files</em> và các script để hoàn tất.</p>
                 </div>
               </div>
             </div>
@@ -989,20 +989,20 @@
 
               <div class="grid-2x2-pager">
                 <div class="mini-feature-card">
-                  <h5><i class="fa-solid fa-file-code" style="color:#4f46e5;"></i> 1. <code>SKILL.md</code> (Core Prompt — Gọn nhẹ)</h5>
-                  <p>Chứa Frontmatter (<code>name</code>, <code>description</code>, <code>allowed-tools</code>) + khung Workflow &amp; luật dừng. Giữ gọn <strong>dưới ~150–200 dòng</strong> để không ngốn Token.</p>
+                  <h5><i class="fa-solid fa-file-code" style="color:#4f46e5;"></i> 1. <code>SKILL.md</code> (Core Prompt)</h5>
+                  <p>Chứa <em># Skill Name</em>, <em>clear description</em>, <em># When to use</em>, <em># Examples</em> &amp; <em># Best practices</em>. Giữ gọn dưới ~150–200 dòng để không ngốn Token.</p>
                 </div>
                 <div class="mini-feature-card">
-                  <h5><i class="fa-solid fa-gears" style="color:#059669;"></i> 2. <code>scripts/</code> (Automation — Tất định 100%)</h5>
-                  <p>Chứa <code>python.py</code>, <code>bash.sh</code> cho các thao tác cần chính xác tuyệt đối: tính công thức, đọc/ghi Excel, xuất PDF — <strong>không để LLM tính nhẩm</strong>.</p>
+                  <h5><i class="fa-solid fa-gears" style="color:#059669;"></i> 2. Related Resources (<code>Python.py</code>, Configs)</h5>
+                  <p>Chứa script thực thi (<code>Python.py</code>) và file cấu hình/template cho các thao tác cần chính xác tuyệt đối — <strong>không để LLM tính nhẩm</strong>.</p>
                 </div>
                 <div class="mini-feature-card">
-                  <h5><i class="fa-solid fa-book-bookmark" style="color:#2563eb;"></i> 3. <code>references/</code> (Docs — Đọc khi cần)</h5>
-                  <p>Chứa tài liệu quy định dài, <code>schema.json</code>, bảng mã lỗi. Chỉ khi gặp tình huống liên quan, Agent mới dùng <code>Read</code> mở ra đọc &rarr; <strong>tiết kiệm Token</strong>.</p>
+                  <h5><i class="fa-solid fa-book-bookmark" style="color:#2563eb;"></i> 3. Reference Documentation (Guides, Tutorials)</h5>
+                  <p>Chứa hướng dẫn chi tiết, tài liệu quy định dài dạng Markdown. Chỉ khi cần Agent mới mở đọc &rarr; <strong>tiết kiệm Token</strong>.</p>
                 </div>
                 <div class="mini-feature-card">
-                  <h5><i class="fa-solid fa-folder-open" style="color:#d97706;"></i> 4. <code>assets/</code> (Static — Chỉ truyền đường dẫn)</h5>
-                  <p>Chứa file mẫu <code>template.docx</code>, <code>logo.png</code>, <code>template.html</code>. <strong>Không bao giờ load vào ngữ cảnh</strong>, chỉ truyền đường dẫn cho script xử lý.</p>
+                  <h5><i class="fa-solid fa-folder-open" style="color:#d97706;"></i> 4. Additional Assets (Images, Data Files)</h5>
+                  <p>Chứa hình ảnh, file dữ liệu mẫu, biểu mẫu đầu vào hỗ trợ mở rộng — chỉ tham chiếu đường dẫn khi xử lý, <strong>không load vào ngữ cảnh</strong>.</p>
                 </div>
               </div>
             </div>
