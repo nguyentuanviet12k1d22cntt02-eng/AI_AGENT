@@ -129,14 +129,14 @@ document.addEventListener('DOMContentLoaded', () => {
       <p class="tele-lead"><strong>Mục tiêu:</strong> Chốt bài toán nối tiếp từ Chương 2: quy chuẩn đã có, nhưng làm sao không phải gõ lại mỗi lần mở chat mới?</p>
       <div class="tele-checklist">
         <div><strong>1. Dẫn nhập:</strong> Nhắc lại cảm giác tháng sau làm lại báo cáo/hợp đồng phải gõ lại 6–8 dòng quy tắc.</div>
-        <div><strong>2. Lộ trình 4 bước:</strong> Hiểu Skill là gì &rarr; Giải phẫu <code>SKILL.md</code> &rarr; Dùng bộ 7 Skill văn phòng &rarr; Tự đóng gói quy trình riêng.</div>
+        <div><strong>2. Lộ trình 4 bước:</strong> Hiểu Skill là gì &rarr; Giải phẫu <code>SKILL.md</code> &rarr; Tư duy thiết kế Skill &rarr; Thực hành &amp; Đóng gói quy trình riêng.</div>
       </div>
     `,
     2: `
       <h4>Slide 2: Skill Là Gì? (15 phút)</h4>
-      <p class="tele-lead"><strong>Mục tiêu:</strong> Học viên hình dung Skill như "cuốn cẩm nang quy trình (SOP)" của phòng ban viết bằng tiếng Việt.</p>
+      <p class="tele-lead"><strong>Mục tiêu:</strong> Học viên nắm công thức cốt lõi: <em>Não bộ (Brain) + Kỹ năng (Skills) = Hành động thực tế (Action)</em>.</p>
       <div class="tele-checklist">
-        <div><strong>Trang 1:</strong> Dùng ẩn dụ nhân viên mới đọc cẩm nang để làm đúng ngay. Skill không phải code, mà là 1 thư mục chứa file <code>SKILL.md</code>.</div>
+        <div><strong>Trang 1:</strong> Dùng hình minh họa trực quan: AI chat thông thường chỉ có Não bộ nên chỉ nói chuyện; gắn thêm hộp Kỹ năng (Skills/Tools + <code>SKILL.md</code>) thì Agent mới hành động thật trên máy.</div>
         <div><strong>Trang 2:</strong> So sánh 4 tiêu chí giữa <em>Gõ trực tiếp</em> vs <em>Dùng Skill</em> (gọi 1 câu ngắn, thiếu thì dừng lại hỏi, đồng nhất cho cả phòng).</div>
       </div>
     `,
@@ -150,11 +150,11 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `,
     4: `
-      <h4>Slide 4: Bộ 7 Skill Văn Phòng & Cách Cài / Gọi (15 phút)</h4>
-      <p class="tele-lead"><strong>Mục tiêu:</strong> Nắm 7 công cụ có sẵn và biết 2 cách kích hoạt Skill.</p>
+      <h4>Slide 4: Tư Duy Thiết Kế Một Skill Chuẩn (15 phút)</h4>
+      <p class="tele-lead"><strong>Mục tiêu:</strong> Học viên tự biết cách phân rã công việc hằng ngày thành 4 mảnh ghép để nhờ Agent viết thành Skill.</p>
       <div class="tele-checklist">
-        <div><strong>Trang 1:</strong> Điểm qua bảng 7 Skill thực chiến từ công văn, báo giá, báo cáo, slide tới Excel kế toán &amp; chuyển đổi PDF.</div>
-        <div><strong>Trang 2:</strong> Nhấn mạnh cách gọi chắc chắn nhất là ghi tên Skill ở dòng <code>VIỆC:</code> và câu kiểm tra danh sách Global Skills.</div>
+        <div><strong>Trang 1:</strong> Hướng dẫn 4 câu hỏi vàng: <em>1. Khi nào dùng/không dùng? &rarr; 2. Thiếu gì thì dừng hỏi? &rarr; 3. Trình tự từng bước? &rarr; 4. Đầu ra &amp; tự kiểm?</em></div>
+        <div><strong>Trang 2:</strong> Cho xem ví dụ phác thảo báo cáo bán hàng tháng và copy Prompt mẫu để biến tư duy thành file <code>SKILL.md</code>.</div>
       </div>
     `,
     5: `
