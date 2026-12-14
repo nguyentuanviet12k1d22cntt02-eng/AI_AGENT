@@ -481,12 +481,55 @@
       .quick-rule-strip { grid-template-columns: 1fr; }
     }
 
-    /* Slide 1: 5 compact clickable roadmap cards */
+    /* Slide 1: 6 compact clickable roadmap cards */
     .roadmap-jump-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 10px;
       margin-top: 1rem;
+    }
+    .pager-split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+    .exercise-3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      flex: 1;
+      min-height: 0;
+    }
+    .exercise-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .exercise-card h5 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .exercise-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #475569;
+      line-height: 1.44;
+    }
+    @media (max-width: 920px) {
+      .pager-split-2, .exercise-3-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 1024px) {
       .roadmap-jump-grid { grid-template-columns: repeat(3, 1fr); }
@@ -1003,6 +1046,12 @@
               <div class="roadmap-jump-icon" style="background:#f5f3ff;color:#7c3aed;"><i class="fa-solid fa-list-check"></i></div>
               <div class="roadmap-jump-title">Làm thử</div>
               <div class="roadmap-jump-sub">Slide 6</div>
+            </button>
+
+            <button type="button" class="roadmap-jump-card" data-go-slide="7">
+              <div class="roadmap-jump-icon" style="background:#ecfdf5;color:#059669;"><i class="fa-solid fa-pen-to-square"></i></div>
+              <div class="roadmap-jump-title">Tạo bài tập</div>
+              <div class="roadmap-jump-sub">Slide 7</div>
             </button>
           </div>
         </div>
@@ -1655,6 +1704,126 @@ LƯU Ý: Chỉ đếm dòng có mã nhân viên bắt đầu bằng NV, trình b
                 <div>
                   <strong>Tiếp theo (Chương 2):</strong> Tìm hiểu Cửa sổ ngữ cảnh, các hạn chế hay gặp của Agent và cách thiết lập thư mục – nội quy làm việc hiệu quả.
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 7: TẠO BÀI TẬP THỰC HÀNH VỚI AI AGENT ================= -->
+      <section class="slide-page" data-slide="7" id="slide-7">
+        <div class="slide-content">
+          <div class="section-badge gsap-fade">THỰC HÀNH MỞ RỘNG · TẠO BÀI TẬP</div>
+          <h2 class="slide-title gsap-fade">Tự Tạo Bài Tập Thực Hành Với AI Agent</h2>
+
+          <div class="step-pager" data-step-pager style="height:555px;">
+            <button type="button" class="step-side-btn step-prev" title="Trang trước"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="step-side-btn step-next" title="Trang tiếp"><i class="fa-solid fa-chevron-right"></i></button>
+
+            <!-- TRANG 1: QUY TRÌNH 4 BƯỚC TẠO BÀI TẬP & PROMPT NHỜ AGENT SINH ĐỀ -->
+            <div class="step-pager-item active">
+              <div class="step-guide-head">
+                <div class="step-num-badge">1</div>
+                <div>
+                  <h4>4 Bước Tạo Một Bài Tập Chuẩn Cho Học Viên Hoặc Tự Luyện</h4>
+                  <p>Biến chính công việc thật ở công ty thành bài tập có <strong>dữ liệu sạch + đề 4 nhãn + đáp án đối chiếu</strong>.</p>
+                </div>
+              </div>
+
+              <div class="pager-split-2">
+                <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+                  <div class="rule-callout info">
+                    <i class="fa-solid fa-briefcase" style="margin-top:2px;"></i>
+                    <div><strong>1. Chọn việc lặp lại thật:</strong> Lọc danh sách nhân sự, tổng hợp đơn bán hàng, tách báo cáo theo chi nhánh.</div>
+                  </div>
+                  <div class="rule-callout ok">
+                    <i class="fa-solid fa-file-excel" style="margin-top:2px;"></i>
+                    <div><strong>2. Tạo 1 file dữ liệu đầu vào gọn:</strong> 20–50 dòng, 1 dòng tiêu đề duy nhất, không gộp ô (Merge Cells).</div>
+                  </div>
+                  <div class="rule-callout warn">
+                    <i class="fa-solid fa-tags" style="margin-top:2px;"></i>
+                    <div><strong>3. Viết đề theo 4 nhãn:</strong> Chỉ rõ <code>VIỆC</code>, <code>NGUỒN</code>, <code>KẾT QUẢ</code> và 2–3 điều kiện ở mục <code>LƯU Ý</code>.</div>
+                  </div>
+                  <div class="rule-callout indigo">
+                    <i class="fa-solid fa-check-double" style="margin-top:2px;"></i>
+                    <div><strong>4. Cài sẵn "Con số đối chiếu":</strong> Ghi trước 2–3 tổng số đúng (số dòng, tổng tiền) để người làm tự kiểm chứng.</div>
+                  </div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+                  <div class="prompt-box-pro" style="flex:1;display:flex;flex-direction:column;">
+                    <div class="prompt-box-head">
+                      <span><i class="fa-solid fa-wand-magic-sparkles"></i> Prompt nhờ Agent tự tạo bộ bài tập mới</span>
+                      <button class="btn-copy-oneclick" data-copy-target="promptCreateExerciseCh1">
+                        <i class="fa-regular fa-copy"></i> <span>Sao chép</span>
+                      </button>
+                    </div>
+                    <pre class="prompt-box-code" id="promptCreateExerciseCh1" style="flex:1;">VIỆC: Tạo cho tôi 1 bài tập thực hành AI Agent cho nhân viên văn phòng về [chủ đề: bán hàng / nhân sự / kho]
+NGUỒN: Không có file. Tạo mới trong thư mục con BAI-TAP-MOI
+KẾT QUẢ: Gồm 2 file: (1) File Excel dữ liệu giả lập 30 dòng sạch, và (2) File Word ghi đề bài theo 4 nhãn + bảng đáp án đối chiếu
+LƯU Ý: Số liệu thực tế tại Việt Nam, không gộp ô trong Excel, đáp án phải ghi rõ 3 con số tổng để kiểm tra sau khi chạy</pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TRANG 2: BỘ 3 ĐỀ BÀI TẬP GỢI Ý TỪ DỄ ĐẾN VỪA -->
+            <div class="step-pager-item">
+              <div class="step-guide-head">
+                <div class="step-num-badge emerald">2</div>
+                <div>
+                  <h4>3 Mẫu Bài Tập Gợi Ý Để Giao Ngay Cho Chương 1</h4>
+                  <p>Sao chép nhanh 1 trong 3 đề bài dưới đây vào ô chat Antigravity để tạo dữ liệu và thực hành ngay trên máy.</p>
+                </div>
+              </div>
+
+              <div class="exercise-3-grid">
+                <div class="exercise-card">
+                  <div>
+                    <h5><i class="fa-solid fa-users text-primary"></i> Bài 1: Lọc Nhân Sự (Dễ)</h5>
+                    <p style="margin-top:6px;">Tạo bảng 30 nhân sự (Mã NV, Họ tên, Phòng ban, Giới tính, Mức lương) rồi nhờ Agent thống kê số người và quỹ lương từng phòng ra file Word.</p>
+                  </div>
+                  <div class="prompt-box-pro">
+                    <div class="prompt-box-head">
+                      <span>Đề mẫu 1</span>
+                      <button class="btn-copy-oneclick" data-copy-target="exPrompt1"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
+                    </div>
+                    <pre class="prompt-box-code" id="exPrompt1" style="font-size:0.82rem;">VIỆC: Tạo file nhan-su-mau.xlsx (30 dòng) và thống kê số người, quỹ lương theo phòng ban ra file bao-cao-phong.docx trong thư mục BAI-TAP-1</pre>
+                  </div>
+                </div>
+
+                <div class="exercise-card">
+                  <div>
+                    <h5><i class="fa-solid fa-cart-shopping text-success"></i> Bài 2: Tổng Hợp Bán Hàng (Vừa)</h5>
+                    <p style="margin-top:6px;">Tạo sổ đơn hàng 40 dòng có trạng thái <em>Hoàn thành / Hủy</em>, yêu cầu Agent loại đơn hủy rồi tổng hợp doanh thu theo chi nhánh.</p>
+                  </div>
+                  <div class="prompt-box-pro">
+                    <div class="prompt-box-head">
+                      <span>Đề mẫu 2</span>
+                      <button class="btn-copy-oneclick" data-copy-target="exPrompt2"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
+                    </div>
+                    <pre class="prompt-box-code" id="exPrompt2" style="font-size:0.82rem;">VIỆC: Tạo file don-hang-mau.xlsx (40 đơn, có đơn Hủy) và tổng hợp doanh thu các đơn Hoàn thành theo chi nhánh ra file doanh-thu.docx trong BAI-TAP-2</pre>
+                  </div>
+                </div>
+
+                <div class="exercise-card">
+                  <div>
+                    <h5><i class="fa-solid fa-envelope-open-text text-warning"></i> Bài 3: Tách File Hàng Loạt (Nâng cao)</h5>
+                    <p style="margin-top:6px;">Từ danh sách 10 nhân viên có thưởng Tết, yêu cầu Agent xuất mỗi người 1 file Word thông báo thu nhập riêng đặt tên theo Mã NV.</p>
+                  </div>
+                  <div class="prompt-box-pro">
+                    <div class="prompt-box-head">
+                      <span>Đề mẫu 3</span>
+                      <button class="btn-copy-oneclick" data-copy-target="exPrompt3"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
+                    </div>
+                    <pre class="prompt-box-code" id="exPrompt3" style="font-size:0.82rem;">VIỆC: Tạo danh sách 10 nhân viên có thưởng Tết và xuất mỗi người 1 file Word riêng tên ThongBao-MaNV.docx trong thư mục BAI-TAP-3</pre>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rule-callout ok">
+                <i class="fa-solid fa-circle-check" style="margin-top:2px;"></i>
+                <div><strong>Mẹo giảng dạy:</strong> Luôn yêu cầu học viên mở file kết quả lên và đối chiếu lại ít nhất <strong>3 con số tổng</strong> trước khi chuyển sang Chương 2.</div>
               </div>
             </div>
           </div>

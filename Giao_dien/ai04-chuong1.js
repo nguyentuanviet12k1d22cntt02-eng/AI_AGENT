@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // 1. ĐIỀU HƯỚNG 6 SLIDES
   // ==========================================
-  const totalSlides = 6;
+  const totalSlides = 7;
   let currentSlide = 1;
   let isAnimating = false;
 
@@ -181,6 +181,14 @@ document.addEventListener('DOMContentLoaded', () => {
         <div><strong>1. Tự đánh giá:</strong> Mời cả lớp tick vào 5 ô checklist trên màn hình để kiểm tra còn bước nào bị hổng không.</div>
         <div><strong>2. Làm thử 10 phút:</strong> Yêu cầu học viên bấm dấu <strong>+</strong> New Chat, tự viết lại lệnh 4 nhãn thống kê vị trí &amp; mức lương ra file <code>thong-ke-luong.docx</code> rồi mở Word kiểm tra tổng 50 người.</div>
         <div><strong>3. Dặn dò sang Chương 2:</strong> Giữ nguyên thư mục <code>AI-VAN-PHONG</code> để sang Chương 2 thiết lập môi trường và quy tắc dùng Agent hiệu quả.</div>
+      </div>
+    `,
+    7: `
+      <h4>Slide 7: Tự Tạo Bài Tập Thực Hành (15 phút)</h4>
+      <p class="tele-lead"><strong>Mục tiêu:</strong> Hướng dẫn học viên/giảng viên tự dùng Agent sinh bộ dữ liệu giả lập + đề 4 nhãn + bảng đáp án đối chiếu.</p>
+      <div class="tele-checklist">
+        <div><strong>Trang 1:</strong> Giải thích quy trình 4 bước tạo bài tập và cho copy Prompt nhờ Agent tự sinh đề + dữ liệu sạch.</div>
+        <div><strong>Trang 2:</strong> Cho học viên chọn 1 trong 3 đề mẫu (Nhân sự, Bán hàng, Tách file hàng loạt) để thực hành thêm trên máy.</div>
       </div>
     `
   };
