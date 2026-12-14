@@ -1767,63 +1767,64 @@ LƯU Ý: Số liệu thực tế tại Việt Nam, không gộp ô trong Excel, 
               </div>
             </div>
 
-            <!-- TRANG 2: BỘ 3 ĐỀ BÀI TẬP GỢI Ý TỪ DỄ ĐẾN VỪA -->
+            <!-- TRANG 2: BÀI TẬP THỰC HÀNH THỰC TẾ CÓ FILE DỮ LIỆU & ĐÁP ÁN -->
             <div class="step-pager-item">
               <div class="step-guide-head">
                 <div class="step-num-badge emerald">2</div>
-                <div>
-                  <h4>3 Mẫu Bài Tập Gợi Ý Để Giao Ngay Cho Chương 1</h4>
-                  <p>Sao chép nhanh 1 trong 3 đề bài dưới đây vào ô chat Antigravity để tạo dữ liệu và thực hành ngay trên máy.</p>
+                <div style="flex:1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                  <div>
+                    <h4>Đề Bài Thực Hành: Tổng Hợp Doanh Thu Công Ty Minh Phát (Tháng 11)</h4>
+                    <p>File Excel có <strong>2 sheet</strong> (<code>Don_Hang_T11</code> gồm 35 đơn &amp; sheet phụ <code>Ghi_Chu_Phi_Ship</code>). Chỉ tính các đơn <code>Hoan_thanh</code>.</p>
+                  </div>
+                  <a href="assets/ai04_chuong1/Bai_Tap_Thuc_Hanh_Don_Hang_T11.xlsx" download="Bai_Tap_Thuc_Hanh_Don_Hang_T11.xlsx" class="btn-download-file" style="padding:8px 14px;font-size:0.9rem;">
+                    <i class="fa-solid fa-file-excel"></i> Tải file bài tập (.xlsx)
+                  </a>
                 </div>
               </div>
 
-              <div class="exercise-3-grid">
-                <div class="exercise-card">
-                  <div>
-                    <h5><i class="fa-solid fa-users text-primary"></i> Bài 1: Lọc Nhân Sự (Dễ)</h5>
-                    <p style="margin-top:6px;">Tạo bảng 30 nhân sự (Mã NV, Họ tên, Phòng ban, Giới tính, Mức lương) rồi nhờ Agent thống kê số người và quỹ lương từng phòng ra file Word.</p>
+              <div class="pager-split-2">
+                <div style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                  <div class="rule-callout info">
+                    <i class="fa-solid fa-bullseye" style="margin-top:2px;"></i>
+                    <div><strong>Bài toán:</strong> Cuối tháng 11, sếp cần file Word báo cáo nhanh: (1) Tổng số đơn theo trạng thái, (2) Tổng doanh thu thực thu (bỏ đơn <code>Da_huy</code> &amp; <code>Dang_giao</code>), (3) Doanh thu theo từng <code>Kenh_Ban</code>, và (4) Nhân viên bán cao nhất.</div>
                   </div>
-                  <div class="prompt-box-pro">
+
+                  <div class="prompt-box-pro" style="flex:1;display:flex;flex-direction:column;">
                     <div class="prompt-box-head">
-                      <span>Đề mẫu 1</span>
-                      <button class="btn-copy-oneclick" data-copy-target="exPrompt1"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
+                      <span><i class="fa-solid fa-terminal"></i> Khuôn 4 nhãn gợi ý (Học viên tự gõ hoặc copy)</span>
+                      <button class="btn-copy-oneclick" data-copy-target="exMinhPhatPrompt"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
                     </div>
-                    <pre class="prompt-box-code" id="exPrompt1" style="font-size:0.82rem;">VIỆC: Tạo file nhan-su-mau.xlsx (30 dòng) và thống kê số người, quỹ lương theo phòng ban ra file bao-cao-phong.docx trong thư mục BAI-TAP-1</pre>
+                    <pre class="prompt-box-code" id="exMinhPhatPrompt" style="flex:1;font-size:0.86rem;">VIỆC: Thống kê đơn hàng và doanh thu thực tế tháng 11
+NGUỒN: Trang tính "Don_Hang_T11" trong file Bai_Tap_Thuc_Hanh_Don_Hang_T11.xlsx (bỏ qua trang "Ghi_Chu_Phi_Ship")
+KẾT QUẢ: Lưu vào file bao-cao-doanh-thu-T11.docx trong cùng thư mục
+LƯU Ý: Đếm số đơn theo Trang_Thai. Chỉ cộng doanh thu của đơn "Hoan_thanh" theo từng Kenh_Ban và Nhan_Vien. Số tiền có dấu chấm ngăn cách hàng nghìn.</pre>
                   </div>
                 </div>
 
-                <div class="exercise-card">
-                  <div>
-                    <h5><i class="fa-solid fa-cart-shopping text-success"></i> Bài 2: Tổng Hợp Bán Hàng (Vừa)</h5>
-                    <p style="margin-top:6px;">Tạo sổ đơn hàng 40 dòng có trạng thái <em>Hoàn thành / Hủy</em>, yêu cầu Agent loại đơn hủy rồi tổng hợp doanh thu theo chi nhánh.</p>
+                <div style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                  <div style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;background:#ffffff;">
+                    <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+                      <thead>
+                        <tr style="background:#f1f5f9;color:#0f172a;text-align:left;">
+                          <th style="padding:8px 12px;border-bottom:1px solid #cbd5e1;">Chỉ tiêu đối chiếu (Đáp án)</th>
+                          <th style="padding:8px 12px;border-bottom:1px solid #cbd5e1;">Kết quả đúng</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;">Tổng số đơn hàng</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;"><strong>35 đơn</strong> (28 Hoàn thành, 4 Đang giao, 3 Đã hủy)</td></tr>
+                        <tr><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;">Tổng doanh thu thực thu</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;"><strong>109.565.000 VNĐ</strong></td></tr>
+                        <tr><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;">Kênh Zalo/Hotline</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;"><strong>57.960.000 VNĐ</strong></td></tr>
+                        <tr><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;">Kênh Cửa hàng / Shopee</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;"><strong>37.960.000</strong> / <strong>13.645.000 VNĐ</strong></td></tr>
+                        <tr><td style="padding:7px 12px;">Nhân viên cao nhất</td><td style="padding:7px 12px;"><strong>Nguyễn Văn Hùng</strong> (44.020.000 VNĐ)</td></tr>
+                      </tbody>
+                    </table>
                   </div>
-                  <div class="prompt-box-pro">
-                    <div class="prompt-box-head">
-                      <span>Đề mẫu 2</span>
-                      <button class="btn-copy-oneclick" data-copy-target="exPrompt2"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
-                    </div>
-                    <pre class="prompt-box-code" id="exPrompt2" style="font-size:0.82rem;">VIỆC: Tạo file don-hang-mau.xlsx (40 đơn, có đơn Hủy) và tổng hợp doanh thu các đơn Hoàn thành theo chi nhánh ra file doanh-thu.docx trong BAI-TAP-2</pre>
+
+                  <div class="rule-callout ok">
+                    <i class="fa-solid fa-circle-check" style="margin-top:2px;"></i>
+                    <div><strong>Tự kiểm:</strong> Nếu tổng doanh thu ra khác <code>109.565.000</code>, kiểm tra xem Agent có cộng nhầm đơn <code>Da_huy</code> hoặc <code>Dang_giao</code> không!</div>
                   </div>
                 </div>
-
-                <div class="exercise-card">
-                  <div>
-                    <h5><i class="fa-solid fa-envelope-open-text text-warning"></i> Bài 3: Tách File Hàng Loạt (Nâng cao)</h5>
-                    <p style="margin-top:6px;">Từ danh sách 10 nhân viên có thưởng Tết, yêu cầu Agent xuất mỗi người 1 file Word thông báo thu nhập riêng đặt tên theo Mã NV.</p>
-                  </div>
-                  <div class="prompt-box-pro">
-                    <div class="prompt-box-head">
-                      <span>Đề mẫu 3</span>
-                      <button class="btn-copy-oneclick" data-copy-target="exPrompt3"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
-                    </div>
-                    <pre class="prompt-box-code" id="exPrompt3" style="font-size:0.82rem;">VIỆC: Tạo danh sách 10 nhân viên có thưởng Tết và xuất mỗi người 1 file Word riêng tên ThongBao-MaNV.docx trong thư mục BAI-TAP-3</pre>
-                  </div>
-                </div>
-              </div>
-
-              <div class="rule-callout ok">
-                <i class="fa-solid fa-circle-check" style="margin-top:2px;"></i>
-                <div><strong>Mẹo giảng dạy:</strong> Luôn yêu cầu học viên mở file kết quả lên và đối chiếu lại ít nhất <strong>3 con số tổng</strong> trước khi chuyển sang Chương 2.</div>
               </div>
             </div>
           </div>
