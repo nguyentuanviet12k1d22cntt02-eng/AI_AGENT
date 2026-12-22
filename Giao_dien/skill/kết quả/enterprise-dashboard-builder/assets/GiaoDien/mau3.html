@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aqua FinTech Analytics Dashboard (Mẫu 3)</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheets (Tách biệt 100%, không inline style) -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/mau3.css">
+
+  <!-- ApexCharts & Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@8.7.0/dist/apexcharts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.70.0/dist/umd/lucide.min.js"></script>
+</head>
+
+<body class="m3-body">
+
+  <div class="m3-shell">
+
+    <!-- TOP NAVIGATION BAR (Gọn nhẹ, đồng bộ đa mẫu) -->
+    <header class="m3-topbar">
+      <div class="m3-topbar-left">
+        <a href="templates.html" target="_top" class="m3-nav-btn">
+          <i data-lucide="palette"></i>
+          <span>Thư Viện Mẫu</span>
+        </a>
+        <a href="index.html" target="_top" class="m3-nav-btn m3-nav-btn--alt">
+          <i data-lucide="arrow-left"></i>
+          <span>Danh Sách Các Biểu Đồ</span>
+        </a>
+        <span class="m3-sample-pill">
+          <span class="m3-dot"></span>
+          MẪU 3 • AQUA FINTECH ANALYTICS
+        </span>
+      </div>
+
+      <div class="m3-topbar-right">
+        <button type="button" class="m3-live-toggle is-active" id="m3LiveToggle" title="Bật/tắt cập nhật dữ liệu thời gian thực">
+          <span class="m3-live-pulse"></span>
+          <span id="m3LiveLabel">Live Stream: Đang Bật</span>
+        </button>
+        <div class="m3-period-tabs" id="m3PeriodTabs">
+          <button type="button" class="m3-period-btn active" data-period="2026">Năm 2026</button>
+          <button type="button" class="m3-period-btn" data-period="2025">Năm 2025</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ROW 1: HERO 3-IN-1 ANALYTICS CARD (LEFT) + WALLET/LOSSES/INCOME STACK (RIGHT) -->
+    <section class="m3-row-1">
+
+      <!-- LEFT MEGA CARD -->
+      <article class="m3-card m3-hero-card">
+
+        <!-- 1A. PERCENT RATIO (HORSESHOE RADIAL SEGMENTATION) -->
+        <div class="m3-hero-col m3-col-ratio">
+          <div class="m3-col-head">
+            <div>
+              <h2 class="m3-title">Percent</h2>
+              <span class="m3-sub">Ratio</span>
+            </div>
+            <span class="m3-caption-right">Percent Segmentation<br>Visualization</span>
+          </div>
+
+          <div class="m3-gauge-wrap">
+            <svg class="m3-horseshoe-svg" viewBox="0 0 220 190" aria-label="Percent Ratio 76%">
+              <defs>
+                <linearGradient id="m3ArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#2DD4BF" />
+                  <stop offset="32%" stop-color="#3CD88A" />
+                  <stop offset="68%" stop-color="#3B82F6" />
+                  <stop offset="100%" stop-color="#29C7D9" />
+                </linearGradient>
+                <linearGradient id="m3ArcHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#4C84F6" />
+                  <stop offset="100%" stop-color="#22D3EE" />
+                </linearGradient>
+              </defs>
+              <!-- Background Track -->
+              <path class="m3-arc-track" d="M 46 154 A 80 80 0 1 1 174 154" fill="none" stroke="#EEF4FC" stroke-width="18" stroke-linecap="round" />
+              <!-- Active Gradient Sweep (~76%) -->
+              <path class="m3-arc-fill" id="m3RatioArc" d="M 46 154 A 80 80 0 1 1 174 154" fill="none" stroke="url(#m3ArcGrad)" stroke-width="18" stroke-linecap="round" />
+              <!-- Accent Inner Segment Highlight -->
+              <path class="m3-arc-accent" id="m3RatioAccent" d="M 65 44 A 80 80 0 0 1 162 48" fill="none" stroke="url(#m3ArcHighlight)" stroke-width="18" stroke-linecap="round" />
+            </svg>
+
+            <div class="m3-gauge-center">
+              <div class="m3-gauge-main">
+                <span class="m3-tri m3-tri-up">▲</span>
+                <span class="m3-gauge-pct" id="m3RatioVal">76%</span>
+              </div>
+              <div class="m3-gauge-delta">
+                <span class="m3-tri m3-tri-down">▼</span>
+                <span id="m3RatioSub">15%</span>
+              </div>
+            </div>
+
+            <span class="m3-arc-bound m3-arc-min">0%</span>
+            <span class="m3-arc-bound m3-arc-max">100%</span>
+          </div>
+        </div>
+
+        <!-- 1B. LAST 3 MONTH -->
+        <div class="m3-hero-col m3-col-3month">
+          <div class="m3-col-head">
+            <h2 class="m3-title">Last <span class="m3-hl-blue">3</span> Month</h2>
+          </div>
+          <div id="m3Last3MonthChart" class="m3-chart-box"></div>
+        </div>
+
+        <!-- 1C. LIVE INFORMATION (REAL TIME DATA GRAPH + 4 METRIC TILES) -->
+        <div class="m3-hero-col m3-col-live-bars">
+          <div class="m3-col-head m3-col-head--stack">
+            <h2 class="m3-title">Live Information</h2>
+            <span class="m3-caption">Real Time Data Graph</span>
+          </div>
+
+          <div class="m3-live-bars-list" id="m3LiveBarsList">
+            <!-- Render động từ JS -->
+          </div>
+
+          <div class="m3-mini-tiles-grid" id="m3MiniTilesGrid">
+            <!-- Render động từ JS -->
+          </div>
+        </div>
+
+      </article>
+
+      <!-- RIGHT COLUMN: WALLET + LOSSES + INCOME -->
+      <aside class="m3-right-stack">
+
+        <!-- WALLET CARD -->
+        <article class="m3-card m3-wallet-card">
+          <div class="m3-wallet-main">
+            <div class="m3-wallet-title-row">
+              <span class="m3-wallet-icon">
+                <i data-lucide="wallet"></i>
+              </span>
+              <h2 class="m3-wallet-heading">Wallet</h2>
+            </div>
+            <div class="m3-wallet-balance" id="m3WalletBalance">$ 2 650 567 234</div>
+          </div>
+
+          <div class="m3-wallet-rail">
+            <button type="button" class="m3-rail-btn" id="m3BtnEditWallet" title="Chỉnh sửa số dư ví">
+              <i data-lucide="square-pen"></i>
+            </button>
+            <button type="button" class="m3-rail-btn" id="m3BtnWalletCurrency" title="Chuyển đổi đơn vị ($ / ₫)">
+              <i data-lucide="settings"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- LOSSES SPARKLINE CARD -->
+        <article class="m3-card m3-metric-spark-card">
+          <div class="m3-metric-info">
+            <div class="m3-metric-label">
+              <span>Losses</span>
+              <span class="m3-tri m3-tri-down">▼</span>
+            </div>
+            <div class="m3-metric-amount" id="m3LossesAmount">$ 1 567 345 654</div>
+          </div>
+          <div class="m3-spark-wrap">
+            <div id="m3LossesSpark"></div>
+          </div>
+        </article>
+
+        <!-- INCOME SPARKLINE CARD -->
+        <article class="m3-card m3-metric-spark-card">
+          <div class="m3-metric-info">
+            <div class="m3-metric-label">
+              <span>Income</span>
+              <span class="m3-tri m3-tri-cyan">▲</span>
+            </div>
+            <div class="m3-metric-amount" id="m3IncomeAmount">$ 1 789 756 234</div>
+          </div>
+          <div class="m3-spark-wrap">
+            <div id="m3IncomeSpark"></div>
+          </div>
+        </article>
+
+      </aside>
+
+    </section>
+
+    <!-- ROW 2: LIVE AREA SPLINE (LEFT) + SPREAD RADAR (CENTER) + PERCENTILE (RIGHT) -->
+    <section class="m3-row-2">
+
+      <!-- 2A. LIVE INFORMATION (REAL TIME VISUALIZATION IN MINUTES) -->
+      <article class="m3-card m3-live-area-card">
+        <div class="m3-card-top">
+          <h2 class="m3-title">Live Information</h2>
+          <span class="m3-caption-right">Real Time Visualization In Minutes</span>
+        </div>
+        <div id="m3LiveAreaChart" class="m3-chart-box"></div>
+      </article>
+
+      <!-- 2B. SPREAD (4-AXIS DIAMOND RADAR) -->
+      <article class="m3-card m3-spread-card">
+        <div class="m3-card-top">
+          <h2 class="m3-title">Spread</h2>
+        </div>
+
+        <div id="m3SpreadRadarChart" class="m3-spread-radar-box"></div>
+
+        <div class="m3-spread-footer">
+          <div class="m3-spread-note">
+            <span class="m3-red-line-mark"></span>
+            <span>Expected<br>Spread<br>Visualization</span>
+          </div>
+          <div class="m3-concentric-orb" aria-hidden="true">
+            <span class="m3-orb-mid">
+              <span class="m3-orb-core"></span>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2C. PERCENTILE (VERTICAL BARS + 4 MINI DONUT RINGS) -->
+      <article class="m3-card m3-percentile-card">
+        <div class="m3-percentile-bars-col">
+          <span class="m3-vertical-title">Percentile</span>
+          <div class="m3-vbars-group" id="m3PercentileBars">
+            <!-- Render động từ JS -->
+          </div>
+        </div>
+
+        <div class="m3-percentile-rings-grid" id="m3PercentileRings">
+          <!-- Render động từ JS -->
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ROW 3: ANNUAL INFORMATION (STACKED 12 MONTHS) + INCOME STATISTICS (YEAR) -->
+    <section class="m3-row-3">
+      <article class="m3-card m3-annual-card">
+
+        <!-- 3A. ANNUAL INFORMATION -->
+        <div class="m3-annual-main">
+          <div class="m3-card-top">
+            <h2 class="m3-title">Annual Information</h2>
+            <span class="m3-caption-right">Annual Visualization By Month</span>
+          </div>
+          <div id="m3AnnualStackedChart" class="m3-chart-box"></div>
+        </div>
+
+        <!-- 3B. INCOME STATISTICS (YEAR) -->
+        <aside class="m3-income-stats-panel">
+          <div class="m3-pct-badges-col">
+            <span class="m3-pct-symbol">%</span>
+            <div class="m3-pill-stack" id="m3YearPills">
+              <!-- Render động từ JS -->
+            </div>
+          </div>
+
+          <div class="m3-capsule-bars-col" id="m3YearCapsules">
+            <!-- Render động từ JS -->
+          </div>
+
+          <div class="m3-stats-legend-col">
+            <div>
+              <h3 class="m3-stats-heading">Income<br>Statistics</h3>
+              <span class="m3-stats-year">(Year)</span>
+            </div>
+
+            <ul class="m3-legend-list" id="m3StatsLegend">
+              <li class="m3-legend-item" data-series="0">
+                <span class="m3-sq m3-sq-cyan"></span>
+                <span>Spread</span>
+              </li>
+              <li class="m3-legend-item" data-series="1">
+                <span class="m3-sq m3-sq-mint"></span>
+                <span>Loss</span>
+              </li>
+              <li class="m3-legend-item" data-series="2">
+                <span class="m3-sq m3-sq-blue"></span>
+                <span>Income</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+      </article>
+    </section>
+
+  </div>
+
+  <!-- MODAL CHỈNH SỬA VÍ TƯƠNG TÁC -->
+  <dialog class="m3-dialog" id="m3WalletDialog">
+    <div class="m3-dialog-head">
+      <h3>Cập Nhật Số Dư Wallet</h3>
+      <button type="button" class="m3-dialog-close" id="m3DialogClose" aria-label="Đóng">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <form class="m3-dialog-body" id="m3WalletForm">
+      <label class="m3-input-label" for="m3InputWallet">Số dư hiện tại (USD)</label>
+      <input type="number" id="m3InputWallet" class="m3-input" step="1000" min="0" value="2650567234">
+      <div class="m3-dialog-actions">
+        <button type="button" class="m3-btn-ghost" id="m3BtnResetWallet">Khôi phục mặc định</button>
+        <button type="submit" class="m3-btn-primary">Lưu Cập Nhật</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Javascript Modules (Tách rời 100%) -->
+  <script src="js/mau3.js"></script>
+</body>
+
+</html>

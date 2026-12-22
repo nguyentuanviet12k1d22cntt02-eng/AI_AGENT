@@ -1,0 +1,9 @@
+/* ==========================================================================
+   KHỐI DOANH SỐ THEO KHỐI KINH DOANH (CỘT CHỒNG)
+   Dùng riêng cho: pages/chart-department-sales.html — phần chung nằm ở chart-system.css
+   ========================================================================== */
+
+.dept-chart {
+  min-height: 400px;
+  margin: 0 -8px 0 -4px;
+}

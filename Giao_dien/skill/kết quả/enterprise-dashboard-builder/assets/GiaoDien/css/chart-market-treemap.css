@@ -1,0 +1,13 @@
+/* ==========================================================================
+   KHỐI TREEMAP THỊ TRƯỜNG
+   Dùng riêng cho: pages/chart-market-treemap.html — phần chung nằm ở chart-system.css
+   ========================================================================== */
+
+.treemap-chart {
+  min-height: 440px;
+  margin: -6px -6px 0;
+}
+
+.treemap-chart .apexcharts-treemap-rect {
+  transition: opacity 0.2s var(--cs-ease);
+}

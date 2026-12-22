@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cơ cấu chi phí vận hành OPEX 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/chart-system.css">
+  <link rel="stylesheet" href="../css/chart-expense-donut.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.70.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/shared-data.js"></script>
+  <script src="../js/chart-system.js"></script>
+</head>
+<body class="cs-page">
+
+  <article class="cs-block" aria-labelledby="blockTitle">
+    <header class="cs-head">
+      <nav class="cs-nav" aria-label="Điều hướng">
+        <a href="../index.html" class="cs-back"><i data-lucide="arrow-left"></i>Dashboard tổng</a>
+        <span class="cs-tag"><i data-lucide="chart-pie"></i>Vành khuyên</span>
+      </nav>
+      <div class="cs-titlebar">
+        <div>
+          <h1 class="cs-title" id="blockTitle">Cơ cấu chi phí vận hành (OPEX) năm 2026</h1>
+          <p class="cs-subtitle">Phân bổ 16,12 tỷ đồng ngân sách vận hành cho 5 nhóm chi phí. Rê chuột lên vành hoặc danh sách để xem chi tiết từng nhóm.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="cs-split cs-split--center donut-layout" aria-label="Biểu đồ vành khuyên và danh sách hạng mục">
+      <div class="donut-stage">
+        <div class="donut-wrap">
+          <canvas id="donutCanvas" aria-label="Biểu đồ vành khuyên cơ cấu chi phí" role="img"></canvas>
+          <div class="donut-center" aria-live="polite">
+            <span class="donut-center__label" id="centerLabel">Tổng ngân sách</span>
+            <span class="donut-center__value" id="centerValue">16,12 tỷ ₫</span>
+            <span class="donut-center__sub" id="centerSub">5 nhóm chi phí</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="cs-section__head">
+          <h2 class="cs-section__title"><i data-lucide="list"></i>Phân bổ theo hạng mục</h2>
+          <span class="cs-section__meta">Giá trị · tỷ trọng</span>
+        </div>
+        <div class="cs-list" id="expenseList"></div>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="tableTitle">
+      <div class="cs-section__head">
+        <h2 class="cs-section__title" id="tableTitle"><i data-lucide="table"></i>Chi tiết phân bổ và đánh giá kiểm soát</h2>
+        <span class="cs-section__meta">Đơn vị: đồng</span>
+      </div>
+      <div id="expenseTable"></div>
+    </section>
+  </article>
+
+  <script src="../js/chart-expense-donut.js"></script>
+</body>
+</html>

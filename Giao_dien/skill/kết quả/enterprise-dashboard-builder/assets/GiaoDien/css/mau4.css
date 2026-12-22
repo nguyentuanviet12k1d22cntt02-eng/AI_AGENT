@@ -1,0 +1,861 @@
+/* ==========================================================================
+   MẪU 4: SUNNY AMBER ADMIN DASHBOARD
+   Warm Golden Amber Gradient + Clean White Cards + Coral Pink & Lime Green
+   ========================================================================== */
+
+:root {
+  --m4-amber-1: #FACC15;
+  --m4-amber-2: #F59E0B;
+  --m4-amber-3: #EA8C15;
+  --m4-amber-soft: #FEF3C7;
+  --m4-bg: #F8FAFC;
+  --m4-surface: #FFFFFF;
+  --m4-border: #E2E8F0;
+  --m4-ink: #1E293B;
+  --m4-ink-2: #475569;
+  --m4-ink-3: #94A3B8;
+
+  --m4-pink: #FB7185;
+  --m4-pink-soft: #FDA4AF;
+  --m4-lime: #84CC16;
+  --m4-lime-soft: #D9F99D;
+
+  --m4-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --m4-shadow-amber: 0 8px 20px -4px rgba(245, 158, 11, 0.35);
+}
+
+body.m4-body {
+  background-color: var(--m4-bg);
+  color: var(--m4-ink);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.m4-body.is-warm-dark {
+  --m4-bg: #181410;
+  --m4-surface: #241E18;
+  --m4-border: #3A3026;
+  --m4-ink: #FAF6F0;
+  --m4-ink-2: #D6CBC0;
+  --m4-ink-3: #9C8F82;
+}
+
+.m4-app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------------- 1. LEFT AMBER GRADIENT SIDEBAR ---------------- */
+.m4-sidebar {
+  width: 210px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 52%, #EA8C15 100%);
+  color: #FFFFFF;
+  padding: 24px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 4px 0 20px rgba(245, 158, 11, 0.18);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.m4-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.m4-logo-tile {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(180, 83, 9, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.m4-logo-slash {
+  width: 4px;
+  height: 22px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #FBBF24, #EA580C);
+  transform: rotate(22deg);
+}
+
+.m4-logo-slash--sm {
+  height: 15px;
+  margin-top: 6px;
+}
+
+.m4-brand-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.m4-brand-role {
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.88;
+}
+
+.m4-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 24px 0 auto;
+}
+
+.m4-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  font: 700 0.84rem/1 inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.m4-nav-item svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.m4-nav-item:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateX(3px);
+}
+
+.m4-nav-item.active {
+  background: rgba(255, 255, 255, 0.26);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(180, 83, 9, 0.18);
+}
+
+.m4-sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.m4-logout-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #1E293B;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgba(180, 83, 9, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.m4-logout-pill svg {
+  width: 15px;
+  height: 15px;
+  color: #F59E0B;
+}
+
+.m4-logout-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 18px rgba(180, 83, 9, 0.28);
+}
+
+.m4-logout-pill--ghost {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+.m4-logout-pill--ghost svg {
+  color: #FFFFFF;
+}
+
+/* ---------------- 2. MAIN WORKSPACE & TOP PILL HEADER ---------------- */
+.m4-main {
+  flex: 1;
+  min-width: 0;
+  padding: 20px 26px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.m4-topbar-pill {
+  background: linear-gradient(90deg, #FACC15 0%, #F59E0B 55%, #F97316 100%);
+  border-radius: 999px;
+  padding: 10px 14px 10px 18px;
+  box-shadow: var(--m4-shadow-amber);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.m4-search-box {
+  flex: 1;
+  min-width: 190px;
+  max-width: 390px;
+  height: 38px;
+  background: #FFFFFF;
+  border-radius: 999px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.12);
+}
+
+.m4-search-box svg {
+  width: 16px;
+  height: 16px;
+  color: #F59E0B;
+  flex-shrink: 0;
+}
+
+.m4-search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font: 600 0.82rem/1 inherit;
+  color: #1E293B;
+  background: transparent;
+}
+
+.m4-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.m4-circle-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #FFFFFF;
+  color: #F59E0B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(180, 83, 9, 0.16);
+  transition: transform 0.2s ease;
+}
+
+.m4-circle-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.m4-circle-btn:hover {
+  transform: scale(1.08);
+}
+
+.m4-online-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22C55E;
+  border: 2px solid #FFFFFF;
+}
+
+.m4-white-pill-btn {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: none;
+  background: #FFFFFF;
+  color: #1E293B;
+  font: 700 0.76rem/1 inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(180, 83, 9, 0.16);
+  transition: transform 0.2s ease;
+}
+
+.m4-white-pill-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.m4-white-pill-btn:hover {
+  transform: translateY(-1px);
+}
+
+.m4-plus-badge {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #F59E0B;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m4-plus-badge svg {
+  width: 12px;
+  height: 12px;
+}
+
+.m4-user-pill {
+  background: #FFFFFF;
+  border-radius: 999px;
+  padding: 4px 5px 4px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(180, 83, 9, 0.16);
+}
+
+.m4-user-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.m4-user-text strong {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #1E293B;
+}
+
+.m4-user-text span {
+  font-size: 0.66rem;
+  color: #64748B;
+  font-weight: 600;
+}
+
+.m4-user-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FBBF24, #F59E0B);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m4-user-avatar svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------------- 3. CARDS & RANGE SWITCHER ---------------- */
+.m4-card {
+  background: var(--m4-surface);
+  border: 1px solid var(--m4-border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: var(--m4-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.m4-card.is-dimmed {
+  opacity: 0.35;
+}
+
+.m4-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.m4-card-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--m4-ink);
+  margin: 0;
+}
+
+.m4-card-sub {
+  font-size: 0.7rem;
+  color: var(--m4-ink-3);
+  margin: 2px 0 0;
+}
+
+.m4-range-bar {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(90deg, #FACC15, #F59E0B);
+  padding: 3px;
+  border-radius: 999px;
+  gap: 2px;
+}
+
+.m4-range-btn {
+  border: none;
+  background: transparent;
+  color: #FFFFFF;
+  font: 700 0.68rem/1 inherit;
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.m4-range-btn.active {
+  background: rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+.m4-see-more {
+  background: #FFFFFF;
+  color: #475569;
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  margin-left: 2px;
+}
+
+/* ---------------- 4. ROW 1 ---------------- */
+.m4-grid-row1 {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+}
+
+.m4-stat-body {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.m4-yaxis-pill {
+  background: linear-gradient(180deg, #FACC15 0%, #F59E0B 55%, #EA8C15 100%);
+  border-radius: 12px;
+  padding: 14px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 6px 14px -4px rgba(245, 158, 11, 0.35);
+}
+
+.m4-stat-chart-box {
+  min-height: 235px;
+}
+
+/* Data Company KPI Pills */
+.m4-kpi-pills-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.m4-amber-kpi {
+  background: linear-gradient(135deg, #FACC15 0%, #F59E0B 60%, #F97316 100%);
+  border-radius: 999px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px -4px rgba(245, 158, 11, 0.32);
+}
+
+.m4-amber-kpi-ico {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #F59E0B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.m4-amber-kpi-ico svg {
+  width: 15px;
+  height: 15px;
+}
+
+.m4-amber-kpi-val {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.m4-amber-kpi-val span {
+  font-size: 0.66rem;
+  font-weight: 700;
+  opacity: 0.92;
+}
+
+.m4-amber-kpi-val strong {
+  font-size: 0.98rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.m4-company-chart-wrap {
+  border: 1px solid var(--m4-border);
+  border-radius: 12px;
+  padding: 8px 8px 0;
+  min-height: 175px;
+}
+
+/* ---------------- 5. ROW 2 ---------------- */
+.m4-grid-row2 {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.m4-row2-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.m4-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.m4-act-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.m4-act-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.m4-act-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  padding: 4px 16px;
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+}
+
+.m4-act-pct {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--m4-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.m4-act-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  overflow: hidden;
+}
+
+.m4-act-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Bottom Awards: Top Selling & Best Product */
+.m4-awards-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.m4-award-item {
+  background: var(--m4-surface);
+  border: 1px solid var(--m4-border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: var(--m4-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.m4-award-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.m4-award-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--m4-ink);
+  margin: 0;
+}
+
+.m4-award-sub {
+  font-size: 0.66rem;
+  color: var(--m4-ink-3);
+}
+
+.m4-award-pill {
+  margin-top: 4px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: var(--m4-surface);
+  border: 1px solid var(--m4-border);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--m4-ink);
+  text-align: center;
+  width: fit-content;
+  font-variant-numeric: tabular-nums;
+}
+
+.m4-award-foot {
+  font-size: 0.68rem;
+  color: var(--m4-ink-3);
+  font-weight: 600;
+}
+
+.m4-octagon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+}
+
+.m4-octagon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.m4-oct-purple {
+  background: linear-gradient(135deg, #9333EA, #6B21A8);
+}
+
+.m4-oct-blue {
+  background: linear-gradient(135deg, #0EA5E9, #0369A1);
+}
+
+/* Product Comparison Card */
+.m4-comp-charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.m4-comp-subcard {
+  background: var(--m4-surface);
+  border: 1px solid var(--m4-border);
+  border-radius: 14px;
+  padding: 10px 10px 4px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  min-height: 175px;
+}
+
+.m4-comp-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.m4-comp-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.m4-cm-tag {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--m4-ink-3);
+}
+
+.m4-cm-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--m4-ink-2);
+}
+
+.m4-cm-val {
+  font-size: 0.94rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- 6. MODAL DIALOG ---------------- */
+.m4-dialog {
+  margin: auto;
+  border: 1px solid var(--m4-border);
+  border-radius: 16px;
+  padding: 0;
+  width: min(380px, 92vw);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+}
+
+.m4-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.m4-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--m4-border);
+}
+
+.m4-dialog-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.m4-dialog-close {
+  border: none;
+  background: #F1F5F9;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m4-dialog-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.m4-field-lbl {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--m4-ink-2);
+}
+
+.m4-field-inp {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #CBD5E1;
+  font: 700 0.9rem/1 inherit;
+}
+
+.m4-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.m4-btn-ghost {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 1px solid var(--m4-border);
+  background: #FFFFFF;
+  font: 700 0.78rem/1 inherit;
+  cursor: pointer;
+}
+
+.m4-btn-amber {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 9px;
+  border: none;
+  background: linear-gradient(90deg, #F59E0B, #EA580C);
+  color: #FFFFFF;
+  font: 700 0.78rem/1 inherit;
+  cursor: pointer;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 1180px) {
+  .m4-grid-row1,
+  .m4-grid-row2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .m4-app {
+    flex-direction: column;
+  }
+  .m4-sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .m4-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 0;
+  }
+  .m4-comp-metrics-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .m4-kpi-pills-row,
+  .m4-awards-row,
+  .m4-comp-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}

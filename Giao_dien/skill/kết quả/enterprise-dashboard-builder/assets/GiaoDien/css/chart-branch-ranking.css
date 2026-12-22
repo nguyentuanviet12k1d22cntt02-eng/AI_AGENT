@@ -1,0 +1,9 @@
+/* ==========================================================================
+   KHỐI XẾP HẠNG CHI NHÁNH (THANH NGANG)
+   Dùng riêng cho: pages/chart-branch-ranking.html — phần chung nằm ở chart-system.css
+   ========================================================================== */
+
+.branch-chart {
+  min-height: 380px;
+  margin: -4px -8px 0 -4px;
+}

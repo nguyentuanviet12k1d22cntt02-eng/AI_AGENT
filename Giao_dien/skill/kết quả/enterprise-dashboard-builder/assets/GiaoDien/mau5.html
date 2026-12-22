@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prism Executive Studio - Dashboard Thiết Kế Riêng</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheets (Tách biệt 100%, không inline style) -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/mau5.css">
+
+  <!-- ApexCharts, Lucide & Shared Data -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@8.7.0/dist/apexcharts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.70.0/dist/umd/lucide.min.js"></script>
+  <script src="js/shared-data.js"></script>
+</head>
+
+<body class="m5-body">
+
+  <div class="app-container">
+
+    <!-- SIDEBAR VỚI HIỆU ỨNG LIQUID CURVE ÔM ICON Y NHƯ MẪU -->
+    <aside class="sidebar collapsed" id="sidebar">
+      <div class="sidebar-header">
+        <a href="mau5.html" class="sidebar-brand">
+          <div class="brand-icon">
+            <i data-lucide="sparkles"></i>
+          </div>
+          <div class="logo-text">
+            <div class="brand-title">Prism BI</div>
+            <div class="brand-subtitle">Curated Studio</div>
+          </div>
+        </a>
+        <button class="toggle-sidebar-btn" id="toggle-sidebar-btn" title="Mở rộng menu">
+          <i data-lucide="chevron-left"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-content" id="sidebar-content">
+        <!-- Đường cong Liquid Bezier trượt mượt theo mục đang chọn/hover -->
+        <div class="sidebar-curve-indicator" id="sidebar-curve-indicator" aria-hidden="true">
+          <svg id="sidebar-curve-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sidebarCurveFill" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f2f5ff" />
+                <stop offset="50%" stop-color="#f4f6fb" />
+                <stop offset="100%" stop-color="#f4f6fb" />
+              </linearGradient>
+              <linearGradient id="sidebarCurveStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6366f1" />
+                <stop offset="45%" stop-color="#a5b4fc" />
+                <stop offset="100%" stop-color="#e2e8f0" />
+              </linearGradient>
+            </defs>
+            <path id="sidebar-curve-fill-path" fill="url(#sidebarCurveFill)" />
+            <path id="sidebar-curve-stroke-path" class="curve-stroke-path" fill="none" stroke="url(#sidebarCurveStroke)" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div>
+          <div class="nav-category">Điều Hướng Nhanh</div>
+          <ul class="nav-list">
+            <li>
+              <a href="#sec-overview" class="nav-item active" data-section="sec-overview">
+                <i data-lucide="layout-grid"></i>
+                <span class="nav-label">Tổng Quan Điều Hành</span>
+              </a>
+            </li>
+            <li>
+              <a href="#sec-revenue" class="nav-item" data-section="sec-revenue">
+                <i data-lucide="trending-up"></i>
+                <span class="nav-label">Tăng Trưởng & KPI</span>
+              </a>
+            </li>
+            <li>
+              <a href="#sec-competency" class="nav-item" data-section="sec-competency">
+                <i data-lucide="radar"></i>
+                <span class="nav-label">Năng Lực & Chi Phí</span>
+              </a>
+            </li>
+            <li>
+              <a href="#sec-branches" class="nav-item" data-section="sec-branches">
+                <i data-lucide="award"></i>
+                <span class="nav-label">Chi Nhánh & Hợp Đồng</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="nav-category">Hệ Thống</div>
+          <ul class="nav-list">
+            <li>
+              <a href="index.html" target="_top" class="nav-item">
+                <i data-lucide="layers"></i>
+                <span class="nav-label">Danh Sách Các Biểu Đồ</span>
+              </a>
+            </li>
+            <li>
+              <a href="templates.html" target="_top" class="nav-item">
+                <i data-lucide="palette"></i>
+                <span class="nav-label">Thư Viện Mẫu</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-avatar">QM</div>
+        <div class="sidebar-user-info">
+          <div class="user-name">Trần Quang Minh</div>
+          <div class="user-role">Giám Đốc FP&A</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="main-wrapper">
+
+      <!-- TOPBAR -->
+      <header class="m5-topbar">
+        <div class="m5-topbar-left">
+          <span class="m5-badge-live"><span class="m5-live-dot"></span> EXECUTIVE BRIEFING • 2026</span>
+          <h1 class="m5-page-title">Trung Tâm Điều Hành Chiến Lược (5 Biểu Đồ Trọng Tâm)</h1>
+        </div>
+
+        <div class="m5-topbar-right">
+          <div class="m5-period-group" id="m5PeriodGroup">
+            <button type="button" class="m5-period-btn active" data-period="all">Cả Năm 2026</button>
+            <button type="button" class="m5-period-btn" data-period="q4">Quý 4</button>
+            <button type="button" class="m5-period-btn" data-period="q3">Quý 3</button>
+          </div>
+          <a href="templates.html" target="_top" class="m5-ghost-btn">
+            <i data-lucide="palette"></i>
+            <span>Thư Viện Mẫu</span>
+          </a>
+          <a href="index.html" target="_top" class="m5-ghost-btn">
+            <i data-lucide="layout-grid"></i>
+            <span>Danh Sách Biểu Đồ</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="m5-content">
+
+        <!-- HERO BRIEFING + 3 HEADLINE KPI CARDS -->
+        <section class="m5-hero-strip" id="sec-overview">
+          <div class="m5-briefing-card">
+            <div class="m5-brief-tag">TÓM TẮT ĐIỀU HÀNH</div>
+            <h2 class="m5-brief-heading">Hiệu suất toàn tập đoàn vượt <span>+15,4%</span> so với cùng kỳ</h2>
+            <p class="m5-brief-desc">
+              Biên lợi nhuận ròng duy trì ở mức <strong>43,3%</strong> nhờ kiểm soát tốt chi phí vận hành (-4,2%) và tốc độ tăng trưởng bứt phá tại TP.HCM & Hà Nội.
+            </p>
+            <div class="m5-brief-pills">
+              <span class="m5-pill m5-pill--green"><i data-lucide="check-circle-2"></i> 5/6 chiều năng lực vượt chuẩn</span>
+              <span class="m5-pill m5-pill--amber"><i data-lucide="alert-triangle"></i> Ưu tiên R&D Đổi mới sáng tạo</span>
+            </div>
+          </div>
+
+          <div class="m5-kpi-trio">
+            <article class="m5-kpi-card">
+              <div class="m5-kpi-top">
+                <span class="m5-kpi-label">Doanh Thu Thuần</span>
+                <span class="m5-kpi-delta is-up">+15,4%</span>
+              </div>
+              <div class="m5-kpi-val" id="m5KpiRev">28,45 <span>tỷ ₫</span></div>
+              <div class="m5-kpi-foot">Mục tiêu HĐQT: <strong>32,00 tỷ ₫</strong></div>
+            </article>
+
+            <article class="m5-kpi-card">
+              <div class="m5-kpi-top">
+                <span class="m5-kpi-label">Lợi Nhuận Ròng (EBITDA)</span>
+                <span class="m5-kpi-delta is-up">+18,2%</span>
+              </div>
+              <div class="m5-kpi-val" id="m5KpiProf">12,33 <span>tỷ ₫</span></div>
+              <div class="m5-kpi-foot">Biên lợi nhuận: <strong>43,3%</strong></div>
+            </article>
+
+            <article class="m5-kpi-card">
+              <div class="m5-kpi-top">
+                <span class="m5-kpi-label">Điểm Năng Lực 360°</span>
+                <span class="m5-kpi-delta is-indigo">+4,2 điểm</span>
+              </div>
+              <div class="m5-kpi-val" id="m5KpiScore">88,5 <span>/ 100</span></div>
+              <div class="m5-kpi-foot">Chuẩn định mức: <strong>84,3 / 100</strong></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- HÀNG 1: DOANH THU & MỤC TIÊU (8 CỘT) + ĐỒNG HỒ KPI 3 VÒNG (4 CỘT) -->
+        <section class="m5-grid-row1" id="sec-revenue">
+          <article class="m5-card">
+            <div class="m5-card-head">
+              <div>
+                <span class="m5-tag">01 • XU HƯỚNG DOANH THU</span>
+                <h3 class="m5-card-title">Doanh Thu Thực Tế vs Chỉ Tiêu HĐQT</h3>
+                <p class="m5-card-sub">Theo dõi dòng doanh thu (Area) đối chiếu đường mục tiêu nét đứt (Đơn vị: Triệu VNĐ)</p>
+              </div>
+              <a href="pages/chart-revenue-trend.html" class="m5-detail-btn">Chi tiết <i data-lucide="arrow-up-right"></i></a>
+            </div>
+            <div id="m5RevenueChart" class="m5-chart-area"></div>
+          </article>
+
+          <article class="m5-card">
+            <div class="m5-card-head">
+              <div>
+                <span class="m5-tag m5-tag--green">02 • TIẾN ĐỘ KPI</span>
+                <h3 class="m5-card-title">Mức Hoàn Thành 3 Trụ Cột</h3>
+                <p class="m5-card-sub">Doanh số · Hài lòng CSAT · Vận hành</p>
+              </div>
+              <a href="pages/chart-kpi-gauge.html" class="m5-detail-btn">Chi tiết <i data-lucide="arrow-up-right"></i></a>
+            </div>
+            <div id="m5RadialChart" class="m5-chart-radial"></div>
+            <div class="m5-ring-legend">
+              <span><i class="m5-dot-indigo"></i> Doanh số <b>88%</b></span>
+              <span><i class="m5-dot-teal"></i> CSAT <b>94%</b></span>
+              <span><i class="m5-dot-amber"></i> Vận hành <b>91%</b></span>
+            </div>
+          </article>
+        </section>
+
+        <!-- HÀNG 2: MA TRẬN NĂNG LỰC 6 CHIỀU (6 CỘT) + CƠ CẤU CHI PHÍ OPEX (6 CỘT) -->
+        <section class="m5-grid-row2" id="sec-competency">
+          <article class="m5-card">
+            <div class="m5-card-head">
+              <div>
+                <span class="m5-tag m5-tag--purple">03 • RADAR 360°</span>
+                <h3 class="m5-card-title">Đối Chiếu Năng Lực 6 Chiều</h3>
+                <p class="m5-card-sub">Rê chuột lên dòng bên phải để làm nổi đỉnh tương ứng trên Radar</p>
+              </div>
+              <a href="pages/chart-radar-competency.html" class="m5-detail-btn">Chi tiết <i data-lucide="arrow-up-right"></i></a>
+            </div>
+
+            <div class="m5-split-box">
+              <div id="m5RadarChart" class="m5-radar-box"></div>
+              <div class="m5-dim-list" id="m5RadarList">
+                <!-- Render động từ JS -->
+              </div>
+            </div>
+          </article>
+
+          <article class="m5-card">
+            <div class="m5-card-head">
+              <div>
+                <span class="m5-tag m5-tag--amber">04 • CƠ CẤU CHI PHÍ (OPEX)</span>
+                <h3 class="m5-card-title">Phân Bổ Ngân Sách 16,12 Tỷ ₫</h3>
+                <p class="m5-card-sub">Tiết kiệm 710 triệu ₫ (-4,2%) so với kế hoạch quý</p>
+              </div>
+              <a href="pages/chart-expense-donut.html" class="m5-detail-btn">Chi tiết <i data-lucide="arrow-up-right"></i></a>
+            </div>
+
+            <div class="m5-split-box m5-split-box--donut">
+              <div id="m5DonutChart" class="m5-donut-box"></div>
+              <div class="m5-opex-list" id="m5OpexList">
+                <!-- Render động từ JS -->
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- HÀNG 3: XẾP HẠNG CHI NHÁNH + HỢP ĐỒNG TIÊU BIỂU (12 CỘT) -->
+        <section class="m5-grid-row3" id="sec-branches">
+          <article class="m5-card">
+            <div class="m5-card-head">
+              <div>
+                <span class="m5-tag">05 • HIỆU SUẤT KHU VỰC & HỢP ĐỒNG</span>
+                <h3 class="m5-card-title">Xếp Hạng 6 Chi Nhánh & Giao Dịch Trọng Điểm</h3>
+                <p class="m5-card-sub">TP.HCM và Hà Nội đóng góp 66% tổng doanh số toàn hệ thống</p>
+              </div>
+              <a href="pages/chart-branch-ranking.html" class="m5-detail-btn">Xem chi nhánh <i data-lucide="arrow-up-right"></i></a>
+            </div>
+
+            <div class="m5-branch-ledger-grid">
+              <div id="m5BranchBarChart" class="m5-branch-chart"></div>
+              <div class="m5-ledger-wrap">
+                <div class="m5-ledger-top">
+                  <h4>Hợp Đồng Trọng Điểm Gần Nhất</h4>
+                  <input type="text" id="m5LedgerSearch" class="m5-ledger-search" placeholder="Lọc khách hàng / mã HĐ...">
+                </div>
+                <div class="m5-ledger-list" id="m5LedgerList">
+                  <!-- Render động từ JS -->
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- Javascript Module (Tách rời 100%) -->
+  <script src="js/mau5.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TECHPULSE '26 - Dark Cyber Neon Event Recap Dashboard (Mẫu 2)</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans / Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <!-- Core Stylesheets (Độc lập, không inline style lớn) -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/mau2.css">
+
+  <!-- ApexCharts & Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+
+<body class="dark-neon-theme">
+
+  <div class="neon-dashboard-container">
+
+    <!-- 1. HEADER SECTION (CYBER BRAND & 4 KPI TILES) -->
+    <header class="neon-header">
+      <div class="brand-left">
+        <div class="brand-title-wrap">
+          <h1 class="brand-logo">TECHPULSE '26</h1>
+          <span class="brand-sub">EVENT RECAP • MARCH 14–16, 2026</span>
+        </div>
+        <div class="nav-switch-wrap">
+          <a href="templates.html" target="_top" class="btn-switch-theme">
+            <i data-lucide="palette"></i> Thư Viện Mẫu
+          </a>
+          <a href="index.html" target="_top" class="btn-switch-theme">
+            <i data-lucide="layout-grid"></i> Danh Sách Các Biểu Đồ
+          </a>
+          <span class="theme-badge-neon">DARK CYBER NEON UI</span>
+        </div>
+      </div>
+
+      <!-- 4 THẺ CHỈ SỐ KPI TỔNG QUAN Ở HEADER -->
+      <div class="header-kpi-grid">
+        <div class="kpi-pill-box">
+          <span class="kpi-tag-label">TOTAL ATTENDEES</span>
+          <div class="kpi-number-row">
+            <span class="kpi-val">8,513</span>
+            <span class="kpi-badge badge-cyan">+14%</span>
+          </div>
+        </div>
+
+        <div class="kpi-pill-box">
+          <span class="kpi-tag-label">SESSIONS HELD</span>
+          <div class="kpi-number-row">
+            <span class="kpi-val">520</span>
+            <span class="kpi-badge badge-cyan">+18</span>
+          </div>
+        </div>
+
+        <div class="kpi-pill-box">
+          <span class="kpi-tag-label">SATISFACTION SCORE</span>
+          <div class="kpi-number-row">
+            <span class="kpi-val">96%</span>
+            <span class="kpi-badge badge-cyan">+2%</span>
+          </div>
+        </div>
+
+        <div class="kpi-pill-box">
+          <span class="kpi-tag-label">NET PROMOTER (NPS)</span>
+          <div class="kpi-number-row">
+            <span class="kpi-val">+74</span>
+            <span class="kpi-badge badge-pink">TOP 5%</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. HERO TIMELINE CHART (DUAL-STREAM SPLINE WITH NEON GLOW) -->
+    <section class="neon-card hero-timeline-card">
+      <div class="neon-card-header">
+        <div>
+          <h3 class="card-title">THE EVENT-DAY TIMELINE</h3>
+          <p class="card-subtitle">REAL-TIME ON-SITE ATTENDANCE & VIRTUAL STREAM CONCURRENCY</p>
+        </div>
+        <div class="timeline-legend">
+          <div class="legend-item">
+            <span class="dot-pink"></span> On-Site Footfall
+          </div>
+          <div class="legend-item">
+            <span class="dot-cyan"></span> Virtual Streamers
+          </div>
+        </div>
+      </div>
+
+      <!-- Vùng vẽ biểu đồ Timeline với các nhãn Peak -->
+      <div class="timeline-chart-wrap">
+        <div id="chartEventTimeline"></div>
+      </div>
+    </section>
+
+    <!-- 3. MIDDLE ROW (TOP SESSIONS & ATTENDEE DEMOGRAPHICS) -->
+    <div class="neon-grid-2col">
+
+      <!-- CARD TRÁI: (a) TOP SESSIONS BY ATTENDANCE -->
+      <section class="neon-card sessions-card">
+        <div class="neon-card-header">
+          <h3 class="card-title">(a) TOP SESSIONS BY ATTENDANCE</h3>
+        </div>
+
+        <div class="sessions-ranking-list" id="sessionsRankingList">
+          <!-- Render động từ JavaScript -->
+        </div>
+      </section>
+
+      <!-- CARD PHẢI: (b) ATTENDEE MIX & DEMOGRAPHICS -->
+      <section class="neon-card demographics-card">
+        <div class="neon-card-header">
+          <h3 class="card-title">(b) ATTENDEE MIX & DEMOGRAPHICS</h3>
+        </div>
+
+        <div class="demographics-layout">
+          <!-- Donut chart bên trái -->
+          <div class="donut-subcol">
+            <div class="donut-chart-box">
+              <div id="chartAttendeeDonut"></div>
+              <div class="donut-center-text">
+                <span class="donut-bold-num">8,513</span>
+                <span class="donut-sub-lbl">PASSES</span>
+              </div>
+            </div>
+
+            <!-- Legend cho Donut -->
+            <div class="donut-legend-mini" id="donutPassLegend">
+              <!-- Render động từ JS -->
+            </div>
+          </div>
+
+          <!-- Progress bars vai trò người tham dự bên phải -->
+          <div class="roles-subcol">
+            <h4 class="roles-heading">ATTENDEE ROLES</h4>
+            <div class="roles-progress-list" id="rolesProgressList">
+              <!-- Render động từ JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 4. BOTTOM ROW (ENGAGEMENT, FUNNEL, SPONSOR EXPO) -->
+    <div class="neon-grid-3col">
+
+      <!-- CARD 1: (a) DIGITAL ENGAGEMENT -->
+      <section class="neon-card">
+        <div class="neon-card-header">
+          <h3 class="card-title">(a) DIGITAL ENGAGEMENT</h3>
+        </div>
+
+        <div class="engagement-grid">
+          <div class="engage-tile">
+            <div class="engage-header">
+              <span class="engage-num">12,840</span>
+              <div class="engage-icon icon-pink"><i data-lucide="check-circle-2"></i></div>
+            </div>
+            <span class="engage-label">APP CHECK-INS</span>
+          </div>
+
+          <div class="engage-tile">
+            <div class="engage-header">
+              <span class="engage-num">3,410</span>
+              <div class="engage-icon icon-cyan"><i data-lucide="help-circle"></i></div>
+            </div>
+            <span class="engage-label">QUESTIONS ASKED</span>
+          </div>
+
+          <div class="engage-tile">
+            <div class="engage-header">
+              <span class="engage-num">8,920</span>
+              <div class="engage-icon icon-orange"><i data-lucide="bar-chart-2"></i></div>
+            </div>
+            <span class="engage-label">POLL RESPONSES</span>
+          </div>
+
+          <div class="engage-tile">
+            <div class="engage-header">
+              <span class="engage-num">18,500</span>
+              <div class="engage-icon icon-purple"><i data-lucide="users"></i></div>
+            </div>
+            <span class="engage-label">CONNECTIONS</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARD 2: (b) REGISTRATION FUNNEL -->
+      <section class="neon-card">
+        <div class="neon-card-header">
+          <h3 class="card-title">(b) REGISTRATION FUNNEL</h3>
+        </div>
+
+        <div class="funnel-bars-container" id="funnelBarsContainer">
+          <!-- Render động từ JS -->
+        </div>
+      </section>
+
+      <!-- CARD 3: (c) SPONSOR EXPO & FEEDBACK -->
+      <section class="neon-card">
+        <div class="neon-card-header">
+          <h3 class="card-title">(c) SPONSOR EXPO & FEEDBACK</h3>
+        </div>
+
+        <div class="sponsor-expo-layout">
+          <div class="sponsor-left-stat">
+            <span class="sponsor-big-num">250+</span>
+            <span class="sponsor-stat-label">EXPO BOOTH VISITS<br>PER EXHIBITOR</span>
+            <div class="badge-host-pill">48 Exhibitors Hosted</div>
+          </div>
+
+          <div class="survey-right-col">
+            <h4 class="survey-heading">SURVEY BREAKDOWN</h4>
+
+            <div class="survey-item">
+              <div class="survey-top">
+                <span>Content Quality</span>
+                <strong class="color-cyan">4.9 / 5.0</strong>
+              </div>
+              <div class="survey-track"><div class="survey-fill fill-cyan" style="width: 98%;"></div></div>
+            </div>
+
+            <div class="survey-item">
+              <div class="survey-top">
+                <span>Venue & Catering</span>
+                <strong class="color-pink">4.8 / 5.0</strong>
+              </div>
+              <div class="survey-track"><div class="survey-fill fill-pink" style="width: 96%;"></div></div>
+            </div>
+
+            <div class="survey-item">
+              <div class="survey-top">
+                <span>Networking</span>
+                <strong class="color-orange">4.7 / 5.0</strong>
+              </div>
+              <div class="survey-track"><div class="survey-fill fill-orange" style="width: 94%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 5. FOOTER (DATA SOURCES & REPORT METADATA) -->
+    <footer class="neon-footer">
+      <div class="footer-left">
+        DATA SOURCES: EVENT MOBILE APP, BADGE SCANNER BEACONS, POST-EVENT SURVEYS
+      </div>
+      <div class="footer-right">
+        REPORT GENERATED: MARCH 18, 2026 • CONFIDENTIAL & PROPRIETARY
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Javascript Modules (Tách rời hoàn toàn) -->
+  <script src="js/shared-data.js"></script>
+  <script src="js/mau2.js"></script>
+</body>
+
+</html>
+

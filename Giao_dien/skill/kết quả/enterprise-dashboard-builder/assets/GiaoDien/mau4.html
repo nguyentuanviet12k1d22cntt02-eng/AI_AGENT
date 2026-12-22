@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunny Amber Admin Dashboard (Mẫu 4) - Enterprise BI</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheets (Tách biệt 100%, không inline style) -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/mau4.css">
+
+  <!-- ApexCharts & Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@8.7.0/dist/apexcharts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.70.0/dist/umd/lucide.min.js"></script>
+</head>
+
+<body class="m4-body">
+
+  <div class="m4-app">
+
+    <!-- 1. LEFT AMBER GRADIENT SIDEBAR -->
+    <aside class="m4-sidebar" id="m4Sidebar">
+      <div class="m4-brand">
+        <div class="m4-logo-tile">
+          <span class="m4-logo-slash"></span>
+          <span class="m4-logo-slash m4-logo-slash--sm"></span>
+        </div>
+        <div class="m4-brand-name">Dashboard</div>
+        <div class="m4-brand-role">Admin</div>
+      </div>
+
+      <nav class="m4-nav" aria-label="Điều hướng Mẫu 4">
+        <button type="button" class="m4-nav-item active" data-section="overview">
+          <i data-lucide="layout-grid"></i>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="m4-nav-item" data-section="messages">
+          <i data-lucide="message-square"></i>
+          <span>Messages</span>
+        </button>
+        <button type="button" class="m4-nav-item" data-section="insights">
+          <i data-lucide="bar-chart-2"></i>
+          <span>Insights</span>
+        </button>
+        <button type="button" class="m4-nav-item" data-section="privacy">
+          <i data-lucide="lock"></i>
+          <span>Privacy</span>
+        </button>
+        <button type="button" class="m4-nav-item" data-section="settings">
+          <i data-lucide="settings"></i>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="m4-sidebar-bottom">
+        <a href="templates.html" target="_top" class="m4-logout-pill" title="Quay lại Thư Viện Mẫu">
+          <i data-lucide="palette"></i>
+          <span>Thư Viện Mẫu</span>
+        </a>
+        <a href="index.html" target="_top" class="m4-logout-pill m4-logout-pill--ghost" title="Danh Sách Các Biểu Đồ">
+          <i data-lucide="layout-grid"></i>
+          <span>Danh Sách Biểu Đồ</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- 2. MAIN WORKSPACE -->
+    <div class="m4-main">
+
+      <!-- TOP FLOATING AMBER PILL HEADER -->
+      <header class="m4-topbar-pill">
+        <div class="m4-search-box">
+          <i data-lucide="search"></i>
+          <input type="text" id="m4SearchInput" placeholder="Search product, metrics..." aria-label="Tìm kiếm">
+        </div>
+
+        <div class="m4-topbar-actions">
+          <button type="button" class="m4-circle-btn" id="m4BtnQuickAdd" title="Thêm nhanh">
+            <i data-lucide="plus"></i>
+          </button>
+          <button type="button" class="m4-circle-btn m4-bell-btn" id="m4BtnNotify" title="Thông báo mới">
+            <i data-lucide="bell"></i>
+            <span class="m4-online-dot"></span>
+          </button>
+          <button type="button" class="m4-white-pill-btn" id="m4BtnNewProduct">
+            <span class="m4-plus-badge"><i data-lucide="plus"></i></span>
+            <span>Create New Product</span>
+          </button>
+          <button type="button" class="m4-white-pill-btn" id="m4BtnThemeToggle">
+            <i data-lucide="sun"></i>
+            <span id="m4ThemeLabel">Light Theme</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="m4-user-pill">
+            <div class="m4-user-text">
+              <strong>Hello, John!</strong>
+              <span>Admin</span>
+            </div>
+            <div class="m4-user-avatar">
+              <i data-lucide="user"></i>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ROW 1: DATA STATISTIC (LEFT) + DATA COMPANY (RIGHT) -->
+      <section class="m4-grid-row1">
+
+        <!-- CARD 1A: DATA STATISTIC -->
+        <article class="m4-card" data-search-key="data statistic revenue weekly line">
+          <div class="m4-card-head">
+            <div>
+              <h2 class="m4-card-title">Data Statistic</h2>
+              <p class="m4-card-sub">Theo dõi doanh thu biến thiên theo chu kỳ tuần</p>
+            </div>
+            <div class="m4-range-bar" data-chart="statistic">
+              <button type="button" class="m4-range-btn" data-range="12m">12 Months</button>
+              <button type="button" class="m4-range-btn" data-range="30d">30 Days</button>
+              <button type="button" class="m4-range-btn active" data-range="7d">7 Days</button>
+              <span class="m4-see-more">See More</span>
+            </div>
+          </div>
+
+          <div class="m4-stat-body">
+            <!-- Cột thang đo dọc Gradient Cam Vàng ($600 -> $0) -->
+            <div class="m4-yaxis-pill" aria-hidden="true">
+              <span>$ 600</span>
+              <span>$ 500</span>
+              <span>$ 400</span>
+              <span>$ 300</span>
+              <span>$ 200</span>
+              <span>$ 100</span>
+              <span>$ 0</span>
+            </div>
+            <div id="m4DataStatisticChart" class="m4-stat-chart-box"></div>
+          </div>
+        </article>
+
+        <!-- CARD 1B: DATA COMPANY -->
+        <article class="m4-card" data-search-key="data company customers revenue orders bar">
+          <div class="m4-card-head">
+            <div>
+              <h2 class="m4-card-title">Data Company</h2>
+              <p class="m4-card-sub">Tổng hợp khách hàng, doanh thu & đơn hàng</p>
+            </div>
+            <div class="m4-range-bar" data-chart="company">
+              <button type="button" class="m4-range-btn active" data-range="12m">12 Months</button>
+              <button type="button" class="m4-range-btn" data-range="30d">30 Days</button>
+              <button type="button" class="m4-range-btn" data-range="7d">7 Days</button>
+              <span class="m4-see-more">See More</span>
+            </div>
+          </div>
+
+          <!-- 3 PILL KPI CAM VÀNG -->
+          <div class="m4-kpi-pills-row">
+            <div class="m4-amber-kpi">
+              <div class="m4-amber-kpi-ico"><i data-lucide="user"></i></div>
+              <div class="m4-amber-kpi-val">
+                <span>Customers</span>
+                <strong id="m4KpiCustomers">6,392</strong>
+              </div>
+            </div>
+            <div class="m4-amber-kpi">
+              <div class="m4-amber-kpi-ico"><i data-lucide="dollar-sign"></i></div>
+              <div class="m4-amber-kpi-val">
+                <span>Revenue</span>
+                <strong id="m4KpiRevenue">$800</strong>
+              </div>
+            </div>
+            <div class="m4-amber-kpi">
+              <div class="m4-amber-kpi-ico"><i data-lucide="shopping-cart"></i></div>
+              <div class="m4-amber-kpi-val">
+                <span>Orders</span>
+                <strong id="m4KpiOrders">530</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="m4-company-chart-wrap">
+            <div id="m4DataCompanyChart"></div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- ROW 2: ACTIVITY INFORMATION + TOP SELLING/BEST (LEFT) & PRODUCT COMPARISON (RIGHT) -->
+      <section class="m4-grid-row2">
+
+        <!-- LEFT COLUMN -->
+        <div class="m4-row2-left">
+
+          <!-- CARD 2A: ACTIVITY INFORMATION -->
+          <article class="m4-card" data-search-key="activity information product a b c">
+            <div class="m4-card-head">
+              <div>
+                <h2 class="m4-card-title">Activity Information</h2>
+                <p class="m4-card-sub">Hiệu suất hoàn thành theo từng dòng sản phẩm</p>
+              </div>
+              <div class="m4-range-bar" data-chart="activity">
+                <button type="button" class="m4-range-btn" data-range="12m">12 Months</button>
+                <button type="button" class="m4-range-btn" data-range="30d">30 Days</button>
+                <button type="button" class="m4-range-btn active" data-range="7d">7 Days</button>
+                <span class="m4-see-more">See More</span>
+              </div>
+            </div>
+
+            <div class="m4-activity-list" id="m4ActivityList">
+              <!-- Render động từ JS -->
+            </div>
+          </article>
+
+          <!-- BOTTOM PAIR: TOP SELLING & BEST PRODUCT -->
+          <div class="m4-awards-row">
+            <article class="m4-award-item" data-search-key="top selling 320">
+              <div class="m4-award-info">
+                <h3 class="m4-award-title">Top Selling</h3>
+                <span class="m4-award-sub">Doanh số nổi bật kỳ này</span>
+                <div class="m4-award-pill" id="m4TopSellingVal">320</div>
+                <span class="m4-award-foot">Last month</span>
+              </div>
+              <div class="m4-octagon m4-oct-purple">
+                <i data-lucide="thumbs-up"></i>
+              </div>
+            </article>
+
+            <article class="m4-award-item" data-search-key="best product 2100">
+              <div class="m4-award-info">
+                <h3 class="m4-award-title">Best Product</h3>
+                <span class="m4-award-sub">Sản phẩm dẫn đầu năm</span>
+                <div class="m4-award-pill" id="m4BestProductVal">2,100</div>
+                <span class="m4-award-foot">Last year</span>
+              </div>
+              <div class="m4-octagon m4-oct-blue">
+                <i data-lucide="award"></i>
+              </div>
+            </article>
+          </div>
+
+        </div>
+
+        <!-- CARD 2B: PRODUCT COMPARISON -->
+        <article class="m4-card m4-comp-card" data-search-key="product comparison data a b c">
+          <div class="m4-card-head">
+            <div>
+              <h2 class="m4-card-title">Product Comparison</h2>
+              <p class="m4-card-sub">Đối chiếu hiệu suất 2 nhóm sản phẩm theo ngày trong tuần</p>
+            </div>
+            <div class="m4-range-bar" data-chart="comparison">
+              <button type="button" class="m4-range-btn" data-range="12m">12 Months</button>
+              <button type="button" class="m4-range-btn" data-range="30d">30 Days</button>
+              <button type="button" class="m4-range-btn active" data-range="7d">7 Days</button>
+              <span class="m4-see-more">See More</span>
+            </div>
+          </div>
+
+          <div class="m4-comp-charts-grid">
+            <div class="m4-comp-subcard">
+              <div id="m4CompPinkChart"></div>
+            </div>
+            <div class="m4-comp-subcard">
+              <div id="m4CompGreenChart"></div>
+            </div>
+          </div>
+
+          <div class="m4-comp-metrics-grid" id="m4CompMetrics">
+            <!-- Render động từ JS -->
+          </div>
+        </article>
+
+      </section>
+
+    </div>
+
+  </div>
+
+  <!-- MODAL CREATE NEW PRODUCT -->
+  <dialog class="m4-dialog" id="m4ProductDialog">
+    <div class="m4-dialog-head">
+      <h3>Thêm Sản Phẩm Mới (Product D)</h3>
+      <button type="button" class="m4-dialog-close" id="m4DialogClose" aria-label="Đóng">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <form class="m4-dialog-body" id="m4ProductForm">
+      <label class="m4-field-lbl" for="m4ProdName">Tên sản phẩm</label>
+      <input type="text" id="m4ProdName" class="m4-field-inp" value="Product D" required>
+
+      <label class="m4-field-lbl" for="m4ProdPct">Tỷ lệ hoàn thành (%)</label>
+      <input type="number" id="m4ProdPct" class="m4-field-inp" min="5" max="100" value="78" required>
+
+      <div class="m4-dialog-actions">
+        <button type="button" class="m4-btn-ghost" id="m4BtnCancelProd">Hủy</button>
+        <button type="submit" class="m4-btn-amber">Thêm Vào Activity</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Javascript Module (Tách rời 100%) -->
+  <script src="js/mau4.js"></script>
+</body>
+
+</html>

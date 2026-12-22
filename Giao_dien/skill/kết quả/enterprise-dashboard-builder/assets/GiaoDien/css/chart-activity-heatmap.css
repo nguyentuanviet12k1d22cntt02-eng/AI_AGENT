@@ -1,0 +1,35 @@
+/* ==========================================================================
+   KHỐI BẢN ĐỒ NHIỆT TẢI CÔNG VIỆC
+   Dùng riêng cho: pages/chart-activity-heatmap.html — phần chung nằm ở chart-system.css
+   ========================================================================== */
+
+.heat-chart {
+  min-height: 430px;
+  margin: 0 -8px 0 -4px;
+}
+
+.heat-scale {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.heat-scale__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cs-ink-2);
+}
+
+/* Ô màu của thang: viền mảnh để ô sáng nhất vẫn thấy rõ trên nền trắng */
+.heat-scale .cs-key--square {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+.heat-chart .apexcharts-heatmap-rect,
+.heat-chart .apexcharts-datalabel {
+  transition: opacity 0.2s var(--cs-ease);
+}

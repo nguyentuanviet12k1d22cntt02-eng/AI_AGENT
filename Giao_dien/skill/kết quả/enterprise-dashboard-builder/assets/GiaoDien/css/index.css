@@ -1,0 +1,336 @@
+/* ==========================================================================
+   INDEX / MASTER EXECUTIVE DASHBOARD STYLES
+   Tập hợp kiểu dáng riêng cho trang chủ Tổng Quan Điều Hành (index.html)
+   ========================================================================== */
+
+/* Nút liên kết "Xem Chi Tiết ↗" tại Header mỗi Card biểu đồ */
+.btn-detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #4F46E5;
+  background: #EEF2FF;
+  border: 1px solid #E0E7FF;
+  padding: 5px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.btn-detail-link:hover {
+  background: #4F46E5;
+  color: #FFFFFF;
+  border-color: #4F46E5;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+}
+
+.btn-detail-link i {
+  width: 13px;
+  height: 13px;
+}
+
+/* Khung lưới Bento Grid tổng hợp */
+.dashboard-overview-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Chiều cao hộp biểu đồ hiển thị trên trang chủ */
+.chart-container-box {
+  width: 100%;
+  min-height: 280px;
+}
+
+/* Bảng hợp đồng trên trang chủ */
+#overview-table-body tr {
+  transition: background-color 0.15s ease;
+}
+
+#overview-table-body tr:hover {
+  background-color: #F8FAFC;
+}
+
+
+/* --------------------------------------------------------------------------
+   Thành phần biểu đồ dùng hệ thống chart-system (thêm khi thiết kế lại)
+   -------------------------------------------------------------------------- */
+.chart-container-box {
+  position: relative;
+}
+
+/* Chú giải dạng thẻ cho nhóm tuổi và phân khúc */
+.idx-legend-item {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--cs-line-soft);
+  border-radius: 10px;
+  background: var(--cs-sunken);
+}
+
+.idx-legend-item.is-target {
+  border-color: #C7D2FE;
+  background: var(--cs-accent-soft);
+}
+
+.idx-legend-item__text strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cs-ink);
+}
+
+.idx-legend-item__text span {
+  font-size: 11.5px;
+  color: var(--cs-ink-3);
+}
+
+.idx-legend-item__val {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cs-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ô bảng hợp đồng */
+.idx-cell-id {
+  font-weight: 700;
+  color: var(--cs-accent);
+}
+
+.idx-cell-strong {
+  font-weight: 600;
+  color: var(--cs-ink);
+}
+
+.idx-cell-muted {
+  color: var(--cs-ink-3);
+}
+
+.idx-cell-num {
+  font-weight: 700;
+  color: var(--cs-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Cho phép thẻ/biểu đồ co lại trong lưới: bảng rộng cuộn ngang bên trong thẻ thay vì tràn ra ngoài */
+.chart-row > [class^="col-"],
+.chart-card,
+.chart-body {
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   LƯỚI 12 BIỂU ĐỒ: MỖI HÀNG 3 Ô (2 ô trên màn vừa, 1 ô trên điện thoại)
+   -------------------------------------------------------------------------- */
+.idx-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.idx-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 18px 10px;
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-line);
+  border-radius: 16px;
+  box-shadow: var(--cs-e1);
+  transition: box-shadow 0.2s var(--cs-ease), border-color 0.2s, transform 0.2s var(--cs-ease);
+}
+
+.idx-card:hover {
+  border-color: #CBD5E1;
+  box-shadow: var(--cs-e2);
+  transform: translateY(-2px);
+}
+
+.idx-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.idx-card__text {
+  min-width: 0;
+}
+
+.idx-card__title {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--cs-ink);
+}
+
+.idx-card__title,
+.idx-card__sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.idx-card__sub {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--cs-ink-3);
+}
+
+.idx-card__open {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--cs-line);
+  border-radius: 8px;
+  background: var(--cs-surface);
+  color: var(--cs-ink-2);
+  font: 600 12.5px/1 var(--cs-font);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.idx-card__open svg {
+  width: 14px;
+  height: 14px;
+}
+
+.idx-card__open:hover {
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+  color: #FFFFFF;
+}
+
+.idx-card__open:focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 2px;
+}
+
+.idx-card__chart {
+  position: relative;
+  height: 280px;
+  margin: 0 -6px;
+}
+
+@media (max-width: 1280px) {
+  .idx-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .idx-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   CỬA SỔ XEM CHI TIẾT (nhúng trang chi tiết ngay trên trang tổng)
+   -------------------------------------------------------------------------- */
+.idx-dialog {
+  width: min(1260px, 96vw);
+  height: 92vh;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--cs-surface);
+  box-shadow: var(--cs-e3);
+}
+
+.idx-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: idx-dialog-in 0.22s var(--cs-ease);
+}
+
+.idx-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+@keyframes idx-dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+.idx-dialog__bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px 12px 22px;
+  border-bottom: 1px solid var(--cs-line-soft);
+}
+
+.idx-dialog__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--cs-ink);
+}
+
+.idx-dialog__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.idx-dialog__close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--cs-line);
+  border-radius: 9px;
+  background: var(--cs-surface);
+  color: var(--cs-ink-2);
+  cursor: pointer;
+}
+
+.idx-dialog__close:hover {
+  background: var(--cs-hover);
+  color: var(--cs-ink);
+}
+
+.idx-dialog__close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.idx-dialog__frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: var(--cs-surface);
+}
+
+body.idx-dialog-open {
+  overflow: hidden;
+}
+
+/* Điện thoại: tiêu đề card (bảng hợp đồng) cho phép xuống dòng, nút không tràn màn hình */
+@media (max-width: 760px) {
+  .chart-card-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Năng lực vận hành 6 chiều</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/chart-system.css">
+  <link rel="stylesheet" href="../css/chart-radar-competency.css">
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@8.7.0/dist/apexcharts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.70.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/shared-data.js"></script>
+  <script src="../js/chart-system.js"></script>
+</head>
+<body class="cs-page">
+
+  <article class="cs-block" aria-labelledby="blockTitle">
+    <header class="cs-head">
+      <nav class="cs-nav" aria-label="Điều hướng">
+        <a href="../index.html" class="cs-back"><i data-lucide="arrow-left"></i>Dashboard tổng</a>
+        <span class="cs-tag"><i data-lucide="radar"></i>Radar 6 chiều</span>
+      </nav>
+      <div class="cs-titlebar">
+        <div>
+          <h1 class="cs-title" id="blockTitle">Năng lực vận hành 6 chiều so với chuẩn của HĐQT</h1>
+          <p class="cs-subtitle">Điểm thực tế của từng chiều năng lực đặt cạnh định mức do Hội đồng quản trị đề ra. Thang đo từ 50 đến 100, mỗi vòng cách nhau 10 điểm.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="cs-split cs-split--center radar-layout" aria-label="Biểu đồ radar và bảng đối chiếu">
+      <div>
+        <div id="radarLegend"></div>
+        <div id="chart-main" class="cs-chart radar-chart"></div>
+      </div>
+
+      <div class="radar-panel">
+        <div class="cs-card cs-card--sunken radar-score">
+          <span class="cs-eyebrow">Điểm năng lực tổng hợp</span>
+          <div class="radar-score__row">
+            <span class="radar-score__val" id="overallScore">–</span>
+            <span class="radar-score__max">/ 100</span>
+          </div>
+          <div class="cs-stat__meta" id="overallMeta"></div>
+        </div>
+
+        <div class="cs-section__head radar-panel__head">
+          <h2 class="cs-section__title"><i data-lucide="list-checks"></i>Đối chiếu từng chiều</h2>
+          <span class="cs-section__meta">Thực tế / chuẩn</span>
+        </div>
+        <div class="cs-list" id="dimensionList"></div>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="tableTitle">
+      <div class="cs-section__head">
+        <h2 class="cs-section__title" id="tableTitle"><i data-lucide="table"></i>Ma trận năng lực và kế hoạch cải tiến</h2>
+      </div>
+      <div id="radarTable"></div>
+    </section>
+  </article>
+
+  <script src="../js/chart-radar-competency.js"></script>
+</body>
+</html>

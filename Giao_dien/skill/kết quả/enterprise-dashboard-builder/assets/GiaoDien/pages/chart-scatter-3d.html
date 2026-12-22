@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phân tán 3D dự án đầu tư</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/chart-system.css">
+  <link rel="stylesheet" href="../css/chart-scatter-3d.css">
+  <!-- Ghim phiên bản; Highcharts cần giấy phép khi dùng thương mại -->
+  <script src="https://cdn.jsdelivr.net/npm/highcharts@11.4.8/highcharts.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highcharts@11.4.8/highcharts-3d.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.70.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/shared-data.js"></script>
+  <script src="../js/chart-system.js"></script>
+</head>
+<body class="cs-page">
+
+  <article class="cs-block" aria-labelledby="blockTitle">
+    <header class="cs-head">
+      <nav class="cs-nav" aria-label="Điều hướng">
+        <a href="../index.html" class="cs-back"><i data-lucide="arrow-left"></i>Dashboard tổng</a>
+        <span class="cs-tag"><i data-lucide="orbit"></i>Phân tán 3D</span>
+        <span class="cs-tag cs-tag--muted"><i data-lucide="folder-kanban"></i>7 dự án</span>
+      </nav>
+      <div class="cs-titlebar">
+        <div>
+          <h1 class="cs-title" id="blockTitle">Không gian đầu tư 3 chiều của 7 dự án</h1>
+          <p class="cs-subtitle">Trục ngang là ngân sách, trục đứng là lợi nhuận, trục sâu là số nhân sự; màu càng đậm thì ROI càng cao. Kéo chuột để xoay khối và xem cụm dự án từ nhiều phía.</p>
+        </div>
+      </div>
+    </header>
+
+    <section aria-label="Biểu đồ phân tán 3D">
+      <div class="v3d-toolbar">
+        <div class="v3d-scale" id="roiScale"></div>
+        <div class="v3d-controls" role="group" aria-label="Điều chỉnh góc nhìn">
+          <label class="v3d-control"><span>Độ nghiêng <b id="valAlpha"></b></span><input type="range" id="sliderAlpha" min="0" max="40" step="1"></label>
+          <label class="v3d-control"><span>Góc xoay <b id="valBeta"></b></span><input type="range" id="sliderBeta" min="-80" max="80" step="1"></label>
+          <button type="button" class="cs-back" id="btnReset"><i data-lucide="rotate-ccw"></i>Góc mặc định</button>
+        </div>
+      </div>
+      <div id="sc3DContainer" class="v3d-chart" aria-label="Biểu đồ phân tán 3D các dự án" role="img"></div>
+      <div class="v3d-readout" id="sc3dReadout" aria-live="polite"></div>
+    </section>
+
+    <div id="sc3dStats"></div>
+    <details id="sc3dTable"></details>
+  </article>
+
+  <script src="../js/chart-scatter-3d.js"></script>
+</body>
+</html>

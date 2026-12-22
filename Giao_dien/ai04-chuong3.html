@@ -462,10 +462,10 @@
       font-weight: 700;
     }
 
-    /* Slide 1: 5 clickable roadmap cards */
+    /* Slide 1: 6 clickable roadmap cards */
     .roadmap-jump-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 10px;
       margin-top: 1rem;
     }
@@ -812,6 +812,12 @@
               <div class="roadmap-jump-icon" style="background:#fff1f2;color:#e11d48;"><i class="fa-solid fa-arrows-spin"></i></div>
               <div class="roadmap-jump-title">Quy trình 5 bước</div>
               <div class="roadmap-jump-sub">Slide 6</div>
+            </button>
+
+            <button type="button" class="roadmap-jump-card" data-go-slide="7">
+              <div class="roadmap-jump-icon" style="background:#ecfeff;color:#0891b2;"><i class="fa-solid fa-chart-line"></i></div>
+              <div class="roadmap-jump-title">Bài tập Skill</div>
+              <div class="roadmap-jump-sub">Slide 7</div>
             </button>
           </div>
         </div>
@@ -1253,6 +1259,152 @@ LƯU Ý:
         </div>
       </section>
 
+      <!-- ================= SLIDE 7: BÀI TẬP THỰC HÀNH SKILL ================= -->
+      <section class="slide-page" data-slide="7" id="slide-7">
+        <div class="slide-content">
+          <div class="section-badge gsap-fade">THỰC HÀNH · DÙNG SKILL ĐÓNG GÓI</div>
+          <h2 class="slide-title gsap-fade">Bài Tập: Dùng Skill <code>enterprise-dashboard-builder</code> Tạo Báo Cáo 12 Tháng</h2>
+
+          <div class="step-pager" data-step-pager>
+            <button type="button" class="step-side-btn step-prev" title="Trang trước"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="step-side-btn step-next" title="Trang tiếp"><i class="fa-solid fa-chevron-right"></i></button>
+
+            <!-- TRANG 1: TẢI BỘ TÀI NGUYÊN & PROMPT THỰC HÀNH -->
+            <div class="step-pager-item active">
+              <div class="step-guide-head">
+                <div class="step-num-badge">1</div>
+                <div>
+                  <h4>Tài Nguyên Đầu Vào &amp; Yêu Cầu Thực Hành</h4>
+                  <p>Cài gói Skill chuẩn vào máy, nạp file Excel 12 tháng thiết bị điện tử và chạy lệnh tạo Dashboard.</p>
+                </div>
+              </div>
+
+              <div class="download-bar-ch3" style="padding:10px 14px;">
+                <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                  <a href="assets/ai04_chuong3/enterprise-dashboard-builder.zip" download="enterprise-dashboard-builder.zip" class="btn-download-file" style="background:#4f46e5;">
+                    <i class="fa-solid fa-box-archive"></i> Tải Skill (.zip)
+                  </a>
+                  <a href="assets/ai04_chuong3/Quan_Ly_Thiet_Bi_Dien_Tu_12_Thang_2026.xlsx" download="Quan_Ly_Thiet_Bi_Dien_Tu_12_Thang_2026.xlsx" class="btn-download-file">
+                    <i class="fa-solid fa-file-excel"></i> Tải Excel 12 Tháng (.xlsx)
+                  </a>
+                </div>
+                <span style="font-size:0.88rem;color:#334155;font-weight:700;">6 sheets · 1.920 giao dịch · 8 CN · 80 NV · 40 ảnh SKU</span>
+              </div>
+
+              <div class="pager-split equal">
+                <div class="pager-side-col">
+                  <div class="rule-callout info">
+                    <i class="fa-solid fa-filter"></i>
+                    <div><strong>Lọc chuẩn:</strong> Chỉ tính đơn <code>Hoan_thanh</code> (loại <code>Da_huy</code> &amp; <code>Bao_hanh_RMA</code>).</div>
+                  </div>
+                  <div class="rule-callout indigo">
+                    <i class="fa-solid fa-folder-tree"></i>
+                    <div><strong>Đóng gói đầu ra:</strong> Toàn bộ kết quả đặt trong <code>GiaoDien/</code>, chỉ gồm <code>.html</code>, <code>.css</code>, <code>.js</code>.</div>
+                  </div>
+                  <div class="rule-callout warn">
+                    <i class="fa-solid fa-check-double"></i>
+                    <div><strong>Số đối chiếu:</strong> <code>1.641</code> đơn hợp lệ · <code>47,47 Tỷ</code> doanh thu · <code>2,15 Tỷ</code> LN ròng.</div>
+                  </div>
+                  <div class="rule-callout ok">
+                    <i class="fa-solid fa-terminal"></i>
+                    <div><strong>Kiểm định:</strong> Chạy <code>verify_giao_dien.js</code> đạt exit code <code>0</code> (không nút In).</div>
+                  </div>
+                </div>
+
+                <div class="prompt-box-pro" style="height:100%;">
+                  <div class="prompt-box-head">
+                    <span>Prompt thực hành (Copy 1-chạm)</span>
+                    <button type="button" class="btn-copy-oneclick" data-copy-target="promptDashboardEx"><i class="fa-regular fa-copy"></i> <span>Sao chép</span></button>
+                  </div>
+                  <pre class="prompt-box-code" id="promptDashboardEx" style="flex:1;">VIỆC: Dùng skill enterprise-dashboard-builder lập Web Dashboard phân tích 12 tháng 2026
+NGUỒN: Quan_Ly_Thiet_Bi_Dien_Tu_12_Thang_2026.xlsx
+KẾT QUẢ: Thư mục GiaoDien/ gồm trang tổng quan + 5 khối biểu đồ chi tiết
+LƯU Ý:
+- Chỉ tính đơn Hoan_thanh; loại Da_huy & Bao_hanh_RMA
+- Trình bày đủ: KPI tổng, Xu hướng 12T, Xếp hạng 8 CN & Nhân sự, Cơ cấu 5 nhóm SKU/OPEX, Bảng tra cứu SheetJS
+- Chạy verify_giao_dien.js xác nhận đạt chuẩn trước khi báo xong</pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- TRANG 2: CẤU TRÚC BÁO CÁO & TIÊU CHÍ ĐÁNH GIÁ -->
+            <div class="step-pager-item">
+              <div class="step-guide-head">
+                <div class="step-num-badge emerald">2</div>
+                <div>
+                  <h4>Cấu Trúc Báo Cáo &amp; Tiêu Chí Đánh Giá (Tối Giản)</h4>
+                  <p>Dashboard đạt chuẩn phải trình bày đủ 5 khối bên trái và đáp ứng 4 tiêu chí chấm điểm bên phải.</p>
+                </div>
+              </div>
+
+              <div class="pager-split equal">
+                <div class="skill-table-wrap">
+                  <table class="skill-table">
+                    <thead>
+                      <tr>
+                        <th style="width:36%;">Khối báo cáo</th>
+                        <th style="width:64%;">Nội dung bắt buộc</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>1. KPI Tổng Quan</strong></td>
+                        <td>Đơn hoàn thành, Doanh thu, Lợi nhuận ròng, % Đạt KPI.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>2. Xu Hướng 12T</strong></td>
+                        <td>Combo Area/Line (<code>T01–T12</code>): Doanh thu vs OPEX vs LN.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>3. CN &amp; Nhân Sự</strong></td>
+                        <td>Xếp hạng 8 Chi nhánh &amp; Top nhân viên theo doanh số KPI.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>4. Thiết Bị &amp; OPEX</strong></td>
+                        <td>Tỷ trọng 5 nhóm SKU (có cảnh báo tồn) + Cơ cấu OPEX.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>5. Bảng Tra Cứu</strong></td>
+                        <td>Lọc theo Tháng / Chi nhánh / Trạng thái + xuất Excel (SheetJS).</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="skill-table-wrap">
+                  <table class="skill-table">
+                    <thead>
+                      <tr>
+                        <th style="width:34%;">Tiêu chí</th>
+                        <th style="width:66%;">Yêu cầu đạt chuẩn</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Số liệu (30%)</strong></td>
+                        <td>Khớp 100% file Excel, không cộng nhầm đơn hủy/RMA.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Biểu đồ (25%)</strong></td>
+                        <td>Đủ 5 khối, chọn đúng loại biểu đồ, có tương tác lọc.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Chuẩn Skill (25%)</strong></td>
+                        <td>Gọn trong <code>GiaoDien/</code>, chỉ <code>.html/.css/.js</code>, pass <code>verify</code>.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Trình bày (20%)</strong></td>
+                        <td>Sạch, dễ quét, có 3 nhận xét điều hành cốt lõi.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
 
     <!-- SPEAKER NOTES DRAWER -->
@@ -1263,7 +1415,7 @@ LƯU Ý:
           <span>KỊCH BẢN GIẢNG VIÊN (AI-04 CHƯƠNG 3)</span>
         </div>
         <div class="drawer-tools">
-          <span class="slide-indicator-tag" id="drawerSlideTag">Slide 1 / 6</span>
+          <span class="slide-indicator-tag" id="drawerSlideTag">Slide 1 / 7</span>
           <button id="closeDrawerBtn" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
         </div>
       </div>
@@ -1280,6 +1432,6 @@ LƯU Ý:
     </div>
   </div>
 
-  <script src="ai04-chuong3.js?v=20261212_1920"></script>
+  <script src="ai04-chuong3.js?v=20261222_1545"></script>
 </body>
 </html>

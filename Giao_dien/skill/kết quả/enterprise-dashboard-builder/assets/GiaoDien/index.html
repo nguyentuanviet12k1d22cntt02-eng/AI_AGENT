@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh Sách Các Biểu Đồ - Enterprise BI</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/chart-system.css">
+
+  <!-- Core Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@8.7.0/dist/apexcharts.min.js"></script>
+  <!-- Highcharts 3D cho ô tròn 3D (ghim phiên bản; cần giấy phép khi dùng thương mại) -->
+  <script src="https://cdn.jsdelivr.net/npm/highcharts@11.4.8/highcharts.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highcharts@11.4.8/highcharts-3d.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.70.0/dist/umd/lucide.min.js"></script>
+  <script src="js/shared-data.js"></script>
+  <script src="js/chart-system.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- SIDEBAR NAVIGATION (ĐIỀU HƯỚNG TỔNG QUAN & TỪNG TRANG CHI TIẾT) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="sidebar-brand">
+          <div class="brand-icon">
+            <i data-lucide="layout-dashboard"></i>
+          </div>
+          <div class="logo-text">
+            <div class="brand-title">Enterprise BI</div>
+            <div class="brand-subtitle">Executive Suite</div>
+          </div>
+        </a>
+        <button class="toggle-sidebar-btn" id="toggle-sidebar-btn" title="Thu gọn menu">
+          <i data-lucide="chevron-left"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-content" id="sidebar-content">
+        <div class="sidebar-curve-indicator" id="sidebar-curve-indicator" aria-hidden="true">
+          <svg id="sidebar-curve-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sidebarCurveFill" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f2f5ff" />
+                <stop offset="50%" stop-color="#f8fafc" />
+                <stop offset="100%" stop-color="#f8fafc" />
+              </linearGradient>
+              <linearGradient id="sidebarCurveStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6366f1" />
+                <stop offset="45%" stop-color="#a5b4fc" />
+                <stop offset="100%" stop-color="#e2e8f0" />
+              </linearGradient>
+            </defs>
+            <path id="sidebar-curve-fill-path" fill="url(#sidebarCurveFill)" />
+            <path id="sidebar-curve-stroke-path" class="curve-stroke-path" fill="none" stroke="url(#sidebarCurveStroke)" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="nav-category">Trang Chủ & Tổng Quan</div>
+          <ul class="nav-list">
+            <li>
+              <a href="index.html" class="nav-item active">
+                <i data-lucide="layout-grid"></i>
+                <span class="nav-label">Danh Sách Các Biểu Đồ</span>
+                <span class="badge-pill badge-blue">15 Biểu Đồ</span>
+              </a>
+            </li>
+            <li>
+              <a href="templates.html" target="_top" class="nav-item">
+                <i data-lucide="palette"></i>
+                <span class="nav-label">Thư Viện Mẫu UI</span>
+                <span class="badge-pill badge-purple">4 Mẫu</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="nav-category">Trang Biểu Đồ Chi Tiết (Pages)</div>
+          <ul class="nav-list">
+            <li>
+              <a href="pages/chart-revenue-trend.html" class="nav-item">
+                <i data-lucide="trending-up"></i>
+                <span class="nav-label">Xu Hướng Doanh Thu</span>
+                <span class="badge-pill badge-blue">Combo</span>
+              </a>
+            </li>
+            <li>
+              <a href="pages/chart-expense-donut.html" class="nav-item">
+                <i data-lucide="pie-chart"></i>
+                <span class="nav-label">Cơ Cấu Chi Phí OPEX</span>
+                <span class="badge-pill badge-purple">Donut</span>
+              </a>
+            </li>
+            <li>
+              <a href="pages/chart-kpi-gauge.html" class="nav-item">
+                <i data-lucide="target"></i>
+                <span class="nav-label">Đồng Hồ Hoàn Thành KPI</span>
+                <span class="badge-pill badge-green">Gauge</span>
+              </a>
+            </li>
+            <li>
+              <a href="pages/chart-radar-competency.html" class="nav-item">
+                <i data-lucide="activity"></i>
+                <span class="nav-label">Ma Trận Năng Lực 360°</span>
+                <span class="badge-pill badge-purple">Radar</span>
+              </a>
+            </li>
+            <li>
+              <a href="pages/chart-department-sales.html" class="nav-item">
+                <i data-lucide="bar-chart-3"></i>
+                <span class="nav-label">Doanh Số Theo Khối</span>
+                <span class="badge-pill badge-green">Column</span>
+              </a>
+            </li>
+            <li>
+              <a href="pages/chart-branch-ranking.html" class="nav-item">
+                <i data-lucide="award"></i>
+                <span class="nav-label">Xếp Hạng Chi Nhánh</span>
+                <span class="badge-pill badge-blue">Ranking</span>
+              </a>
+            </li>
+            <li>
+              <a href="pages/chart-activity-heatmap.html" class="nav-item">
+                <i data-lucide="calendar"></i>
+                <span class="nav-label">Mật Độ Giao Dịch Tuần</span>
+                <span class="badge-pill badge-blue">Heatmap</span>
+              </a>
+            </li>
+            <li>
+              <a href="pages/chart-project-scatter.html" class="nav-item">
+                <i data-lucide="scatter-chart"></i>
+                <span class="nav-label">Ngân Sách vs Lợi Nhuận</span>
+                <span class="badge-pill badge-green">Scatter</span>
+              </a>
+            </li>
+            <li>
+              <a href="pages/chart-market-treemap.html" class="nav-item">
+                <i data-lucide="grid"></i>
+                <span class="nav-label">Thị Phần Danh Mục</span>
+                <span class="badge-pill badge-purple">Treemap</span>
+              </a>
+            </li>
+            <li>
+              <a href="pages/chart-demographics-pie.html" class="nav-item">
+                <i data-lucide="pie-chart"></i>
+                <span class="nav-label">Phân Khúc Độ Tuổi (Pie)</span>
+                <span class="badge-pill badge-green">Exploded</span>
+              </a>
+            </li>
+            <li>
+              <a href="pages/chart-density-plot.html" class="nav-item">
+                <i data-lucide="activity"></i>
+                <span class="nav-label">Mật Độ Phân Phối (KDE)</span>
+                <span class="badge-pill badge-purple">Gaussian</span>
+              </a>
+            </li>
+            <li>
+              <a href="pages/chart-pie-3d.html" class="nav-item">
+                <i data-lucide="box"></i>
+                <span class="nav-label">Biểu Đồ Tròn 3D Khối</span>
+                <span class="badge-pill badge-purple">Pie 3D</span>
+              </a>
+            </li>
+            <li>
+              <a href="pages/chart-column-3d.html" class="nav-item">
+                <i data-lucide="chart-column"></i>
+                <span class="nav-label">Biểu Đồ Cột 3D</span>
+                <span class="badge-pill badge-purple">Column 3D</span>
+              </a>
+            </li>
+            <li>
+              <a href="pages/chart-scatter-3d.html" class="nav-item">
+                <i data-lucide="orbit"></i>
+                <span class="nav-label">Phân Tán 3D Dự Án</span>
+                <span class="badge-pill badge-purple">Scatter 3D</span>
+              </a>
+            </li>
+            <li>
+              <a href="pages/chart-matrix-3d.html" class="nav-item">
+                <i data-lucide="boxes"></i>
+                <span class="nav-label">Ma Trận Cột 3D</span>
+                <span class="badge-pill badge-purple">Matrix 3D</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="nav-category">Dữ Liệu Nguồn Excel</div>
+          <ul class="nav-list">
+            <li>
+              <a href="pages/table-excel-data.html" class="nav-item">
+                <i data-lucide="sheet"></i>
+                <span class="nav-label">Bảng Dữ Liệu Excel (SheetJS)</span>
+                <span class="badge-pill badge-blue">XLSX</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-avatar">QM</div>
+        <div class="sidebar-user-info">
+          <div class="user-name">Trần Quang Minh</div>
+          <div class="user-role">Giám Đốc FP&A</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WRAPPER -->
+    <div class="main-wrapper">
+      
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="page-title-box">
+            <h1>Danh Sách Các Biểu Đồ</h1>
+            <div class="page-breadcrumb">
+              <span>Báo Cáo Quản Trị</span>
+              <i data-lucide="chevron-right" style="width: 13px; height: 13px;"></i>
+              <span class="current">Tập Hợp Tất Cả Biểu Đồ Doanh Nghiệp</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <a href="templates.html" target="_top" class="btn btn-white" title="Xem danh sách các mẫu giao diện Dashboard">
+            <i data-lucide="palette"></i>
+            <span>Thư Viện Mẫu</span>
+          </a>
+          <a href="pages/table-excel-data.html" class="btn btn-white" title="Xem và quản trị dữ liệu Excel">
+            <i data-lucide="sheet"></i>
+            <span>Dữ Liệu Excel</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT BODY -->
+      <main class="page-body">
+
+        <!-- FILTER TOOLBAR -->
+        <div class="filter-card">
+          <div class="filter-left">
+            <div class="filter-group">
+              <span class="filter-label"><i data-lucide="calendar" style="width: 14px; height: 14px; margin-right: 4px;"></i> Kỳ Báo Cáo:</span>
+              <select class="custom-select" id="filter-year">
+                <option value="2026" selected>Năm Tài Chính 2026 (Đầy đủ 12 Tháng)</option>
+                <option value="2025">Năm Tài Chính 2025 (Đối chiếu)</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label"><i data-lucide="layers" style="width: 14px; height: 14px; margin-right: 4px;"></i> Đơn Vị:</span>
+              <select class="custom-select" id="filter-dept">
+                <option value="all" selected>Toàn Bộ Tập Đoàn (Tất cả khối)</option>
+                <option value="b2b">Khối Kinh Doanh B2B</option>
+                <option value="b2c">Khối Chuỗi Cửa Hàng B2C</option>
+                <option value="saas">Giải Pháp & Phần Mềm SaaS</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-right">
+            <div class="date-preset-group">
+              <button class="date-pill active">Toàn Năm</button>
+              <button class="date-pill">Quý 4</button>
+              <button class="date-pill">Quý 3</button>
+              <button class="date-pill">Tháng Này</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 HERO KPI METRIC SUMMARY CARDS (LOAD TỨC THÌ, SIÊU NHẸ) -->
+        <section class="kpi-grid">
+          
+          <div class="kpi-card">
+            <div class="kpi-card-header">
+              <span class="kpi-title">Doanh Thu Thuần (YTD)</span>
+              <div class="kpi-icon-wrap icon-blue"><i data-lucide="dollar-sign"></i></div>
+            </div>
+            <div class="kpi-value">
+              <span>28,45</span>
+              <span class="kpi-unit">tỷ ₫</span>
+            </div>
+            <div id="spark-rev" class="kpi-sparkline"></div>
+            <div class="kpi-footer">
+              <div class="trend-badge trend-up"><i data-lucide="trending-up" style="width: 14px; height: 14px;"></i> +15,4%</div>
+              <span class="kpi-subtext">so với cùng kỳ · mục tiêu 32 tỷ</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-header">
+              <span class="kpi-title">Chi Phí Hoạt Động (OPEX)</span>
+              <div class="kpi-icon-wrap icon-orange"><i data-lucide="credit-card"></i></div>
+            </div>
+            <div class="kpi-value">
+              <span>16,12</span>
+              <span class="kpi-unit">tỷ ₫</span>
+            </div>
+            <div id="spark-exp" class="kpi-sparkline"></div>
+            <div class="kpi-footer">
+              <div class="trend-badge trend-up"><i data-lucide="arrow-down-right" style="width: 14px; height: 14px;"></i> −4,2%</div>
+              <span class="kpi-subtext">tiết kiệm 710 triệu</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-header">
+              <span class="kpi-title">Lợi Nhuận Ròng (EBITDA)</span>
+              <div class="kpi-icon-wrap icon-green"><i data-lucide="trending-up"></i></div>
+            </div>
+            <div class="kpi-value">
+              <span>12,33</span>
+              <span class="kpi-unit">tỷ ₫</span>
+            </div>
+            <div id="spark-prof" class="kpi-sparkline"></div>
+            <div class="kpi-footer">
+              <div class="trend-badge trend-up"><i data-lucide="trending-up" style="width: 14px; height: 14px;"></i> +18,2%</div>
+              <span class="kpi-subtext">biên lợi nhuận <b>43,3%</b></span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-header">
+              <span class="kpi-title">Tiến Độ Hoàn Thành KPI</span>
+              <div class="kpi-icon-wrap icon-purple"><i data-lucide="award"></i></div>
+            </div>
+            <div class="kpi-value">
+              <span>90,7</span>
+              <span class="kpi-unit">%</span>
+            </div>
+            <div id="spark-kpi" class="kpi-sparkline"></div>
+            <div class="kpi-footer">
+              <div class="trend-badge trend-up"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Vượt tiến độ</div>
+              <span class="kpi-subtext">còn 57 ngày</span>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- BENTO GRID: TẬP HỢP TOÀN BỘ CÁC LOẠI BIỂU ĐỒ TRÊN TRANG INDEX -->
+        <div class="dashboard-overview-grid">
+          
+          <!-- LƯỚI 12 BIỂU ĐỒ: MỖI HÀNG 3 Ô, MỖI Ô LÀ MỘT DASHBOARD THU GỌN.
+               "Xem chi tiết" mở trang thiết kế đầy đủ của biểu đồ trong cửa sổ ngay trên trang này. -->
+          <section class="idx-grid" aria-label="12 biểu đồ tổng quan">
+            <article class="idx-card">
+              <header class="idx-card__head">
+                <div class="idx-card__text">
+                  <span class="cs-tag"><i data-lucide="chart-spline"></i>Vùng & đường</span>
+                  <h3 class="idx-card__title">Doanh thu so với mục tiêu</h3>
+                  <p class="idx-card__sub">12 tháng 2026 · triệu đồng</p>
+                </div>
+                <button type="button" class="idx-card__open" data-detail="pages/chart-revenue-trend.html" data-title="Doanh thu so với mục tiêu">
+                  <span>Xem chi tiết</span><i data-lucide="maximize-2"></i>
+                </button>
+              </header>
+              <div id="chart-revenue-main" class="idx-card__chart"></div>
+            </article>
+
+            <article class="idx-card">
+              <header class="idx-card__head">
+                <div class="idx-card__text">
+                  <span class="cs-tag"><i data-lucide="chart-pie"></i>Vành khuyên</span>
+                  <h3 class="idx-card__title">Cơ cấu chi phí vận hành</h3>
+                  <p class="idx-card__sub">16,12 tỷ đồng · 5 nhóm chi phí</p>
+                </div>
+                <button type="button" class="idx-card__open" data-detail="pages/chart-expense-donut.html" data-title="Cơ cấu chi phí vận hành">
+                  <span>Xem chi tiết</span><i data-lucide="maximize-2"></i>
+                </button>
+              </header>
+              <div id="chart-expense-donut" class="idx-card__chart"></div>
+            </article>
+
+            <article class="idx-card">
+              <header class="idx-card__head">
+                <div class="idx-card__text">
+                  <span class="cs-tag"><i data-lucide="target"></i>Vòng tiến độ</span>
+                  <h3 class="idx-card__title">Mức hoàn thành KPI</h3>
+                  <p class="idx-card__sub">Doanh số · CSAT · vận hành</p>
+                </div>
+                <button type="button" class="idx-card__open" data-detail="pages/chart-kpi-gauge.html" data-title="Mức hoàn thành KPI">
+                  <span>Xem chi tiết</span><i data-lucide="maximize-2"></i>
+                </button>
+              </header>
+              <div id="chart-kpi-radial" class="idx-card__chart"></div>
+            </article>
+
+            <article class="idx-card">
+              <header class="idx-card__head">
+                <div class="idx-card__text">
+                  <span class="cs-tag"><i data-lucide="radar"></i>Radar 6 chiều</span>
+                  <h3 class="idx-card__title">Năng lực vận hành</h3>
+                  <p class="idx-card__sub">Thực tế so với chuẩn HĐQT</p>
+                </div>
+                <button type="button" class="idx-card__open" data-detail="pages/chart-radar-competency.html" data-title="Năng lực vận hành">
+                  <span>Xem chi tiết</span><i data-lucide="maximize-2"></i>
+                </button>
+              </header>
+              <div id="chart-radar-main" class="idx-card__chart"></div>
+            </article>
+
+            <article class="idx-card">
+              <header class="idx-card__head">
+                <div class="idx-card__text">
+                  <span class="cs-tag"><i data-lucide="chart-column-stacked"></i>Cột chồng</span>
+                  <h3 class="idx-card__title">Doanh số theo khối</h3>
+                  <p class="idx-card__sub">4 quý 2026 · tỷ đồng</p>
+                </div>
+                <button type="button" class="idx-card__open" data-detail="pages/chart-department-sales.html" data-title="Doanh số theo khối kinh doanh">
+                  <span>Xem chi tiết</span><i data-lucide="maximize-2"></i>
+                </button>
+              </header>
+              <div id="chart-department-sales" class="idx-card__chart"></div>
+            </article>
+
+            <article class="idx-card">
+              <header class="idx-card__head">
+                <div class="idx-card__text">
+                  <span class="cs-tag"><i data-lucide="chart-bar"></i>Thanh xếp hạng</span>
+                  <h3 class="idx-card__title">Xếp hạng 6 chi nhánh</h3>
+                  <p class="idx-card__sub">Doanh số lũy kế · tỷ đồng</p>
+                </div>
+                <button type="button" class="idx-card__open" data-detail="pages/chart-branch-ranking.html" data-title="Xếp hạng 6 chi nhánh">
+                  <span>Xem chi tiết</span><i data-lucide="maximize-2"></i>
+                </button>
+              </header>
+              <div id="chart-branch-ranking" class="idx-card__chart"></div>
+            </article>
+
+            <article class="idx-card">
+              <header class="idx-card__head">
+                <div class="idx-card__text">
+                  <span class="cs-tag"><i data-lucide="grid-3x3"></i>Bản đồ nhiệt</span>
+                  <h3 class="idx-card__title">Mật độ xử lý hồ sơ</h3>
+                  <p class="idx-card__sub">Ngày trong tuần × khung giờ</p>
+                </div>
+                <button type="button" class="idx-card__open" data-detail="pages/chart-activity-heatmap.html" data-title="Mật độ xử lý hồ sơ">
+                  <span>Xem chi tiết</span><i data-lucide="maximize-2"></i>
+                </button>
+              </header>
+              <div id="chart-activity-heatmap" class="idx-card__chart"></div>
+            </article>
+
+            <article class="idx-card">
+              <header class="idx-card__head">
+                <div class="idx-card__text">
+                  <span class="cs-tag"><i data-lucide="chart-scatter"></i>Bong bóng</span>
+                  <h3 class="idx-card__title">Hiệu quả đầu tư dự án</h3>
+                  <p class="idx-card__sub">Ngân sách × lợi nhuận · màu = ROI</p>
+                </div>
+                <button type="button" class="idx-card__open" data-detail="pages/chart-project-scatter.html" data-title="Hiệu quả đầu tư dự án">
+                  <span>Xem chi tiết</span><i data-lucide="maximize-2"></i>
+                </button>
+              </header>
+              <div id="chart-project-scatter" class="idx-card__chart"></div>
+            </article>
+
+            <article class="idx-card">
+              <header class="idx-card__head">
+                <div class="idx-card__text">
+                  <span class="cs-tag"><i data-lucide="layout-dashboard"></i>Treemap</span>
+                  <h3 class="idx-card__title">Quy mô 8 mảng thị trường</h3>
+                  <p class="idx-card__sub">Diện tích tỷ lệ với doanh thu</p>
+                </div>
+                <button type="button" class="idx-card__open" data-detail="pages/chart-market-treemap.html" data-title="Quy mô 8 mảng thị trường">
+                  <span>Xem chi tiết</span><i data-lucide="maximize-2"></i>
+                </button>
+              </header>
+              <div id="chart-market-treemap" class="idx-card__chart"></div>
+            </article>
+
+            <article class="idx-card">
+              <header class="idx-card__head">
+                <div class="idx-card__text">
+                  <span class="cs-tag"><i data-lucide="users"></i>Tròn tách lát</span>
+                  <h3 class="idx-card__title">Cơ cấu độ tuổi khách hàng</h3>
+                  <p class="idx-card__sub">1.000.000 khách hàng · 6 nhóm</p>
+                </div>
+                <button type="button" class="idx-card__open" data-detail="pages/chart-demographics-pie.html" data-title="Cơ cấu độ tuổi khách hàng">
+                  <span>Xem chi tiết</span><i data-lucide="maximize-2"></i>
+                </button>
+              </header>
+              <div id="chart-demographics-pie-index" class="idx-card__chart"></div>
+            </article>
+
+            <article class="idx-card">
+              <header class="idx-card__head">
+                <div class="idx-card__text">
+                  <span class="cs-tag"><i data-lucide="activity"></i>Mật độ phân phối</span>
+                  <h3 class="idx-card__title">Thời gian xử lý giao dịch</h3>
+                  <p class="idx-card__sub">50.000 giao dịch · SLA 5,5 s</p>
+                </div>
+                <button type="button" class="idx-card__open" data-detail="pages/chart-density-plot.html" data-title="Thời gian xử lý giao dịch">
+                  <span>Xem chi tiết</span><i data-lucide="maximize-2"></i>
+                </button>
+              </header>
+              <div id="chart-density-index" class="idx-card__chart"></div>
+            </article>
+
+            <article class="idx-card">
+              <header class="idx-card__head">
+                <div class="idx-card__text">
+                  <span class="cs-tag"><i data-lucide="cylinder"></i>Tròn 3D</span>
+                  <h3 class="idx-card__title">Doanh thu 5 phân khúc</h3>
+                  <p class="idx-card__sub">48,5 tỷ đồng · VIP được nhấc lên</p>
+                </div>
+                <button type="button" class="idx-card__open" data-detail="pages/chart-pie-3d.html" data-title="Doanh thu 5 phân khúc">
+                  <span>Xem chi tiết</span><i data-lucide="maximize-2"></i>
+                </button>
+              </header>
+              <div id="chart-pie3d-index-widget" class="idx-card__chart"></div>
+            </article>
+
+            <article class="idx-card">
+              <header class="idx-card__head">
+                <div class="idx-card__text">
+                  <span class="cs-tag"><i data-lucide="box"></i>Cột 3D</span>
+                  <h3 class="idx-card__title">Doanh thu dạng cột 3D</h3>
+                  <p class="idx-card__sub">12 tháng 2026 · cột đậm = vượt mục tiêu</p>
+                </div>
+                <button type="button" class="idx-card__open" data-detail="pages/chart-column-3d.html" data-title="Doanh thu dạng cột 3D">
+                  <span>Xem chi tiết</span><i data-lucide="maximize-2"></i>
+                </button>
+              </header>
+              <div id="chart-column3d-index" class="idx-card__chart"></div>
+            </article>
+
+            <article class="idx-card">
+              <header class="idx-card__head">
+                <div class="idx-card__text">
+                  <span class="cs-tag"><i data-lucide="orbit"></i>Phân tán 3D</span>
+                  <h3 class="idx-card__title">Không gian đầu tư 3 chiều</h3>
+                  <p class="idx-card__sub">Ngân sách × lợi nhuận × nhân sự</p>
+                </div>
+                <button type="button" class="idx-card__open" data-detail="pages/chart-scatter-3d.html" data-title="Không gian đầu tư 3 chiều">
+                  <span>Xem chi tiết</span><i data-lucide="maximize-2"></i>
+                </button>
+              </header>
+              <div id="chart-scatter3d-index" class="idx-card__chart"></div>
+            </article>
+            <article class="idx-card">
+              <header class="idx-card__head">
+                <div class="idx-card__text">
+                  <span class="cs-tag"><i data-lucide="boxes"></i>Ma trận cột 3D</span>
+                  <h3 class="idx-card__title">Địa hình tải công việc</h3>
+                  <p class="idx-card__sub">7 ngày × 5 khung giờ · số hồ sơ</p>
+                </div>
+                <button type="button" class="idx-card__open" data-detail="pages/chart-matrix-3d.html" data-title="Địa hình tải công việc">
+                  <span>Xem chi tiết</span><i data-lucide="maximize-2"></i>
+                </button>
+              </header>
+              <div id="chart-matrix3d-index" class="idx-card__chart"></div>
+            </article>
+          </section>
+
+
+          <!-- HÀNG 8: BẢNG DỮ LIỆU HỢP ĐỒNG GẦN NHẤT (12 CỘT) -->
+          <div class="chart-row">
+            <div class="col-12">
+              <div class="chart-card">
+                <div class="chart-card-header">
+                  <div class="chart-header-left">
+                    <span class="chart-badge-tag badge-blue">SheetJS Excel Integration</span>
+                    <h3>
+                      <i data-lucide="sheet" style="color: #2563EB; width: 18px; height: 18px;"></i>
+                      Top 5 Hợp Đồng Doanh Nghiệp Mới Nhất
+                    </h3>
+                    <p>Trích xuất từ tệp Excel báo cáo nội bộ với tính năng đối chiếu và lọc tự động</p>
+                  </div>
+                  <div class="chart-actions">
+                    <a href="pages/table-excel-data.html" class="btn btn-primary btn-sm">
+                      <i data-lucide="table"></i>
+                      <span>Mở Bảng Excel Đầy Đủ & Tìm Kiếm ↗</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="chart-body">
+                  <div style="overflow-x: auto;">
+                    <table class="data-table" style="border: 1px solid var(--border-light); border-radius: var(--radius-md);">
+                      <thead>
+                        <tr>
+                          <th>Mã Hợp Đồng</th>
+                          <th>Khách Hàng Doanh Nghiệp</th>
+                          <th>Bộ Phận Phụ Trách</th>
+                          <th>Chuyên Viên Quản Lý</th>
+                          <th>Giá Trị Hợp Đồng</th>
+                          <th>Ngày Ký Kết</th>
+                          <th>Trạng Thái</th>
+                        </tr>
+                      </thead>
+                      <tbody id="overview-table-body">
+                        <!-- Render từ EnterpriseDataset -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+
+  <!-- CỬA SỔ XEM CHI TIẾT BIỂU ĐỒ (nhúng trang chi tiết ở chế độ embed) -->
+  <dialog class="idx-dialog" id="detailDialog" aria-labelledby="detailTitle">
+    <div class="idx-dialog__bar">
+      <h2 class="idx-dialog__title" id="detailTitle">Chi tiết biểu đồ</h2>
+      <div class="idx-dialog__actions">
+        <a class="cs-back" id="detailOpenPage" href="#" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Mở trang riêng</a>
+        <button type="button" class="idx-dialog__close" id="detailClose" aria-label="Đóng"><i data-lucide="x"></i></button>
+      </div>
+    </div>
+    <iframe class="idx-dialog__frame" id="detailFrame" title="Chi tiết biểu đồ"></iframe>
+  </dialog>
+    <script src="js/index.js"></script>
+</body>
+</html>

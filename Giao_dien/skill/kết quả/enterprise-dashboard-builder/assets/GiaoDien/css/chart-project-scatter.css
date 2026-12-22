@@ -1,0 +1,135 @@
+/* ==========================================================================
+   KHỐI HIỆU QUẢ ĐẦU TƯ DỰ ÁN (BONG BÓNG)
+   Dùng riêng cho: pages/chart-project-scatter.html — phần chung nằm ở chart-system.css
+   ========================================================================== */
+
+.scatter-chart {
+  min-height: 500px;
+  margin: 0 -8px 0 -4px;
+}
+
+/* Ký hiệu A–G đặt đúng tâm bong bóng */
+.bubble-code {
+  font-family: var(--cs-font);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+/* Thang màu ROI (tuần tự, 5 bậc) */
+.roi-scale {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--cs-ink-3);
+}
+
+.roi-scale__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cs-ink-2);
+}
+
+.roi-scale__bar {
+  display: flex;
+  gap: 2px;
+}
+
+.roi-scale__bar span {
+  width: 22px;
+  height: 10px;
+  background: var(--c);
+}
+
+.roi-scale__bar span:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.roi-scale__bar span:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.roi-scale__val {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--cs-ink-2);
+}
+
+.roi-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.roi-note__key {
+  --c: var(--cs-ink-3);
+}
+
+/* Đường ROI bình quân vẽ chồng trong SVG */
+.roi-line {
+  stroke: #64748B;
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+  fill: none;
+}
+
+/* Bảng xếp hạng bên phải */
+.scatter-panel {
+  padding-top: 2px;
+}
+
+.project-row {
+  padding: 10px 12px;
+}
+
+.project-row__top {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--t);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3px var(--cs-line);
+}
+
+.project-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cs-ink);
+}
+
+.project-roi {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cs-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.project-row .cs-meter {
+  margin: 8px 0 0 38px;
+  height: 5px;
+}
+
+.project-meta {
+  margin: 6px 0 0 38px;
+  font-size: 12.5px;
+  color: var(--cs-ink-3);
+  font-variant-numeric: tabular-nums;
+}

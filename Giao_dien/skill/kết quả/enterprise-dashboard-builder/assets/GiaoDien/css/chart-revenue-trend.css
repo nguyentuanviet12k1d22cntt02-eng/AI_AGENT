@@ -1,0 +1,9 @@
+/* ==========================================================================
+   KHỐI DOANH THU THEO THÁNG (VÙNG + ĐƯỜNG)
+   Dùng riêng cho: pages/chart-revenue-trend.html — phần chung nằm ở chart-system.css
+   ========================================================================== */
+
+.revenue-chart {
+  min-height: 380px;
+  margin: 0 -8px 0 -4px;
+}

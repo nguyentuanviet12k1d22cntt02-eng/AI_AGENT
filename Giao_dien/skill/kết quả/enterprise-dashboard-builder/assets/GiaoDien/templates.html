@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thư Viện Mẫu Dashboard & Biểu Đồ - Enterprise BI</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheets (Tách biệt 100%, không inline style) -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/templates.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.70.0/dist/umd/lucide.min.js"></script>
+</head>
+
+<body class="tpl-body">
+
+  <!-- CHẾ ĐỘ 1: DANH SÁCH THƯ VIỆN CÁC MẪU DASHBOARD -->
+  <div class="tpl-gallery-view" id="tplGalleryView">
+
+    <header class="tpl-header">
+      <div class="tpl-header-left">
+        <a href="index.html" class="tpl-back-btn">
+          <i data-lucide="arrow-left"></i>
+          <span>Danh Sách Các Biểu Đồ</span>
+        </a>
+        <div>
+          <div class="tpl-eyebrow">
+            <span class="tpl-eyebrow-dot"></span>
+            TEMPLATE STUDIO • 4 MẪU DASHBOARD ĐỘC LẬP
+          </div>
+          <h1 class="tpl-title">Thư Viện Các Mẫu Giao Diện Dashboard</h1>
+          <p class="tpl-subtitle">Chọn một mẫu bên dưới để mở trực tiếp giao diện tương tác của mẫu đó.</p>
+        </div>
+      </div>
+
+      <div class="tpl-header-controls">
+        <div class="tpl-filter-pills" id="tplFilterPills">
+          <button type="button" class="tpl-filter-btn active" data-filter="all">Tất Cả (4)</button>
+          <button type="button" class="tpl-filter-btn" data-filter="dark">Dark Neon</button>
+          <button type="button" class="tpl-filter-btn" data-filter="fintech">Aqua FinTech</button>
+          <button type="button" class="tpl-filter-btn" data-filter="amber">Sunny Amber</button>
+          <button type="button" class="tpl-filter-btn" data-filter="curated">Prism Curated</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- LƯỚI DANH SÁCH CÁC MẪU -->
+    <main class="tpl-grid" id="tplGrid">
+      <!-- Render động từ js/templates.js -->
+    </main>
+
+  </div>
+
+  <!-- CHẾ ĐỘ 2: HIỂN THỊ GIAO DIỆN MẪU ĐÃ CHỌN -->
+  <div class="tpl-stage-view is-hidden" id="tplStageView">
+
+    <header class="tpl-stage-bar">
+      <div class="tpl-stage-left">
+        <button type="button" class="tpl-stage-back" id="tplBtnBackToList">
+          <i data-lucide="arrow-left"></i>
+          <span>Danh Sách Mẫu</span>
+        </button>
+        <div class="tpl-stage-divider"></div>
+        <span class="tpl-stage-current" id="tplStageTitle">Mẫu 1: Master Executive SaaS</span>
+      </div>
+    </header>
+
+    <div class="tpl-stage-canvas" id="tplStageCanvas">
+      <iframe class="tpl-stage-frame" id="tplStageFrame" title="Giao diện mẫu được chọn"></iframe>
+    </div>
+
+  </div>
+
+  <!-- Javascript Module (Tách rời 100%) -->
+  <script src="js/templates.js"></script>
+</body>
+
+</html>

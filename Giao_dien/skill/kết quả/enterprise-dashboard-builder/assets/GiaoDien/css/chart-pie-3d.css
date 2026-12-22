@@ -1,0 +1,257 @@
+/* ==========================================================================
+   KHỐI TRÒN 3D (HIGHCHARTS 3D)
+   Dùng riêng cho: pages/chart-pie-3d.html — phần chung nằm ở chart-system.css
+   Bỏ "bóng đổ mặt đất" tách rời cũ: khối 3D đã có mặt bên tối hơn, đủ chiều sâu.
+   ========================================================================== */
+
+.pie3d-layout {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 40px;
+}
+
+.pie3d-chart {
+  height: 400px;
+  cursor: grab;
+  user-select: none;
+}
+
+.pie3d-chart.is-dragging {
+  cursor: grabbing;
+}
+
+/* Thanh điều khiển góc nhìn */
+.pie3d-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding: 10px 14px;
+  border: 1px solid var(--cs-line-soft);
+  border-radius: var(--cs-r-md);
+  background: var(--cs-sunken);
+}
+
+.pie3d-control {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 120px;
+  flex: 1 1 120px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cs-ink-3);
+}
+
+.pie3d-control b {
+  color: var(--cs-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pie3d-control input[type="range"] {
+  width: 100%;
+  accent-color: var(--cs-accent);
+  cursor: pointer;
+}
+
+.pie3d-spin {
+  flex: none;
+  background: var(--cs-surface);
+}
+
+.pie3d-spin[aria-pressed="true"] {
+  background: var(--cs-accent-soft);
+  border-color: #C7D2FE;
+  color: var(--cs-accent-strong);
+}
+
+/* Dải thông tin cố định dưới biểu đồ (thay tooltip nổi để không che khối 3D) */
+.pie3d-readout {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) repeat(4, auto);
+  align-items: center;
+  gap: 4px 22px;
+  padding: 12px 16px;
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-r-md);
+  background: var(--cs-surface);
+  box-shadow: var(--cs-e1);
+}
+
+.pie3d-readout__swatch {
+  width: 10px;
+  height: 36px;
+  border-radius: 4px;
+  background: var(--c);
+}
+
+.pie3d-readout__name {
+  min-width: 0;
+}
+
+.pie3d-readout__name strong,
+.pie3d-readout__name span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pie3d-readout__name strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--cs-ink);
+}
+
+.pie3d-readout__name span,
+.pie3d-readout__fact span {
+  font-size: 12px;
+  color: var(--cs-ink-3);
+}
+
+.pie3d-readout__fact b {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cs-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.pie3d-readout__fact b.good {
+  color: var(--cs-good);
+}
+
+@media (max-width: 640px) {
+  .pie3d-readout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+  }
+
+  .pie3d-readout__swatch {
+    display: none;
+  }
+
+  .pie3d-readout__name {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Dải tóm tắt */
+.pie3d-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-r-md);
+  overflow: hidden;
+  background: var(--cs-line-soft);
+}
+
+.pie3d-summary__item {
+  padding: 12px 14px;
+  background: var(--cs-surface);
+}
+
+.pie3d-summary__label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cs-ink-3);
+}
+
+.pie3d-summary__val {
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--cs-ink);
+}
+
+.pie3d-summary__note {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--cs-ink-3);
+}
+
+.pie3d-panel__head {
+  margin-top: 20px;
+  margin-bottom: 6px;
+}
+
+/* Dòng phân khúc */
+.seg3d-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 10px 12px;
+}
+
+.seg3d-icon {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--c);
+  color: var(--t);
+}
+
+.seg3d-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.seg3d-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cs-ink);
+}
+
+.seg3d-pct {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cs-ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.seg3d-sub {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  color: var(--cs-ink-3);
+}
+
+.seg3d-val {
+  font-size: 12.5px;
+  color: var(--cs-ink-3);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.seg3d-row.is-selected {
+  background: var(--cs-accent-soft);
+}
+
+.seg3d-row.is-selected::after {
+  opacity: 0;
+}
+
+@media (max-width: 1024px) {
+  .pie3d-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .pie3d-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cơ cấu độ tuổi khách hàng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/chart-system.css">
+  <link rel="stylesheet" href="../css/chart-demographics-pie.css">
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@8.7.0/dist/apexcharts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.70.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/shared-data.js"></script>
+  <script src="../js/chart-system.js"></script>
+</head>
+<body class="cs-page">
+
+  <article class="cs-block" aria-labelledby="blockTitle">
+    <header class="cs-head">
+      <nav class="cs-nav" aria-label="Điều hướng">
+        <a href="../index.html" class="cs-back"><i data-lucide="arrow-left"></i>Dashboard tổng</a>
+        <span class="cs-tag"><i data-lucide="chart-pie"></i>Tròn tách lát</span>
+        <span class="cs-tag cs-tag--muted"><i data-lucide="users"></i>1.000.000 khách hàng</span>
+      </nav>
+      <div class="cs-titlebar">
+        <div>
+          <h1 class="cs-title" id="blockTitle">Cơ cấu độ tuổi khách hàng</h1>
+          <p class="cs-subtitle">Tỷ trọng 6 nhóm tuổi; màu đậm dần theo độ tuổi. Nhóm 55–64 tuổi là phân khúc mục tiêu nên được tách khỏi vòng tròn. Bấm vào lát hoặc danh sách để chọn nhóm khác.</p>
+        </div>
+        <div class="cs-seg" role="group" aria-label="Kiểu hiển thị">
+          <button type="button" class="cs-seg__btn" data-mode="pie" aria-pressed="true"><i data-lucide="chart-pie"></i>Tròn</button>
+          <button type="button" class="cs-seg__btn" data-mode="donut" aria-pressed="false"><i data-lucide="circle-dot"></i>Vành khuyên</button>
+          <button type="button" class="cs-seg__btn" data-mode="bar" aria-pressed="false"><i data-lucide="chart-bar"></i>Thanh ngang</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="cs-split demo-layout" aria-label="Biểu đồ cơ cấu độ tuổi và danh sách nhóm">
+      <div class="demo-left">
+        <div id="chart-main" class="cs-chart demo-chart"></div>
+        <div class="cs-card cs-card--sunken demo-selected" id="selectedCard" aria-live="polite"></div>
+      </div>
+
+      <div class="demo-right">
+        <div class="demo-summary" id="demoSummary"></div>
+        <div class="cs-section__head demo-right__head">
+          <h2 class="cs-section__title"><i data-lucide="users-round"></i>6 nhóm tuổi</h2>
+          <span class="cs-section__meta">Tỷ trọng · số khách hàng</span>
+        </div>
+        <div class="cs-list" id="segmentList"></div>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="tableTitle">
+      <div class="cs-section__head">
+        <h2 class="cs-section__title" id="tableTitle"><i data-lucide="table"></i>Chỉ số chi tiết và chiến lược khai thác</h2>
+        <span class="cs-section__meta">ARPU: chi tiêu bình quân mỗi khách hàng</span>
+      </div>
+      <div id="demoTable"></div>
+    </section>
+  </article>
+
+  <script src="../js/chart-demographics-pie.js"></script>
+</body>
+</html>

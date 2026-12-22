@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // 1. ĐIỀU HƯỚNG 6 SLIDES
   // ==========================================
-  const totalSlides = 6;
+  const totalSlides = 7;
   let currentSlide = 1;
   let isAnimating = false;
 
@@ -170,6 +170,14 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="tele-checklist">
         <div><strong>Trang 1:</strong> Nhắc nguyên tắc: chạy tay đúng 1 lần trước khi đóng gói, test đủ 3 kịch bản (chuẩn / thiếu / bẩn).</div>
         <div><strong>Trang 2:</strong> Rà lại Checklist 5 tiêu chí kiến trúc Skill chuẩn.</div>
+      </div>
+    `,
+    7: `
+      <h4>Slide 7: Thực Hành Đóng Gói &amp; Dùng Skill Tạo Dashboard (25 phút)</h4>
+      <p class="tele-lead"><strong>Mục tiêu:</strong> Học viên cài gói Skill <code>enterprise-dashboard-builder</code> và chạy trên file Excel 12 tháng thiết bị điện tử.</p>
+      <div class="tele-checklist">
+        <div><strong>Trang 1:</strong> Cho học viên tải gói Skill (.zip) + file Excel 12 tháng, giải nén cài vào Global Skills và copy Prompt 4 nhãn để chạy.</div>
+        <div><strong>Trang 2:</strong> Đối chiếu cấu trúc 5 khối Dashboard và 4 tiêu chí chấm bài (Số liệu 30%, Biểu đồ 25%, Chuẩn Skill 25%, Trình bày 20%).</div>
       </div>
     `
   };

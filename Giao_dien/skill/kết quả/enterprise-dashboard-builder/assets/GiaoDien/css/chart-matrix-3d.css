@@ -1,0 +1,18 @@
+/* ==========================================================================
+   KHỐI MA TRẬN CỘT 3D (HIGHCHARTS 3D COLUMN, NHIỀU HÀNG THEO TRỤC SÂU)
+   Dùng riêng cho: pages/chart-matrix-3d.html
+   Khung điều khiển, vùng vẽ và dải thông tin dùng lớp .v3d-* trong chart-system.css
+   ========================================================================== */
+
+.mx3d-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.mx3d-legend .cs-key--square {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}

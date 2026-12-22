@@ -1,0 +1,9 @@
+/* ==========================================================================
+   KHỐI PHÂN TÁN 3D DỰ ÁN (HIGHCHARTS SCATTER 3D)
+   Dùng riêng cho: pages/chart-scatter-3d.html
+   Khung điều khiển, vùng vẽ và dải thông tin dùng lớp .v3d-* trong chart-system.css
+   ========================================================================== */
+
+#sc3DContainer .highcharts-data-label text {
+  pointer-events: none;
+}
