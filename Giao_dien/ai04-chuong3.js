@@ -174,10 +174,11 @@ document.addEventListener('DOMContentLoaded', () => {
     `,
     7: `
       <h4>Slide 7: Thực Hành Đóng Gói &amp; Dùng Skill Tạo Dashboard (25 phút)</h4>
-      <p class="tele-lead"><strong>Mục tiêu:</strong> Học viên cài gói Skill <code>enterprise-dashboard-builder</code> và chạy trên file Excel 12 tháng thiết bị điện tử.</p>
+      <p class="tele-lead"><strong>Mục tiêu:</strong> Học viên hiểu nội dung bên trong bộ tài nguyên, cài gói Skill <code>enterprise-dashboard-builder</code> và chạy trên file Excel 12 tháng.</p>
       <div class="tele-checklist">
-        <div><strong>Trang 1:</strong> Cho học viên tải gói Skill (.zip) + file Excel 12 tháng, giải nén cài vào Global Skills và copy Prompt 4 nhãn để chạy.</div>
-        <div><strong>Trang 2:</strong> Đối chiếu cấu trúc 5 khối Dashboard và 4 tiêu chí chấm bài (Số liệu 30%, Biểu đồ 25%, Chuẩn Skill 25%, Trình bày 20%).</div>
+        <div><strong>Trang 1:</strong> Tải gói Skill (.zip) + file Excel 12 tháng và copy Prompt 4 nhãn để chạy.</div>
+        <div><strong>Trang 2:</strong> Điểm nhanh cấu trúc 6 sheet Excel (1.920 giao dịch, 8 CN, 80 NV, 40 ảnh SKU) và 4 ngăn gói Skill.</div>
+        <div><strong>Trang 3:</strong> Đối chiếu cấu trúc 5 khối Dashboard và 4 tiêu chí chấm bài (30% / 25% / 25% / 20%).</div>
       </div>
     `
   };
